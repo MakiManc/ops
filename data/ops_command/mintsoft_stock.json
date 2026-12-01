@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-11-29T11:50:48Z",
+ "generated_at": "2026-12-01T20:57:02Z",
  "source": {
   "system": "Mintsoft",
   "operator": "Mercium",
@@ -13,16 +13,16 @@
  },
  "notes": "Free-to-order stock at Witham, grouped by item code. Mercium creates one Mintsoft product per shipment, so a product here may span several SKUs; `lines` carries them. `free` is OnHand, which Mintsoft reports net of allocations. null means unknown, never zero. Where lines_unknown > 0, `free` is a floor rather than a total. Read-only: written by mintsoft-portal/scripts/build-stock-feed.ts, no personal data.",
  "counts": {
-  "mintsoft_lines": 380,
-  "products": 140,
-  "lines_with_inventory": 376,
+  "mintsoft_lines": 381,
+  "products": 141,
+  "lines_with_inventory": 377,
   "products_unknown": 1,
   "products_in_stock": 55,
   "products_partial": 3
  },
  "totals": {
-  "free_units": 23989,
-  "allocated_units": 309
+  "free_units": 23289,
+  "allocated_units": 0
  },
  "products": [
   {
@@ -329,14 +329,14 @@
    "item_code": "BSR-S",
    "name": "BLACK SPOON FOR SAUCE - MRK012",
    "free": 449,
-   "allocated": 50,
+   "allocated": 0,
    "lines_unknown": 0,
    "lines": [
     {
      "sku": "MRK012-BSR-S",
      "mintsoft_product_id": 1654,
      "free": 449,
-     "allocated": 50
+     "allocated": 0
     }
    ]
   },
@@ -410,14 +410,14 @@
    "item_code": "CERAMIC TEACUPS - MRK",
    "name": "CERAMIC TEA CUPS",
    "free": 349,
-   "allocated": 20,
+   "allocated": 0,
    "lines_unknown": 0,
    "lines": [
     {
      "sku": "CERAMIC TEACUPS - MRK",
      "mintsoft_product_id": 1825,
      "free": 349,
-     "allocated": 20
+     "allocated": 0
     }
    ]
   },
@@ -707,14 +707,14 @@
    "item_code": "DONBURI - MRK",
    "name": "DONBURI PLATES WITH LOGO",
    "free": 421,
-   "allocated": 15,
+   "allocated": 0,
    "lines_unknown": 0,
    "lines": [
     {
      "sku": "DONBURI - MRK",
      "mintsoft_product_id": 1800,
      "free": 421,
-     "allocated": 15
+     "allocated": 0
     }
    ]
   },
@@ -911,14 +911,14 @@
    "item_code": "FOH KIMONO (XL)NO APRON-MRK",
    "name": "FOH KIMONO (XL)NO APRON ",
    "free": 29,
-   "allocated": 10,
+   "allocated": 0,
    "lines_unknown": 0,
    "lines": [
     {
      "sku": "FOH KIMONO (XL)NO APRON-MRK",
      "mintsoft_product_id": 1817,
      "free": 29,
-     "allocated": 10
+     "allocated": 0
     }
    ]
   },
@@ -1421,7 +1421,7 @@
    "item_code": "MHM",
    "name": "MENU HOLDERS - MRK001",
    "free": 24,
-   "allocated": 4,
+   "allocated": 0,
    "lines_unknown": 0,
    "lines": [
     {
@@ -1452,7 +1452,7 @@
      "sku": "MRK014-MHM",
      "mintsoft_product_id": 1760,
      "free": 24,
-     "allocated": 4
+     "allocated": 0
     }
    ]
   },
@@ -1721,14 +1721,14 @@
    "item_code": "RAM-MRK",
    "name": "RAMEKIN",
    "free": 1267,
-   "allocated": 140,
+   "allocated": 0,
    "lines_unknown": 0,
    "lines": [
     {
      "sku": "RAM-MRK",
      "mintsoft_product_id": 1804,
      "free": 1267,
-     "allocated": 140
+     "allocated": 0
     }
    ]
   },
@@ -1736,14 +1736,14 @@
    "item_code": "RAMEN BOWL VEGAN - MRK",
    "name": "RAMEN BOWL VEGAN",
    "free": 117,
-   "allocated": 5,
+   "allocated": 0,
    "lines_unknown": 0,
    "lines": [
     {
      "sku": "RAMEN BOWL VEGAN - MRK",
      "mintsoft_product_id": 1821,
      "free": 117,
-     "allocated": 5
+     "allocated": 0
     }
    ]
   },
@@ -1751,14 +1751,14 @@
    "item_code": "RAMEN BOWL WITH LOGO ORANGE LINE - MRK",
    "name": "RAMEN BOWL WITH LOGO ORANGE LINE",
    "free": 378,
-   "allocated": 40,
+   "allocated": 0,
    "lines_unknown": 0,
    "lines": [
     {
      "sku": "RAMEN BOWL WITH LOGO ORANGE LINE - MRK",
      "mintsoft_product_id": 1820,
      "free": 378,
-     "allocated": 40
+     "allocated": 0
     }
    ]
   },
@@ -2344,14 +2344,14 @@
   {
    "item_code": "SAKURA FLOWER PINK - MRK",
    "name": "SAKURA FLOWER PINK",
-   "free": 500,
+   "free": 0,
    "allocated": 0,
    "lines_unknown": 0,
    "lines": [
     {
      "sku": "SAKURA FLOWER PINK - MRK",
      "mintsoft_product_id": 1823,
-     "free": 500,
+     "free": 0,
      "allocated": 0
     }
    ]
@@ -2359,14 +2359,14 @@
   {
    "item_code": "SAKURA FLOWER WHITE - MRK",
    "name": "SAKURA FLOWER WHITE",
-   "free": 1000,
+   "free": 500,
    "allocated": 0,
    "lines_unknown": 0,
    "lines": [
     {
      "sku": "SAKURA FLOWER WHITE - MRK",
      "mintsoft_product_id": 1822,
-     "free": 1000,
+     "free": 500,
      "allocated": 0
     }
    ]
@@ -2969,6 +2969,21 @@
    ]
   },
   {
+   "item_code": "SUSHI BENTO BOX",
+   "name": "MRK015 - SUSHI BENTO BOX",
+   "free": 300,
+   "allocated": 0,
+   "lines_unknown": 0,
+   "lines": [
+    {
+     "sku": "MRK015 - SUSHI BENTO BOX",
+     "mintsoft_product_id": 1839,
+     "free": 300,
+     "allocated": 0
+    }
+   ]
+  },
+  {
    "item_code": "SUSHI PLATE WOODEN WITH LOGO (BOAT) - MRK",
    "name": "SUSHI PLATE WOODEN WITH LOGO (BOAT) - MRK",
    "free": 0,
@@ -3167,14 +3182,14 @@
    "item_code": "TPWL-MRK",
    "name": "TORIPAITAN BOWL CERAMIC WHITE WITH LOGO (1400ML) ",
    "free": 69,
-   "allocated": 5,
+   "allocated": 0,
    "lines_unknown": 0,
    "lines": [
     {
      "sku": "TPWL-MRK",
      "mintsoft_product_id": 1808,
      "free": 69,
-     "allocated": 5
+     "allocated": 0
     }
    ]
   },
@@ -3350,14 +3365,14 @@
    "item_code": "WSPWL-MRK",
    "name": "WOODEN SIDE PLATE WITH LOGO",
    "free": 684,
-   "allocated": 20,
+   "allocated": 0,
    "lines_unknown": 0,
    "lines": [
     {
      "sku": "WSPWL-MRK",
      "mintsoft_product_id": 1801,
      "free": 684,
-     "allocated": 20
+     "allocated": 0
     }
    ]
   },
