@@ -1,0 +1,1249 @@
+{
+ "kind": "supplier_statement",
+ "month": "2026-11",
+ "label": "November 2026",
+ "generated_on": "2026-12-01",
+ "updated_on": "2026-12-01",
+ "final": true,
+ "retrospective": false,
+ "issue_feed_through": "2026-11-30",
+ "feed_holes": [],
+ "coverage_notes": [],
+ "forms": 68,
+ "suppliers": 18,
+ "suppliers_named": 10,
+ "credit_flagged": 16,
+ "supplier_blocks": [
+  {
+   "supplier": "Lynas",
+   "forms": 25,
+   "by_site": [
+    {
+     "site": "Maki SJQ Ltd",
+     "forms": 9
+    },
+    {
+     "site": "Maki Aberdeen Ltd",
+     "forms": 4
+    },
+    {
+     "site": "Maki METRO",
+     "forms": 4
+    },
+    {
+     "site": "AA Factory1 Limited",
+     "forms": 3
+    },
+    {
+     "site": "South Ikigai Ltd",
+     "forms": 3
+    },
+    {
+     "site": "Maki NE1 Ltd",
+     "forms": 2
+    }
+   ],
+   "by_category": [
+    {
+     "category": "shortage",
+     "forms": 14
+    },
+    {
+     "category": "invoice_credit",
+     "forms": 3
+    },
+    {
+     "category": "other",
+     "forms": 3
+    },
+    {
+     "category": "(none recorded)",
+     "forms": 2
+    },
+    {
+     "category": "wrong_item",
+     "forms": 2
+    },
+    {
+     "category": "damage_quality",
+     "forms": 1
+    }
+   ],
+   "credit_flagged": 11,
+   "issue_free": {
+    "deliveries": 241,
+    "issues": 25,
+    "rate": 89.6,
+    "measurable": true,
+    "not_measured": null
+   },
+   "issues": [
+    {
+     "d": "2026-11-02",
+     "site": "Maki METRO",
+     "category": "damage_quality",
+     "open": false,
+     "attribution": "answered",
+     "form": "Lynas Delivery/Supplier Issue Form",
+     "text": "soba sauce came in damaged",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-02",
+     "site": "Maki SJQ Ltd",
+     "category": "shortage",
+     "open": true,
+     "attribution": "answered",
+     "form": "Lynas Delivery/Supplier Issue Form",
+     "text": "Missing 1pc egg white and 3pcs of reload 10, I can find these items in the invoice, please ask for credit note.\nMissing 3case of ramen, but not in the invoice.\nThanks.",
+     "credit_flag": true
+    },
+    {
+     "d": "2026-11-02",
+     "site": "South Ikigai Ltd",
+     "category": null,
+     "open": false,
+     "attribution": "answered",
+     "form": "Lynas Delivery/Supplier Issue Form",
+     "text": null,
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-03",
+     "site": "Maki Aberdeen Ltd",
+     "category": "other",
+     "open": false,
+     "attribution": "answered",
+     "form": "Lynas Delivery/Supplier Issue Form",
+     "text": "no ",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-03",
+     "site": "Maki SJQ Ltd",
+     "category": "shortage",
+     "open": true,
+     "attribution": "answered",
+     "form": "Lynas Delivery/Supplier Issue Form",
+     "text": "Missing 3pcs of reload 10, please ask for the credit note. Thanks.",
+     "credit_flag": true
+    },
+    {
+     "d": "2026-11-05",
+     "site": "AA Factory1 Limited",
+     "category": "shortage",
+     "open": false,
+     "attribution": "answered",
+     "form": "TWF Delivery/Supplier Issue Form ",
+     "text": "We got the invoice but no items. Missing 5 cases of CHICKEN WINGS.",
+     "credit_flag": true
+    },
+    {
+     "d": "2026-11-05",
+     "site": "Maki SJQ Ltd",
+     "category": "invoice_credit",
+     "open": true,
+     "attribution": "answered",
+     "form": "Lynas Delivery/Supplier Issue Form",
+     "text": "1 case confit duck duck legs is no coming by Lynas on 5/11 ,we need to credit it",
+     "credit_flag": true
+    },
+    {
+     "d": "2026-11-06",
+     "site": "Maki METRO",
+     "category": "shortage",
+     "open": false,
+     "attribution": "answered",
+     "form": "Lynas Delivery/Supplier Issue Form",
+     "text": "missing one day roll Monday ",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-12",
+     "site": "AA Factory1 Limited",
+     "category": "shortage",
+     "open": true,
+     "attribution": "answered",
+     "form": "TWF Delivery/Supplier Issue Form ",
+     "text": "Missing 2 cases of Rapeseed Oil.",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-13",
+     "site": "Maki NE1 Ltd",
+     "category": "shortage",
+     "open": true,
+     "attribution": "answered",
+     "form": "Lynas Delivery/Supplier Issue Form",
+     "text": "lack of one box tonkostu broth diluted",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-13",
+     "site": "Maki SJQ Ltd",
+     "category": "shortage",
+     "open": true,
+     "attribution": "answered",
+     "form": "Lynas Delivery/Supplier Issue Form",
+     "text": "2 packs micro fibre cloth are missing , wr need ti credit",
+     "credit_flag": true
+    },
+    {
+     "d": "2026-11-16",
+     "site": "Maki METRO",
+     "category": "wrong_item",
+     "open": false,
+     "attribution": "answered",
+     "form": "Lynas Delivery/Supplier Issue Form",
+     "text": "wrong tonkatsu delivered and wrong items send and returned",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-16",
+     "site": "Maki NE1 Ltd",
+     "category": "other",
+     "open": false,
+     "attribution": "answered",
+     "form": "Lynas Delivery/Supplier Issue Form",
+     "text": "delivered diluted tonkostu broth charge full price \n3*126.44\norder microfibres cloth yellow delivered all purpose cloth yellow *4",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-16",
+     "site": "Maki SJQ Ltd",
+     "category": null,
+     "open": true,
+     "attribution": "answered",
+     "form": "Lynas Delivery/Supplier Issue Form",
+     "text": null,
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-16",
+     "site": "South Ikigai Ltd",
+     "category": "other",
+     "open": true,
+     "attribution": "answered",
+     "form": "Lynas Delivery/Supplier Issue Form",
+     "text": "corriander is all wet and parts of them are getting black and smelly",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-17",
+     "site": "Maki SJQ Ltd",
+     "category": "invoice_credit",
+     "open": true,
+     "attribution": "answered",
+     "form": "Lynas Delivery/Supplier Issue Form",
+     "text": "1 case M&R paper bag is no coming by Lynas but it hasn't charged on invoice on 17/11",
+     "credit_flag": true
+    },
+    {
+     "d": "2026-11-17",
+     "site": "Maki SJQ Ltd",
+     "category": "invoice_credit",
+     "open": true,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "5 packs blue microfibre cloth is no coming hy Lynas in 17/11 but it has'nt been charged on invoice",
+     "credit_flag": true
+    },
+    {
+     "d": "2026-11-18",
+     "site": "Maki Aberdeen Ltd",
+     "category": "shortage",
+     "open": true,
+     "attribution": "answered",
+     "form": "Lynas Delivery/Supplier Issue Form",
+     "text": "16/11 Monday, 2 cases tonkotsu broth (252£~) missing. \n\n#009435463",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-20",
+     "site": "Maki SJQ Ltd",
+     "category": "shortage",
+     "open": true,
+     "attribution": "answered",
+     "form": "Lynas Delivery/Supplier Issue Form",
+     "text": "1 case chicken fillet is missing , it's been charged on invoice, we need to credit it.\n1 case smoothie cup and 12 packs oat milk are no coming but they haven't been charged on invoice ",
+     "credit_flag": true
+    },
+    {
+     "d": "2026-11-23",
+     "site": "Maki METRO",
+     "category": "wrong_item",
+     "open": false,
+     "attribution": "answered",
+     "form": "Lynas Delivery/Supplier Issue Form",
+     "text": "wrong detergent sent returned and awaiting credit",
+     "credit_flag": true
+    },
+    {
+     "d": "2026-11-23",
+     "site": "Maki SJQ Ltd",
+     "category": "shortage",
+     "open": true,
+     "attribution": "answered",
+     "form": "Lynas Delivery/Supplier Issue Form",
+     "text": "Missing 2packs of blue roll, please ask for credit note. Thanks ",
+     "credit_flag": true
+    },
+    {
+     "d": "2026-11-24",
+     "site": "South Ikigai Ltd",
+     "category": "shortage",
+     "open": true,
+     "attribution": "answered",
+     "form": "Lynas Delivery/Supplier Issue Form",
+     "text": "item missing",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-27",
+     "site": "AA Factory1 Limited",
+     "category": "shortage",
+     "open": true,
+     "attribution": "answered",
+     "form": "TWF Delivery/Supplier Issue Form ",
+     "text": "Missing 2 cases of Femur Bones and 4 cases of Diced Potatoes.",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-28",
+     "site": "Maki Aberdeen Ltd",
+     "category": "shortage",
+     "open": true,
+     "attribution": "answered",
+     "form": "Lynas Delivery/Supplier Issue Form",
+     "text": "missing tonkotsu broth diluted + sous vide chicken from delivery 25/11\n\nalso overcharged repeatedly ~50 a box for at least 5 boxes of broth. ",
+     "credit_flag": true
+    },
+    {
+     "d": "2026-11-28",
+     "site": "Maki Aberdeen Ltd",
+     "category": "shortage",
+     "open": true,
+     "attribution": "answered",
+     "form": "Lynas Delivery/Supplier Issue Form",
+     "text": "missing 3 boxes karaage \n#009454930",
+     "credit_flag": false
+    }
+   ]
+  },
+  {
+   "supplier": "Dunster Farm",
+   "forms": 13,
+   "by_site": [
+    {
+     "site": "Maki Leicester Ltd",
+     "forms": 3
+    },
+    {
+     "site": "Maki Manchester LTD",
+     "forms": 3
+    },
+    {
+     "site": "Maki Nottingham Ltd",
+     "forms": 3
+    },
+    {
+     "site": "Maki Birmingham Ltd",
+     "forms": 2
+    },
+    {
+     "site": "Maki Northern Quarter",
+     "forms": 2
+    }
+   ],
+   "by_category": [
+    {
+     "category": "shortage",
+     "forms": 7
+    },
+    {
+     "category": "other",
+     "forms": 3
+    },
+    {
+     "category": "wrong_item",
+     "forms": 2
+    },
+    {
+     "category": "damage_quality",
+     "forms": 1
+    }
+   ],
+   "credit_flagged": 0,
+   "issue_free": {
+    "deliveries": 96,
+    "issues": 13,
+    "rate": 86.5,
+    "measurable": true,
+    "not_measured": null
+   },
+   "issues": [
+    {
+     "d": "2026-11-02",
+     "site": "Maki Manchester LTD",
+     "category": "shortage",
+     "open": true,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "missing \n8 can of oil ",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-04",
+     "site": "Maki Leicester Ltd",
+     "category": "shortage",
+     "open": true,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "missing items:\nduck leg x 1\nsea salt x 1\nktf rapeseed oil x 1\nblack pepper x 1\nvegan mayo x 5\nrump joint x 5\ncoconut milk x 1\n\nwrong item sent: \nL1059\nFZ Raspberry and Coconut Slice",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-04",
+     "site": "Maki Nottingham Ltd",
+     "category": "shortage",
+     "open": true,
+     "attribution": "text",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "Dunster Farm\nmissing items \n1 x box of duck \n4 x boxes of eggs\n8 x 3kg halal rump joint\n2 x rapeseed oil ",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-09",
+     "site": "Maki Manchester LTD",
+     "category": "shortage",
+     "open": true,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "missing item \n* sugar 15*1 bag ",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-11",
+     "site": "Maki Birmingham Ltd",
+     "category": "other",
+     "open": false,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "Leaving the raw meat outside the fridge. Please let the driver know to keep in the fridge in future. ",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-11",
+     "site": "Maki Northern Quarter",
+     "category": "shortage",
+     "open": false,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "missing items :\n 1.)  1 wall bracket basket \n2. ⁠) 2 christelyns Mida Lufragerm plus concentrated \n3. ⁠) 1 sliced cooked chicken breast .",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-11",
+     "site": "Maki Nottingham Ltd",
+     "category": "damage_quality",
+     "open": true,
+     "attribution": "text",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "Dunster\n4 x trays of eggs were damage. when we opened the box. ",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-13",
+     "site": "Maki Leicester Ltd",
+     "category": "other",
+     "open": true,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "miss item : \nvegan mayonnaise * 1 ",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-13",
+     "site": "Maki Northern Quarter",
+     "category": "shortage",
+     "open": false,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "order ref : 3031/44053\nmissing \n1.) 1 Steel scourer \n2.) 1 box Kraft round deli bowl ",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-25",
+     "site": "Maki Birmingham Ltd",
+     "category": "wrong_item",
+     "open": false,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "wrong Quantity ",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-25",
+     "site": "Maki Leicester Ltd",
+     "category": "wrong_item",
+     "open": false,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "wrong item :\n\n1. avocado\n2. raspberry",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-25",
+     "site": "Maki Nottingham Ltd",
+     "category": "other",
+     "open": true,
+     "attribution": "text",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "DUNSTER \nstrawberries were squashed \nbanana was too ripped \nchinese leaf was bruised ",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-30",
+     "site": "Maki Manchester LTD",
+     "category": "shortage",
+     "open": true,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "30/11/26\nMissing items \n* Napkins 40cm 2ply 8 Fold White 1 box \n* ⁠Christeyns Dishi Machine Detergent Hazardous 2 can \n* ⁠Christens Citrol Lemon Washing Up Liquid 3 can \n* Christens Glassi Machine Det",
+     "credit_flag": false
+    }
+   ]
+  },
+  {
+   "supplier": "JFC",
+   "forms": 8,
+   "by_site": [
+    {
+     "site": "Maki Shoreditch",
+     "forms": 3
+    },
+    {
+     "site": "Maki Manchester LTD",
+     "forms": 1
+    },
+    {
+     "site": "Maki Northern Quarter",
+     "forms": 1
+    },
+    {
+     "site": "Maki Nottingham Ltd",
+     "forms": 1
+    },
+    {
+     "site": "Maki Soho",
+     "forms": 1
+    },
+    {
+     "site": "Maki Southampton",
+     "forms": 1
+    }
+   ],
+   "by_category": [
+    {
+     "category": "other",
+     "forms": 3
+    },
+    {
+     "category": "shortage",
+     "forms": 3
+    },
+    {
+     "category": "damage_quality",
+     "forms": 1
+    },
+    {
+     "category": "wrong_item",
+     "forms": 1
+    }
+   ],
+   "credit_flagged": 0,
+   "issue_free": {
+    "deliveries": 127,
+    "issues": 8,
+    "rate": 93.7,
+    "measurable": true,
+    "not_measured": null
+   },
+   "issues": [
+    {
+     "d": "2026-11-03",
+     "site": "Maki Soho",
+     "category": "other",
+     "open": true,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "Some of the items are out of stock. \nPork belly sliced \nVegan tonkotsu sauce\nChicken sous-vide is out of stock since one week ago. ",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-04",
+     "site": "Maki Southampton",
+     "category": "shortage",
+     "open": false,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "Missing few items. Not delivered (out of stock) sous vide chicken,Pork belly sliced( give us  same amount substitute",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-05",
+     "site": "Maki Shoreditch",
+     "category": "shortage",
+     "open": false,
+     "attribution": "text",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "JFC - deliver was missing 20L soy sauce.",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-11",
+     "site": "Maki Manchester LTD",
+     "category": "shortage",
+     "open": true,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "missing item \ntonkotsu 1 box \nchicken 1 box ",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-20",
+     "site": "Maki Shoreditch",
+     "category": "wrong_item",
+     "open": false,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "wrong item",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-23",
+     "site": "Maki Shoreditch",
+     "category": "other",
+     "open": false,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "karaage recieved is the 1kg/pk.\ninstead of 2.5kg/pk.",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-27",
+     "site": "Maki Northern Quarter",
+     "category": "other",
+     "open": false,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "INV1421773\n26/11/26\npanko breadcrumbs. Got big baggage of 7kg which is too much for us to use . \nrequesting for collection back ",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-30",
+     "site": "Maki Nottingham Ltd",
+     "category": "damage_quality",
+     "open": true,
+     "attribution": "text",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "JFC \n2 X BEEF tataki tare bags were damaged ",
+     "credit_flag": false
+    }
+   ]
+  },
+  {
+   "supplier": "Harro",
+   "forms": 6,
+   "by_site": [
+    {
+     "site": "Maki Shoreditch",
+     "forms": 2
+    },
+    {
+     "site": "Maki Manchester LTD",
+     "forms": 1
+    },
+    {
+     "site": "Maki Meadowhall",
+     "forms": 1
+    },
+    {
+     "site": "Maki Northern Quarter",
+     "forms": 1
+    },
+    {
+     "site": "Maki Nottingham Ltd",
+     "forms": 1
+    }
+   ],
+   "by_category": [
+    {
+     "category": "shortage",
+     "forms": 5
+    },
+    {
+     "category": "other",
+     "forms": 1
+    }
+   ],
+   "credit_flagged": 0,
+   "issue_free": {
+    "deliveries": 201,
+    "issues": 6,
+    "rate": 97.0,
+    "measurable": true,
+    "not_measured": null
+   },
+   "issues": [
+    {
+     "d": "2026-11-04",
+     "site": "Maki Manchester LTD",
+     "category": "shortage",
+     "open": false,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "missing 3 item- yakinori , starch gishi,powdered seaweed",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-04",
+     "site": "Maki Shoreditch",
+     "category": "other",
+     "open": false,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "Late delivery, I'm not sure when their delivery time is for us but on 4/11/26 they dilvered at 7pm while we're in the middle of service . Before they arrived I've tried to contact their head office bu",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-11",
+     "site": "Maki Northern Quarter",
+     "category": "shortage",
+     "open": false,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "missing 1 bag  of tempura batter ",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-11",
+     "site": "Maki Shoreditch",
+     "category": "shortage",
+     "open": false,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "missing Harrow delivery today (11/11/26) order number (3031/43912 and 3031/43931)",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-25",
+     "site": "Maki Meadowhall",
+     "category": "shortage",
+     "open": false,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "missing item vegan pumpkin",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-28",
+     "site": "Maki Nottingham Ltd",
+     "category": "shortage",
+     "open": true,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "rice bag was broken and half was missing. \n",
+     "credit_flag": false
+    }
+   ]
+  },
+  {
+   "supplier": "TWF",
+   "forms": 4,
+   "by_site": [
+    {
+     "site": "Maki Aberdeen Ltd",
+     "forms": 1
+    },
+    {
+     "site": "Maki Nori",
+     "forms": 1
+    },
+    {
+     "site": "Maki Southampton",
+     "forms": 1
+    },
+    {
+     "site": "Maki O2 Arena",
+     "forms": 1
+    }
+   ],
+   "by_category": [
+    {
+     "category": "damage_quality",
+     "forms": 1
+    },
+    {
+     "category": "invoice_credit",
+     "forms": 1
+    },
+    {
+     "category": "other",
+     "forms": 1
+    },
+    {
+     "category": "shortage",
+     "forms": 1
+    }
+   ],
+   "credit_flagged": 2,
+   "issue_free": {
+    "deliveries": 279,
+    "issues": 4,
+    "rate": 98.6,
+    "measurable": true,
+    "not_measured": null
+   },
+   "issues": [
+    {
+     "d": "2026-11-03",
+     "site": "Maki Southampton",
+     "category": "other",
+     "open": false,
+     "attribution": "answered",
+     "form": "TWF Delivery/Supplier Issue Form ",
+     "text": "All delivery was left next to the small lift on the second floor l. Nobody let us know they did delivered fish",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-19",
+     "site": "Maki Nori",
+     "category": "invoice_credit",
+     "open": false,
+     "attribution": "answered",
+     "form": "TWF Delivery/Supplier Issue Form ",
+     "text": "salmon has melanin spots/is sick we request 605 g to be credited bk\n\ntuna returned - 15 kg, need credit note",
+     "credit_flag": true
+    },
+    {
+     "d": "2026-11-20",
+     "site": "Maki O2 Arena",
+     "category": "damage_quality",
+     "open": true,
+     "attribution": "answered",
+     "form": "TWF Delivery/Supplier Issue Form ",
+     "text": "salmon was not good quality as it felts it was not fresh enough out of 3 delivered 2 of them had spots where picture is attached ",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-28",
+     "site": "Maki Aberdeen Ltd",
+     "category": "shortage",
+     "open": true,
+     "attribution": "answered",
+     "form": "TWF Delivery/Supplier Issue Form ",
+     "text": "missing : 8 nobashi ebi, 2 tamago, 1 masago, 5 * 900g prawn, unagi eel *5. \ntotal = £ - 132.45\n\ninvoice # 3031/45085 ",
+     "credit_flag": true
+    }
+   ]
+  },
+  {
+   "supplier": "Brakes",
+   "forms": 3,
+   "by_site": [
+    {
+     "site": "Maki Lakeside",
+     "forms": 2
+    },
+    {
+     "site": "Maki O2 Arena",
+     "forms": 1
+    }
+   ],
+   "by_category": [
+    {
+     "category": "(none recorded)",
+     "forms": 1
+    },
+    {
+     "category": "other",
+     "forms": 1
+    },
+    {
+     "category": "shortage",
+     "forms": 1
+    }
+   ],
+   "credit_flagged": 0,
+   "issue_free": {
+    "deliveries": 62,
+    "issues": 3,
+    "rate": 95.2,
+    "measurable": true,
+    "not_measured": null
+   },
+   "issues": [
+    {
+     "d": "2026-11-07",
+     "site": "Maki Lakeside",
+     "category": null,
+     "open": false,
+     "attribution": "answered",
+     "form": "Sosltice Delivery/Supplier Issue Form",
+     "text": null,
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-18",
+     "site": "Maki Lakeside",
+     "category": "other",
+     "open": false,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "eggs didn't arrive and wasn't on delivery note ",
+     "credit_flag": false
+    },
+    {
+     "d": "2026-11-30",
+     "site": "Maki O2 Arena",
+     "category": "shortage",
+     "open": false,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "missing items",
+     "credit_flag": false
+    }
+   ]
+  },
+  {
+   "supplier": "Solstice",
+   "forms": 2,
+   "by_site": [
+    {
+     "site": "M1TOO Ltd",
+     "forms": 1
+    },
+    {
+     "site": "Maki Leicester Ltd",
+     "forms": 1
+    }
+   ],
+   "by_category": [
+    {
+     "category": "damage_quality",
+     "forms": 1
+    },
+    {
+     "category": "invoice_credit",
+     "forms": 1
+    }
+   ],
+   "credit_flagged": 1,
+   "issue_free": {
+    "deliveries": 151,
+    "issues": 2,
+    "rate": 98.7,
+    "measurable": true,
+    "not_measured": null
+   },
+   "issues": [
+    {
+     "d": "2026-11-09",
+     "site": "M1TOO Ltd",
+     "category": "invoice_credit",
+     "open": true,
+     "attribution": "answered",
+     "form": "Sosltice Delivery/Supplier Issue Form",
+     "text": "price different from Kobas to invoice",
+     "credit_flag": true
+    },
+    {
+     "d": "2026-11-21",
+     "site": "Maki Leicester Ltd",
+     "category": "damage_quality",
+     "open": false,
+     "attribution": "answered",
+     "form": "Sosltice Delivery/Supplier Issue Form",
+     "text": "Pak Choi bad quality ",
+     "credit_flag": false
+    }
+   ]
+  },
+  {
+   "supplier": "Global Fruits",
+   "forms": 2,
+   "by_site": [
+    {
+     "site": "Maki SJQ Ltd",
+     "forms": 2
+    }
+   ],
+   "by_category": [
+    {
+     "category": "invoice_credit",
+     "forms": 2
+    }
+   ],
+   "credit_flagged": 2,
+   "issue_free": {
+    "deliveries": 128,
+    "issues": 2,
+    "rate": 98.4,
+    "measurable": true,
+    "not_measured": null
+   },
+   "issues": [
+    {
+     "d": "2026-11-02",
+     "site": "Maki SJQ Ltd",
+     "category": "invoice_credit",
+     "open": true,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "we only ordered 3 pcs bakes single from GF yesterday, but it's charged 33 pcs on invoice, so we need to credit 30 pcs ",
+     "credit_flag": true
+    },
+    {
+     "d": "2026-11-03",
+     "site": "Maki SJQ Ltd",
+     "category": "invoice_credit",
+     "open": true,
+     "attribution": "text",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "Supplier: Global fruit\nRefer ro thr invoice 364019, the supplier has already revised the invoice, now the amount of Potato is 3pcs, so please do not need to request the credit note. Thanks.",
+     "credit_flag": true
+    }
+   ]
+  },
+  {
+   "supplier": "Shield Foods",
+   "forms": 1,
+   "by_site": [
+    {
+     "site": "Maki Southampton",
+     "forms": 1
+    }
+   ],
+   "by_category": [
+    {
+     "category": "other",
+     "forms": 1
+    }
+   ],
+   "credit_flagged": 0,
+   "issue_free": {
+    "deliveries": 27,
+    "issues": 1,
+    "rate": null,
+    "measurable": false,
+    "not_measured": "order emails for this supplier only start 2026-11-15, partway through 2026-11 - the delivery count is a fragment of the month the issue count covers"
+   },
+   "issues": [
+    {
+     "d": "2026-11-25",
+     "site": "Maki Southampton",
+     "category": "other",
+     "open": false,
+     "attribution": "answered",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "1 box of squid is not good(yellow color) Very rubbery,hard to eat.",
+     "credit_flag": false
+    }
+   ]
+  },
+  {
+   "supplier": "Blue Ocean",
+   "forms": 1,
+   "by_site": [
+    {
+     "site": "Maki METRO",
+     "forms": 1
+    }
+   ],
+   "by_category": [
+    {
+     "category": "other",
+     "forms": 1
+    }
+   ],
+   "credit_flagged": 0,
+   "issue_free": {
+    "deliveries": 16,
+    "issues": 1,
+    "rate": 93.8,
+    "measurable": true,
+    "not_measured": null
+   },
+   "issues": [
+    {
+     "d": "2026-11-20",
+     "site": "Maki METRO",
+     "category": "other",
+     "open": false,
+     "attribution": "text",
+     "form": "Delivery/Supplier Issue Form",
+     "text": "blue ocean industries\n\nwakame came delivered 10packs but 2 packs were split open and disposed of.",
+     "credit_flag": false
+    }
+   ]
+  },
+  {
+   "supplier": "LWC",
+   "forms": 0,
+   "by_site": [],
+   "by_category": [],
+   "credit_flagged": 0,
+   "issue_free": {
+    "deliveries": 154,
+    "issues": 0,
+    "rate": 100.0,
+    "measurable": true,
+    "not_measured": null
+   },
+   "issues": []
+  },
+  {
+   "supplier": "JFE",
+   "forms": 0,
+   "by_site": [],
+   "by_category": [],
+   "credit_flagged": 0,
+   "issue_free": {
+    "deliveries": 83,
+    "issues": 0,
+    "rate": 100.0,
+    "measurable": true,
+    "not_measured": null
+   },
+   "issues": []
+  },
+  {
+   "supplier": "FreshFV",
+   "forms": 0,
+   "by_site": [],
+   "by_category": [],
+   "credit_flagged": 0,
+   "issue_free": {
+    "deliveries": 67,
+    "issues": 0,
+    "rate": 100.0,
+    "measurable": true,
+    "not_measured": null
+   },
+   "issues": []
+  },
+  {
+   "supplier": "Boba Box",
+   "forms": 0,
+   "by_site": [],
+   "by_category": [],
+   "credit_flagged": 0,
+   "issue_free": {
+    "deliveries": 29,
+    "issues": 0,
+    "rate": 100.0,
+    "measurable": true,
+    "not_measured": null
+   },
+   "issues": []
+  },
+  {
+   "supplier": "F&J Food",
+   "forms": 0,
+   "by_site": [],
+   "by_category": [],
+   "credit_flagged": 0,
+   "issue_free": {
+    "deliveries": 28,
+    "issues": 0,
+    "rate": 100.0,
+    "measurable": true,
+    "not_measured": null
+   },
+   "issues": []
+  },
+  {
+   "supplier": "Perfect Ted",
+   "forms": 0,
+   "by_site": [],
+   "by_category": [],
+   "credit_flagged": 0,
+   "issue_free": {
+    "deliveries": 10,
+    "issues": 0,
+    "rate": 100.0,
+    "measurable": true,
+    "not_measured": null
+   },
+   "issues": []
+  },
+  {
+   "supplier": "John Vallance",
+   "forms": 0,
+   "by_site": [],
+   "by_category": [],
+   "credit_flagged": 0,
+   "issue_free": {
+    "deliveries": 8,
+    "issues": 0,
+    "rate": 100.0,
+    "measurable": true,
+    "not_measured": null
+   },
+   "issues": []
+  },
+  {
+   "supplier": "J&S",
+   "forms": 0,
+   "by_site": [],
+   "by_category": [],
+   "credit_flagged": 0,
+   "issue_free": {
+    "deliveries": 2,
+    "issues": 0,
+    "rate": 100.0,
+    "measurable": true,
+    "not_measured": null
+   },
+   "issues": []
+  }
+ ],
+ "unattributed": {
+  "forms": 3,
+  "issues": [
+   {
+    "d": "2026-11-09",
+    "site": "Maki Shoreditch",
+    "category": "other",
+    "open": false,
+    "attribution": null,
+    "form": "Delivery/Supplier Issue Form",
+    "text": "M&R Brownies were not recieved.",
+    "credit_flag": false
+   },
+   {
+    "d": "2026-11-06",
+    "site": "Maki Shoreditch",
+    "category": "wrong_item",
+    "open": false,
+    "attribution": null,
+    "form": "Delivery/Supplier Issue Form",
+    "text": "they sent the wrong cleaning supply ",
+    "credit_flag": false
+   },
+   {
+    "d": "2026-11-02",
+    "site": "Maki Aberdeen Ltd",
+    "category": "shortage",
+    "open": false,
+    "attribution": null,
+    "form": "Lynas Delivery/Supplier Issue Form",
+    "text": "missing 3 boxes of noodles",
+    "credit_flag": false
+   }
+  ]
+ },
+ "basis": "Every delivery/supplier issue form in GetCompliant whose own answer date falls in November 2026 (2026-11-01 to 2026-11-30), deduped by FormId - the same rows the Supplier Issues tab and OO3 KR1 count - grouped by the supplier answered on the form (or found in its text when the question was left blank). Issue text is VERBATIM. Category is a keyword heuristic over that text, not a taxonomy. A row is credit/invoice-flagged when its text mentions a credit, invoice, refund, rebate or charge, or its category is invoice_credit. The issue-free rate is supply.otif's for the month and is NOT on-time-in-full: ISSUE-FREE DELIVERY RATE (INDICATIVE) - this is NOT OTIF and must not be labelled as one: nothing here observes whether a delivery was on time, and one delivery can carry several issue forms, so the rate can only ever be a lower bound. deliveries = orders with a delivery date in the month from the Kobas Order Emails feed (deduped by Kobas Reference); issues = supplier issues from GC Form Task Answers whose own answer date falls in the month, deduped by FormId - the identical rows the Supplier Issues tab and the KR1 gauge read, so all three reconcile; deliveries are counted only up to the newest day the issue feed covers (2026-11-30) - one dated later cannot have had an issue filed yet, so it is held back (deliveries_held_back) rather than counted as issue-free, and one dated on a day no pull of the issue feed covers is left out (deliveries_in_feed_holes) for the same reason; rate = max(0, deliveries - issues) / deliveries, and is published ONLY for a supplier-month whose order emails cover the whole month for that supplier. Every other supplier-month carries not_measured saying why, and is excluded from the all-supplier total. Real OTIF needs a source that records what was DELIVERED against what was ORDERED - Mapal Supplier Orders, or a delivery file from Lynas.",
+ "final_on": "2026-12-01"
+}
