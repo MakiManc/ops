@@ -8,115 +8,172 @@
   page that needs the artifact viewer is My day (Gmail/Calendar/Asana via MCP),
   which degrades gracefully in a plain browser.
 -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
+/* Ops Command — "the pass". One bold element: the nori rail with figures hung
+   off it as order tickets. Everything else stays quiet. Data, JS and class
+   names are unchanged; this block replaces the old style tokens only. */
 :root{
   color-scheme:light;
-  /* Maki & Ramen brand palette - same tokens as the AM Control Centre */
-  --maki-orange:#E94E1B; --maki-orange-soft:#F47C24; --maki-orange-bg:#FFF1EA;
-  --bg:#f4f5f9; --card:#ffffff; --ink:#0f172a; --muted:#475569; --faint:#94a3b8;
-  --line:#e2e8f0; --track:#eef1f4;
-  --series:#E94E1B;
-  --g:#059669; --g-bg:#ecfdf5; --r:#dc2626; --r-bg:#fef2f2;
-  --a:#d97706; --a-bg:#fffbeb; --b:#4f46e5; --b-bg:#eef2ff; --n:#64748b; --n-bg:#f1f5f9;
-  --shadow:0 1px 2px rgba(15,23,42,.04),0 4px 12px rgba(15,23,42,.06);
+  --nori:#1E2B24; --nori-2:#2C3D33; --rice:#F5F6F3; --slip:#FFFFFF;
+  --steel:#D8DCD8; --steel-2:#ECEEEB;
+  --maki-orange:#E94E1B; --maki-orange-soft:#F47C24; --maki-orange-bg:#FDEEE7;
+  /* legacy token names kept so inline styles and JS-built markup still resolve */
+  --bg:var(--rice); --card:var(--slip); --ink:#1F2522; --muted:#55605A; --faint:#8A938D;
+  --line:var(--steel); --track:var(--steel-2);
+  --series:#3E5A4B;
+  --g:#1E7F46; --g-bg:#E6F3EB; --r:#B42318; --r-bg:#FBEAE7;
+  --a:#9A5B00; --a-bg:#FBF1DF; --b:#2F5597; --b-bg:#E9EFF8; --n:#5E6862; --n-bg:#EEF0EE;
+  --shadow:0 12px 32px rgba(30,43,36,.18);
+  --cond:72%;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 60px}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:12px}
-h1{margin:0;font-size:22px;letter-spacing:-.02em}
-h1 b{color:var(--maki-orange)}
-.sub{color:var(--muted);font-size:12.5px;margin-top:3px}
-.meta input[type=date]{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:7px;padding:4px 6px;font-size:12px}
-.meta{color:var(--muted);font-size:12px;text-align:right;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-select,.rl{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:7px;padding:5px 9px;font-size:12px;cursor:pointer}
-.rl:hover,select:hover{border-color:var(--maki-orange)}
-nav{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:18px}
-nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:9px 13px;font-size:13.5px;cursor:pointer;font-weight:500}
-nav button:hover{color:var(--ink)}
-nav button[aria-selected="true"]{color:var(--maki-orange);border-bottom-color:var(--maki-orange)}
-.page{display:none}.page.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:11px;overflow:hidden;margin-bottom:16px;box-shadow:var(--shadow)}
-.card-h{padding:13px 15px 11px;border-bottom:1px solid var(--line)}
-.card-h .t{font-weight:650;font-size:14.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.card-h .s{color:var(--muted);font-size:12px;margin-top:2px}
-.card-b{padding:13px 15px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+html{background:var(--rice)}
+body{margin:0;background:var(--rice);color:var(--ink);
+  font:14px/1.5 "Archivo",system-ui,sans-serif;font-stretch:100%;
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+b,strong{font-weight:650}
+:focus-visible{outline:2px solid var(--maki-orange);outline-offset:2px}
+
+/* ---------- the rail ---------- */
+.rail{background:var(--nori);color:#fff;border-bottom:4px solid #0f1813;position:relative}
+.rail-in{max-width:1280px;margin:0 auto;padding:22px 24px 0}
+.rail-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-bottom:18px}
+.brand .mark{display:block;color:var(--maki-orange-soft);font-weight:700;font-size:13px;letter-spacing:.01em}
+.brand h1{margin:2px 0 0;font-size:40px;line-height:.95;font-weight:800;font-stretch:var(--cond);letter-spacing:-.01em;color:#fff}
+.brand .sub{color:rgba(255,255,255,.62);font-size:12.5px;margin-top:6px}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;font-size:12.5px;color:rgba(255,255,255,.7)}
+.meta b{color:#fff;font-weight:650}
+.rail .filters .fbtn,.rail select,.rail .rl,.rail input[type=date]{
+  background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:5px;
+  padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer;color-scheme:dark}
+.rail select option{color:var(--ink);background:#fff}
+.rail .filters .fbtn:hover,.rail .rl:hover,.rail select:hover,.rail input[type=date]:hover{border-color:rgba(255,255,255,.6)}
+.rail .filters .fbtn[aria-pressed="true"]{background:var(--maki-orange);border-color:var(--maki-orange);color:#fff;font-weight:650}
+.rail .filters{gap:4px}
+
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -4px}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:none;border:0;border-bottom:3px solid transparent;color:rgba(255,255,255,.66);
+  padding:10px 12px 9px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+nav button:hover{color:#fff}
+nav button[aria-selected="true"]{color:#fff;border-bottom-color:var(--maki-orange)}
+
+/* ---------- page ---------- */
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px 72px}
+/* data-health notice sits on the rail, so the tickets still hang straight off it */
+#banner:not(:empty){padding:0 0 14px}
+#banner>div{margin:0;background:rgba(255,255,255,.06);color:rgba(255,255,255,.86);font-size:12.5px;padding:8px 12px}
+#banner>div b{color:#fff}
+#banner>.warn{border-left-color:#E8A93A}
+#banner>.err{border-left-color:#FF6B5B;background:rgba(255,107,91,.14)}
+#banner>.note{border-left-color:rgba(255,255,255,.4)}
+#banner code{background:rgba(255,255,255,.12);color:#fff}
+.page{display:none;padding-top:22px}.page.on{display:block}
+
+/* ---------- tickets (every .kpi on every tab) ---------- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:0 0 18px;
+  filter:drop-shadow(0 1px 0 var(--steel)) drop-shadow(0 6px 10px rgba(30,43,36,.07))}
+#p-over>.kpis:first-child{margin-top:-22px}
+.kpi{--z:7px;position:relative;background:var(--slip);border:0;border-top:5px solid var(--n);
+  border-radius:0;padding:14px 15px calc(16px + var(--z));
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;
+          mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%}
+#p-over>.kpis:first-child .kpi{padding-top:22px}
+#p-over>.kpis:first-child .kpi::before{content:"";position:absolute;top:0;left:50%;width:34px;height:7px;margin-left:-17px;
+  background:var(--nori);border-radius:0 0 3px 3px}
+.kpi .lb{color:var(--ink);font-size:13px;font-weight:600;line-height:1.3;text-transform:none;letter-spacing:0}
+.kpi .vl{font-size:40px;line-height:1;font-weight:800;font-stretch:var(--cond);letter-spacing:-.01em;margin:10px 0 8px;color:var(--nori)}
+.kpi .sb{color:var(--muted);font-size:12px;line-height:1.4;border-top:1px dashed var(--steel);padding-top:8px}
+.k-g{border-top-color:var(--g)}.k-r{border-top-color:var(--r)}.k-a{border-top-color:var(--a)}
+.k-b{border-top-color:var(--b)}.k-n{border-top-color:var(--n)}.k-o{border-top-color:var(--nori)}
+.k-r .vl{color:var(--r)}
+
+@keyframes hang{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  #p-over>.kpis:first-child .kpi{animation:hang .42s cubic-bezier(.2,.7,.2,1.15) both}
+  #p-over>.kpis:first-child .kpi:nth-child(2){animation-delay:.05s}
+  #p-over>.kpis:first-child .kpi:nth-child(3){animation-delay:.10s}
+  #p-over>.kpis:first-child .kpi:nth-child(4){animation-delay:.15s}
+  #p-over>.kpis:first-child .kpi:nth-child(5){animation-delay:.20s}
+  #p-over>.kpis:first-child .kpi:nth-child(n+6){animation-delay:.25s}
+}
+
+/* ---------- sections: no boxes, just rules and space ---------- */
+.card{background:none;border:0;border-top:1px solid var(--steel);border-radius:0;box-shadow:none;overflow:visible;margin:0;padding:26px 0 30px}
+.page>.card:first-child,.page>.kpis+.card,.page>.filters+.card{border-top-color:transparent}
+.card-h{padding:0 0 14px;border:0}
+.card-h .t{font-size:22px;line-height:1.1;font-weight:750;font-stretch:var(--cond);color:var(--nori);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card-h .s{color:var(--muted);font-size:13px;line-height:1.55;margin-top:6px;max-width:78ch}
+.card-b{padding:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.cols>.card{border-top:1px solid var(--steel)}
 @media(max-width:860px){.cols{grid-template-columns:1fr}}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:11px;margin-bottom:16px}
-.kpi{background:var(--card);border:1px solid var(--line);border-left-width:3px;border-radius:10px;padding:11px 13px;box-shadow:var(--shadow)}
-.kpi .lb{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
-.kpi .vl{font-size:26px;font-weight:680;letter-spacing:-.03em;margin:2px 0 1px;font-variant-numeric:tabular-nums}
-.kpi .sb{color:var(--muted);font-size:11.5px}
-.k-g{border-left-color:var(--g)}.k-r{border-left-color:var(--r)}.k-a{border-left-color:var(--a)}
-.k-b{border-left-color:var(--b)}.k-n{border-left-color:var(--n)}.k-o{border-left-color:var(--maki-orange)}
-.sitegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.sitebox{background:var(--card);border:1px solid var(--line);border-left-width:3px;border-left-color:var(--maki-orange);
-  border-radius:10px;padding:10px 12px;cursor:pointer;transition:box-shadow .15s}
-.sitebox:hover{box-shadow:0 2px 8px rgba(15,23,42,.10)}
+
+/* ---------- site tiles ---------- */
+.sitegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:8px}
+.sitebox{background:var(--slip);border:1px solid var(--steel);border-top:3px solid var(--nori);border-radius:2px;padding:10px 12px;cursor:pointer;transition:border-color .15s}
+.sitebox:hover{border-color:var(--nori)}
 .sitebox:hover .lb{color:var(--maki-orange)}
-.sitebox .lb{color:var(--ink);font-size:12.5px;font-weight:620;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sitebox .vl{font-size:19px;font-weight:680;letter-spacing:-.02em;margin:3px 0 1px;font-variant-numeric:tabular-nums}
-.sitebox .sb{color:var(--muted);font-size:11px}
-.splitbar{height:4px;border-radius:2px;background:var(--maki-orange);overflow:hidden;margin-top:6px}
+.sitebox .lb{color:var(--ink);font-size:13px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sitebox .vl{font-size:24px;font-weight:800;font-stretch:var(--cond);margin:4px 0 2px;color:var(--nori)}
+.sitebox .sb{color:var(--muted);font-size:11.5px}
+.splitbar{height:4px;border-radius:0;background:var(--r);overflow:hidden;margin-top:7px}
 .splitbar i{display:block;height:100%;background:var(--g)}
-.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:640;padding:2px 8px;border-radius:20px;white-space:nowrap}
+
+/* ---------- status tags: stamped, not pills ---------- */
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:650;padding:2px 7px;border-radius:3px;white-space:nowrap}
 .t-g{background:var(--g-bg);color:var(--g)}.t-r{background:var(--r-bg);color:var(--r)}
 .t-a{background:var(--a-bg);color:var(--a)}.t-b{background:var(--b-bg);color:var(--b)}.t-n{background:var(--n-bg);color:var(--n)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;padding:0 8px 7px;border-bottom:1px solid var(--line)}
-td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--nori);font-weight:650;font-size:12.5px;text-transform:none;letter-spacing:0;padding:0 8px 8px;border-bottom:2px solid var(--nori);vertical-align:bottom}
+td{padding:9px 8px;border-bottom:1px solid var(--steel);vertical-align:middle}
 tr:last-child td{border-bottom:0}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-tr.tot td{font-weight:650;border-top:2px solid var(--line)}
-.brow{display:flex;align-items:center;gap:10px;padding:5px 0}
-.blab{flex:0 0 40%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
-.btrack{flex:1;background:var(--track);border-radius:4px;height:15px;position:relative;overflow:hidden}
-.btrack i{display:block;height:100%;border-radius:4px;background:var(--series);min-width:3px;position:relative;z-index:0}
-.btrack u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--muted);opacity:.55;z-index:1}
-.tgt{color:var(--muted);font-size:11.5px;margin:0 0 6px 40%;padding-left:10px}
-.bval{flex:0 0 68px;text-align:right;font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:600}
-.empty{color:var(--muted);font-size:13px;padding:14px 2px;text-align:center}
-.note{background:var(--b-bg);border:1px solid var(--line);border-left:3px solid var(--b);border-radius:9px;padding:11px 13px;font-size:12.5px;margin-bottom:14px}
-.warn{background:var(--a-bg);border:1px solid var(--line);border-left:3px solid var(--a);border-radius:9px;padding:11px 13px;font-size:12.5px;margin-bottom:14px}
-.err{background:var(--r-bg);border:1px solid var(--line);border-left:3px solid var(--r);border-radius:9px;padding:11px 13px;font-size:12.5px;margin-bottom:14px}
-.note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--muted);border-radius:9px;padding:11px 13px;font-size:12.5px;margin-bottom:14px;color:var(--muted)}
-.sig{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+tr.tot td{font-weight:700;border-top:2px solid var(--nori)}
+
+/* ---------- bars ---------- */
+.brow{display:flex;align-items:center;gap:12px;padding:5px 0}
+.blab{flex:0 0 38%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px}
+.btrack{flex:1;background:var(--steel-2);border-radius:0;height:14px;position:relative;overflow:hidden}
+.btrack i{display:block;height:100%;border-radius:0;background:var(--series);min-width:3px;position:relative;z-index:0}
+.btrack u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--maki-orange);opacity:.9;z-index:1}
+.tgt{color:var(--muted);font-size:12px;margin:0 0 6px 38%;padding-left:12px}
+.bval{flex:0 0 68px;text-align:right;font-variant-numeric:tabular-nums;font-size:13px;font-weight:650}
+.empty{color:var(--muted);font-size:13.5px;padding:16px 2px;text-align:left}
+
+/* ---------- notices: flat bands, a rule on the left ---------- */
+.warn,.err,.note{border:0;border-left:4px solid;border-radius:0;padding:11px 14px;font-size:13px;margin-bottom:16px}
+.warn{background:var(--a-bg);border-left-color:var(--a)}
+.err{background:var(--r-bg);border-left-color:var(--r)}
+.note{background:var(--steel-2);border-left-color:var(--n);color:var(--muted)}
+
+/* ---------- needs-attention signals ---------- */
+.sig{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--steel);align-items:flex-start}
 .sig:last-child{border-bottom:0}
 .sig .bod{flex:1;min-width:0}
-.sig .hd{font-weight:620;font-size:13.5px}
-.sig .dt{color:var(--muted);font-size:12.5px;margin-top:2px}
-#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;padding:6px 9px;border-radius:6px;font-size:12px;opacity:0;transition:opacity .1s;z-index:99;max-width:280px}
+.sig .hd{font-weight:650;font-size:14px}
+.sig .dt{color:var(--muted);font-size:13px;margin-top:2px}
+
+#tip{position:fixed;pointer-events:none;background:var(--nori);color:#fff;padding:7px 10px;border-radius:3px;font-size:12.5px;opacity:0;transition:opacity .1s;z-index:99;max-width:300px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
-.filters .fbtn{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:12px;cursor:pointer;color:var(--muted)}
-.filters .fbtn[aria-pressed="true"]{background:var(--maki-orange-bg);border-color:var(--maki-orange);color:var(--maki-orange);font-weight:600}
-.prov{color:var(--faint);font-size:11px;margin-top:8px}
-/* factory broth score cell - the heatmap's observed-range shading, in a table */
-.fbscore{display:inline-block;min-width:34px;padding:2px 7px;border-radius:5px;font-variant-numeric:tabular-nums}
-/* Grading against the after-ice spec band is a STATUS encoding, not a
-   magnitude one, so it uses this page's status palette rather than the heat
-   ramp - and never colour alone: an out-of-spec cell also carries a ▼/▲ and
-   the row carries a chip saying which bound it missed. */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.filters .fbtn,.fbtn{background:var(--slip);border:1px solid var(--steel);border-radius:4px;padding:4px 11px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.filters .fbtn:hover,.fbtn:hover{border-color:var(--nori)}
+.filters .fbtn[aria-pressed="true"]{background:var(--nori);border-color:var(--nori);color:#fff;font-weight:650}
+select{background:var(--slip);border:1px solid var(--steel);color:var(--ink);border-radius:4px;padding:5px 9px;font:inherit;font-size:13px;cursor:pointer}
+.prov{color:var(--faint);font-size:11.5px;margin-top:10px}
+
+/* factory broth score cell */
+.fbscore{display:inline-block;min-width:34px;padding:2px 7px;border-radius:3px;font-variant-numeric:tabular-nums}
 .fb-in{background:var(--g-bg);color:var(--g)}
 .fb-out{background:var(--r-bg);color:var(--r);font-weight:650}
 .fb-none{background:var(--n-bg);color:var(--n)}
 .prodspec{color:var(--faint);font-weight:400;font-size:11px}
-/* Site broth heatmap. Ross, 28/08/2026: "make it green if it's within, red if
-   they are not". So every reading is now painted - in spec is GREEN, not the
-   bare surface it used to be. Leaving the calm state unfilled meant a cell
-   that was read and passed looked exactly like a cell nobody had coloured,
-   which is the one thing a quality heatmap must not do.
-   Two ordinal ramps, three steps each, both validated (monotone lightness,
-   adjacent ΔL >= 0.06, light end >= 2:1 on white):
-     green  #10b981 -> #047857 -> #064e3b   deeper = nearer the middle of band
-     red    #f87171 -> #dc2626 -> #991b1b   deeper = further outside it
-   Direction (too thin vs too thick) is carried by the ▼/▲ glyph and the
-   tooltip, not by hue, so red can mean "out" in both directions as asked and
-   the reading still survives greyscale and colourblindness.
-   Stepped, not continuous alpha: continuous would land cells in the 0.78-0.86
-   dead zone where neither dark nor white text clears 4.5:1. Each step below
-   carries the ink colour that clears it - all six are >= 4.8:1. */
+/* site broth heatmap ramps — unchanged values, validated for contrast */
 .hi1{background:#10b981;color:var(--ink)}
 .hi2{background:#047857;color:#fff}
 .hi3{background:#064e3b;color:#fff}
@@ -124,51 +181,56 @@ tr.tot td{font-weight:650;border-top:2px solid var(--line)}
 .ho2{background:#dc2626;color:#fff}
 .ho3{background:#991b1b;color:#fff}
 .hi1,.hi2,.hi3,.ho1,.ho2,.ho3{font-weight:600}
-.hleg{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:9px;font-size:11px;color:var(--faint)}
-.hleg i{display:inline-block;width:15px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:3px;border:1px solid var(--line)}
-/* a long batch log must not push the rest of the page off the bottom: it
-   scrolls in place, header pinned, with every row still reachable */
-.tscroll{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.hleg{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;font-size:11.5px;color:var(--muted)}
+.hleg i{display:inline-block;width:15px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:3px;border:1px solid var(--steel)}
+.tscroll{max-height:560px;overflow:auto;border:1px solid var(--steel);border-radius:2px;background:var(--slip)}
 .tscroll table{margin:0}
-.tscroll thead th{position:sticky;top:0;background:var(--card);z-index:1}
-.foot{color:var(--muted);font-size:11.5px;margin-top:18px;text-align:center}
-code{background:var(--n-bg);border-radius:4px;padding:1px 5px;font-size:12px}
+.tscroll thead th{position:sticky;top:0;background:var(--slip);z-index:1;padding-top:8px}
+.foot{color:var(--muted);font-size:12px;margin-top:24px;text-align:left;border-top:1px solid var(--steel);padding-top:14px}
+code{background:var(--n-bg);border-radius:3px;padding:1px 5px;font-size:12px;font-family:inherit}
 .heat{border-collapse:separate;border-spacing:2px;margin-top:2px}
-.heat th{padding:2px 4px 6px;font-size:10px;font-weight:500;color:var(--muted);border:0}
-.heat td.hsite{padding:4px 8px 4px 2px;font-size:12px;white-space:nowrap;border:0}
-.heat td.hcell,.heat td.hblank,.heat td.hmiss{padding:0;text-align:center;font-size:11px;
-  font-variant-numeric:tabular-nums;border-radius:4px;min-width:28px;width:28px;height:24px;
-  border:1px solid var(--line)}
-.heat td.hblank{background:var(--track);color:var(--faint)}
-/* mandatory-compliance heatmap: shrink-wrap the site column so the module
-   cells share the card's full width (9 wide columns, unlike broth's 14) */
+.heat th{padding:2px 4px 6px;font-size:11px;font-weight:600;color:var(--muted);border:0}
+.heat td.hsite{padding:4px 10px 4px 2px;font-size:13px;white-space:nowrap;border:0}
+.heat td.hcell,.heat td.hblank,.heat td.hmiss{padding:0;text-align:center;font-size:11.5px;font-variant-numeric:tabular-nums;
+  border-radius:2px;min-width:28px;width:28px;height:24px;border:1px solid var(--steel)}
+.heat td.hblank{background:var(--steel-2);color:var(--faint)}
 #tr-heat td.hsite{width:1%}
 #tr-heat td.hcell,#tr-heat td.hblank{min-width:46px;height:26px}
 #tr-heat td.hcell{color:var(--ink);font-weight:600}
-.heat td.hmiss{background:repeating-linear-gradient(45deg,var(--r-bg),var(--r-bg) 3px,#fff 3px,#fff 6px);
-  color:var(--r);font-weight:700;border-color:var(--r)}
+.heat td.hmiss{background:repeating-linear-gradient(45deg,var(--r-bg),var(--r-bg) 3px,#fff 3px,#fff 6px);color:var(--r);font-weight:700;border-color:var(--r)}
 .brow.clk,tr.clk{cursor:pointer}
 .brow.clk:hover .blab,tr.clk:hover td{color:var(--maki-orange)}
-.modal-ov{display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:60;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto}
+
+/* ---------- modal ---------- */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(30,43,36,.5);z-index:60;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto}
 .modal-ov.on{display:flex}
-.modal{background:var(--card);border-radius:12px;max-width:760px;width:100%;max-height:82vh;overflow:auto;box-shadow:var(--shadow)}
-.modal-h{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card)}
-.modal-h .t{font-weight:650;font-size:15px}
-.modal-x{background:none;border:0;font-size:22px;cursor:pointer;color:var(--muted);line-height:1;padding:2px 8px}
+.modal{background:var(--slip);border-radius:4px;border-top:5px solid var(--nori);max-width:760px;width:100%;max-height:82vh;overflow:auto;box-shadow:var(--shadow)}
+.modal-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--steel);position:sticky;top:0;background:var(--slip)}
+.modal-h .t{font-weight:750;font-size:20px;font-stretch:var(--cond);color:var(--nori)}
+.modal-x{background:none;border:0;font-size:24px;cursor:pointer;color:var(--muted);line-height:1;padding:2px 8px}
 .modal-x:hover{color:var(--ink)}
-.modal-b{padding:8px 16px 16px}
+.modal-b{padding:10px 18px 18px}
+
+@media (max-width:640px){
+  .rail-in,.wrap{padding-left:14px;padding-right:14px}
+  .brand h1{font-size:32px}
+  .meta{justify-content:flex-start}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi .vl{font-size:32px}
+  .blab{flex-basis:44%}.tgt{margin-left:44%}
+}
 </style></head><body>
 <div id="tip"></div>
 <div class="modal-ov" id="task-modal-ov"><div class="modal">
   <div class="modal-h"><div class="t" id="task-modal-t">Site</div><button class="modal-x" id="task-modal-x" aria-label="Close">&times;</button></div>
   <div class="modal-b" id="task-modal-b"></div>
 </div></div>
-<div class="wrap">
-<div class="top">
-  <div><h1><b>Maki &amp; Ramen</b> · Ops Command</h1>
-    <div class="sub">Baked daily from the committed pull archive · shell carries no numbers</div></div>
+<header class="rail"><div class="rail-in">
+<div class="rail-top">
+  <div class="brand"><span class="mark">Maki &amp; Ramen</span><h1>Ops Command</h1>
+    <div class="sub">Built each morning from the committed data archive</div></div>
   <div class="meta">
-    <span>pull <b id="m-pull">—</b></span>
+    <span>Data for <b id="m-pull">—</b></span>
     <span class="filters" style="margin:0" id="range-btns" title="Filters by when things actually happened — form answer dates and module completion dates, not ETL pull dates">
       <button class="fbtn" aria-pressed="true" data-r="all">All</button>
       <button class="fbtn" aria-pressed="false" data-r="7">7 days</button>
@@ -182,6 +244,8 @@ code{background:var(--n-bg);border-radius:4px;padding:1px 5px;font-size:12px}
 </div>
 <div id="banner"></div>
 <nav id="nav"></nav>
+</div></header>
+<div class="wrap">
 
 <div class="page on" id="p-over">
   <div class="kpis" id="kpis"></div>
