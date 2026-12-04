@@ -134,7 +134,7 @@ const okrRow = kr => page.locator('#scorecard table tbody tr', { hasText: kr }).
   assert(/84 of 227 tracked statutory items across 19 sites current or due within 30 days/.test(k4[0])
     && /106 with no certificate on file/.test(k4[0]) && /as of 2026-09-25/.test(k4[0]),
     'OO2 KR4 basis line is on the row');
-  assert(/open →/.test(k4[4]), 'OO2 KR4 drills to its tab');
+  assert(/Go to Maintenance/.test(k4[4]), 'OO2 KR4 drills to its tab');
   const k1 = await okrRow('KR1: Complete ≥95% of planned preventative').locator('td').allInnerTexts();
   assert(/Not measured/.test(k1[4]) && /Needs: no PPM completion has been logged with a due date yet/.test(k1[0])
     && /25 Sep 2026 onwards/.test(k1[0]), 'OO2 KR1 grey with its reason');

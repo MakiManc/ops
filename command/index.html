@@ -27,6 +27,7 @@
   --a:#9A5B00; --a-bg:#FBF1DF; --b:#2F5597; --b-bg:#E9EFF8; --n:#5E6862; --n-bg:#EEF0EE;
   --shadow:0 12px 32px rgba(30,43,36,.18);
   --cond:72%;
+  --tl-g:#1E8A4C; --tl-a:#E8A317; --tl-r:#C62B1C;
 }
 *{box-sizing:border-box}
 html{background:var(--rice)}
@@ -211,6 +212,145 @@ code{background:var(--n-bg);border-radius:3px;padding:1px 5px;font-size:12px;fon
 .modal-x:hover{color:var(--ink)}
 .modal-b{padding:10px 18px 18px}
 
+/* ---------- section notes: two lines, the rest on request ---------- */
+.card-h .s.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.card-h .s.clamp.open{display:block;-webkit-line-clamp:unset;overflow:visible}
+.s-more,.lnk{background:none;border:0;padding:0;font:inherit;font-size:12.5px;font-weight:600;color:var(--maki-orange);cursor:pointer;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.s-more{margin-top:4px}
+.s-more:hover,.lnk:hover{color:#B93A10}
+
+/* ---------- OKR scorecard ---------- */
+.sc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;margin-bottom:14px}
+.sc-sum{display:flex;flex-wrap:wrap;gap:10px}
+.sc-n{position:relative;display:flex;flex-direction:column;min-width:128px;padding:12px 14px 12px;border-radius:4px;background:var(--slip);border:1px solid var(--steel)}
+.sc-n .tl{position:absolute;top:13px;right:13px}
+.sc-n b{font-size:40px;line-height:1;font-weight:800;font-stretch:var(--cond);color:var(--nori)}
+.sc-n span{font-size:12.5px;font-weight:650;color:var(--muted);margin-top:6px;max-width:10em;line-height:1.3}
+.sc-g{background:var(--tl-g);border-color:var(--tl-g)}.sc-g b,.sc-g span{color:#fff}
+.sc-a{background:var(--tl-a);border-color:var(--tl-a)}.sc-a b,.sc-a span{color:#2B1D00}
+.sc-r{background:var(--tl-r);border-color:var(--tl-r)}.sc-r b,.sc-r span{color:#fff}
+.sc-n.zero{background:var(--slip);border-color:var(--steel)}
+.sc-n.zero b{color:var(--steel)}.sc-n.zero span{color:var(--faint)}
+.sc-g .tl,.sc-r .tl{box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.sc-a .tl{box-shadow:0 0 0 2px rgba(43,29,0,.35)}
+.sc-bar{display:flex;gap:2px;height:10px;margin:0 0 16px;border-radius:2px;overflow:hidden}
+.sc-bar i{display:block;min-width:4px}
+.sb-g{background:var(--tl-g)}.sb-a{background:var(--tl-a)}.sb-r{background:var(--tl-r)}
+.sb-mtd{background:repeating-linear-gradient(135deg,#9AA59F 0 4px,#C4CBC6 4px 8px)}
+.sb-rep{background:var(--b)}.sb-none{background:var(--steel)}
+/* traffic lights */
+.tl{display:inline-block;width:12px;height:12px;border-radius:50%;flex:0 0 auto;vertical-align:-1px}
+.tl-g{background:var(--tl-g)}.tl-a{background:var(--tl-a)}.tl-r{background:var(--tl-r)}
+.tl-mtd{background:transparent;box-shadow:inset 0 0 0 2px #7D8882}
+.tl-rep{background:transparent;box-shadow:inset 0 0 0 2px var(--b)}
+.tl-none{background:transparent;box-shadow:inset 0 0 0 1.5px var(--steel);border:0}
+.tl-row{display:inline-flex;gap:5px;margin-left:6px;align-self:center}
+.tl-row .tl{width:14px;height:14px}
+.sc-pick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.sc-ops{font-size:13.5px;color:var(--muted);margin:0 0 14px;max-width:80ch}
+.sc-ops b{color:var(--nori);font-size:15px;font-weight:750;margin-right:2px}
+.sc-ops b.nil{color:var(--faint)}
+.sc-tbl td{vertical-align:top;padding-top:10px;padding-bottom:10px}
+.sc-tbl th:first-child{width:46%}
+.sc-tbl .lnk{display:block;white-space:nowrap;font-size:12px;margin-top:4px;color:var(--muted);text-decoration:none;font-weight:600}
+.sc-tbl .lnk:hover{color:var(--maki-orange);text-decoration:underline}
+.sc-tbl td.n{white-space:nowrap}
+.sc-tbl tr.obj td{border-bottom:0;padding:22px 8px 6px}
+.sc-tbl tr.obj:first-child td{padding-top:8px}
+.obj-h{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--nori);padding-bottom:6px}
+.obj-id{font-weight:800;font-stretch:var(--cond);font-size:20px;color:var(--nori)}
+.obj-l{font-weight:700;font-stretch:var(--cond);font-size:20px;color:var(--nori)}
+.obj-p{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
+.obj-p b{font-size:16px;color:var(--nori);font-weight:750}
+.obj-note{color:var(--muted);font-size:12.5px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:0;min-width:100%}
+.kr-h{display:grid;grid-template-columns:3.6em minmax(0,1fr);column-gap:8px;align-items:start}
+.kr-w{display:block}
+.kr-echo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:pre}
+.kr-t{position:relative}
+.kr-w .tag{margin-left:6px;vertical-align:1px}
+.kr-id .tl{margin-right:6px}
+.kr-h.kpi-h{grid-template-columns:12px minmax(0,1fr);align-items:center}
+.kr-h.kpi-h+.kr-more{margin-left:20px;min-width:calc(100% - 20px)}
+.kr-id{white-space:nowrap;line-height:1.4;padding-top:1px;color:var(--muted);font-size:12.5px;font-weight:650}
+.kr-t{all:unset;cursor:pointer;font-weight:600;color:var(--ink);line-height:1.4}
+.kr-t:hover{text-decoration:underline;text-underline-offset:2px}
+.kr-t:focus-visible{outline:2px solid var(--maki-orange);outline-offset:2px}
+.kr-more{margin:3px 0 0 calc(3.6em + 8px);max-height:1.5em;overflow:hidden;width:0;min-width:calc(100% - 3.6em - 8px)}
+.kr-more .dt{display:block;font-size:12.5px;line-height:1.5;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kr-more .dt b{color:var(--ink)}
+.kr-more .kind{color:var(--faint)}
+tr.open .kr-more{max-height:none}
+tr.open .kr-more .dt{white-space:normal}
+tr.open .kr-more .dt+.dt{margin-top:4px}
+td.kr>.dt{font-size:12.5px;color:var(--a);margin:4px 0 0 calc(3.6em + 8px)}
+.sc-tbl .tag{font-size:11.5px}
+.sc-tbl .pvc{text-align:center;white-space:nowrap}
+.sc-tbl td a{color:var(--nori);font-size:12px;font-weight:600;text-underline-offset:2px}
+.sc-tbl td a:hover{color:var(--maki-orange)}
+.sc-tbl td:nth-child(5){white-space:nowrap}
+.pv{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted)}
+.pv b{font-weight:650;font-variant-numeric:tabular-nums}
+.pv-nil{color:var(--faint)}
+/* status stamps: solid traffic-light fills on the scorecard */
+.sc-tbl .tag.t-g{background:var(--tl-g);color:#fff}
+.sc-tbl .tag.t-a{background:var(--tl-a);color:#2B1D00}
+.sc-tbl .tag.t-r{background:var(--tl-r);color:#fff}
+/* rows carry their light down the left edge; misses and near-misses are tinted */
+.sc-tbl tr[class^="st-"] td:first-child{box-shadow:inset 4px 0 0 transparent;padding-left:14px}
+.sc-tbl tr.st-g td:first-child{box-shadow:inset 4px 0 0 var(--tl-g)}
+.sc-tbl tr.st-a td:first-child{box-shadow:inset 4px 0 0 var(--tl-a)}
+.sc-tbl tr.st-r td:first-child{box-shadow:inset 4px 0 0 var(--tl-r)}
+.sc-tbl tr.st-r td{background:#FCEDEA}
+.sc-tbl tr.st-a td{background:#FDF5E2}
+.sc-tbl tr.st-g td{background:#EEF7F1}
+.sc-sub{margin:30px 0 2px;font-size:20px;font-weight:750;font-stretch:var(--cond);color:var(--nori)}
+.sc-subnote{color:var(--muted);font-size:13px;margin-bottom:10px}
+.sc-foot{font-size:12.5px;color:var(--muted)}
+.sc-basis{display:block;max-height:0;overflow:hidden;max-width:80ch;line-height:1.55}
+.sc-basis.on{max-height:none;margin-top:8px}
+@media (max-width:640px){.sc-n{padding-right:14px;margin-right:14px}.sc-n b{font-size:34px}
+  .sc-tbl{min-width:760px}.sc-x{margin-right:-14px;padding-right:14px}}
+
+/* ---------- readability pass (04/12/2026): sections sit on white panels ---------- */
+.card{background:var(--slip);border:1px solid var(--steel);border-top:3px solid var(--nori);border-radius:4px;padding:20px 22px 22px;margin:0 0 18px}
+.page>.card:first-child,.page>.kpis+.card,.page>.filters+.card{border-top-color:var(--nori)}
+.cols{gap:0 18px}
+.cols>.card{border-top:3px solid var(--nori)}
+.card-h .t{font-size:24px}
+.card-gaps{border-top-color:var(--steel)}
+.gap-sum{font-size:14px;color:var(--ink)}
+.gap-sum b{font-weight:750}
+.gap-list{display:none;margin-top:10px}
+.gap-list.on{display:block}
+.sig .hd{font-size:15px}
+.sig .dt{font-size:12.5px;color:var(--faint)}
+#signals .sig .dt{display:none}
+#signals .sig{align-items:center}
+.sig-r{background:#FCEDEA;margin:0 -22px;padding:12px 22px}
+.sig-a{background:#FDF5E2;margin:0 -22px;padding:12px 22px}
+.sig-r+.sig,.sig-a+.sig{border-top:1px solid var(--slip)}
+/* the month at a glance */
+.vd{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:18px;background:var(--nori);color:#fff;border-radius:4px;padding:22px;margin:0 0 18px}
+.vd-k{color:var(--maki-orange-soft);font-weight:700;font-size:13px}
+.vd-h{font-size:30px;line-height:1.05;font-weight:800;font-stretch:var(--cond);margin:6px 0 6px}
+.vd-s{color:rgba(255,255,255,.75);font-size:13.5px}
+.vd-bar{margin:14px 0 14px;background:rgba(255,255,255,.12)}
+.vd-now{font-size:13px;color:rgba(255,255,255,.75);line-height:1.5;border-top:1px solid rgba(255,255,255,.14);padding-top:12px}
+.vd-now b{color:#fff}
+.vd-col h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;font-weight:700;color:rgba(255,255,255,.8)}
+.vd-i{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:flex-start;width:100%;padding:10px 12px;margin-bottom:8px;background:rgba(255,255,255,.07);border-radius:4px;cursor:default}
+.vd-i[data-go]{cursor:pointer}
+.vd-i[data-go]:hover{background:rgba(255,255,255,.13)}
+.vd-i:focus-visible{outline:2px solid var(--maki-orange)}
+.vd-i .tl{margin-top:3px}
+.vd-t{display:flex;flex-direction:column;min-width:0}
+.vd-t b{font-weight:650;font-size:14px;line-height:1.3}
+.vd-t em{font-style:normal;font-size:12.5px;color:rgba(255,255,255,.65);margin-top:2px}
+.vd-more{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--maki-orange-soft);text-decoration:underline;text-underline-offset:2px}
+.vd-empty{font-size:13px;color:rgba(255,255,255,.6)}
+@media (max-width:980px){.vd{grid-template-columns:1fr}}
+@media (max-width:640px){.card{padding:16px 14px 18px}.sig-r,.sig-a{margin:0 -14px;padding:12px 14px}.vd{padding:18px 14px}}
+
 @media (max-width:640px){
   .rail-in,.wrap{padding-left:14px;padding-right:14px}
   .brand h1{font-size:32px}
@@ -249,14 +389,15 @@ code{background:var(--n-bg);border-radius:3px;padding:1px 5px;font-size:12px;fon
 
 <div class="page on" id="p-over">
   <div class="kpis" id="kpis"></div>
-  <div class="card"><div class="card-h"><div class="t">OKR scorecard</div>
-    <div class="s">One row per KR in the Master Operating Manual. A row with a figure is measured from the feeds named in its basis &mdash; hover it. A grey row is <b>not measured</b> and names what it would take; that list is the data roadmap. Green means the target is met and red means it is not; there is no amber, because the Manual sets targets and no tolerances. The <b>month</b> picker moves the KRs that are per-month measures; every month it offers was scored and coloured in the builder, and a row with no monthly form says on its own line that it is not following the picker.</div></div>
-    <div class="card-b" id="scorecard"></div></div>
+  <div id="verdict"></div>
   <div class="card"><div class="card-h"><div class="t">Needs attention</div>
-    <div class="s">Every signal carries its basis — hover to see how it was derived · these are current-state figures, not sliced by the date range filter (the filter applies inside each tab, to submission/answer/completion dates — never pull dates)</div></div>
+    <div class="s">Current state across the estate. Hover a line to see how it was worked out; these do not follow the date range.</div></div>
     <div class="card-b" id="signals"></div></div>
-  <div class="card"><div class="card-h"><div class="t">Known gaps in this pull</div>
-    <div class="s">Named explicitly by the builder — never silent zeros</div></div>
+  <div class="card"><div class="card-h"><div class="t">OKR scorecard</div>
+    <div class="s">Every KR on the 2026 Operations Input sheet, scored against its band. Select a KR for its method.</div></div>
+    <div class="card-b" id="scorecard"></div></div>
+  <div class="card card-gaps"><div class="card-h"><div class="t">Known gaps in this data</div>
+    <div class="s">Named by the builder so nothing shows as a silent zero.</div></div>
     <div class="card-b" id="gaps"></div></div>
 </div>
 
@@ -728,6 +869,7 @@ function weekOf(d){                     // Monday of the week containing an ISO 
    line-end direct labels + legend + tooltips. */
 const SQ_COLORS=['#2a78d6','#eb6834','#1baf7a','#eda100','#e87ba4'];
 let SQ_MODE='open';                     // open-first by default (Ross's direction)
+function pageName(id){const p=PAGES.find(x=>x[0]===id); return p?p[1]:'tab';}
 function gotoPage(id){const b=[...$('nav').children].find(x=>x.dataset.p===id); if(b) b.click();}
 function openSiteIssuesModal(site){
   const sup=(SNAP&&SNAP.suppliers)||{};
@@ -1337,6 +1479,67 @@ function renderScorecard(snap){
               sheet_contacts:'from the Maintenance Contact List',
               facilities_app:'from the Facilities app'};
   let obj_='',shown=0,monthly=0;
+  /* What is on screen, by the state the BUILDER gave each row - a count of
+     verdicts already made, like `shown` below. No figure is computed here. */
+  const tally={g:0,a:0,r:0,mtd:0,rep:0,none:0};
+  /* Traffic-light state, read straight off the builder's verdict. MTD and
+     unmeasured rows get NO colour of their own - an unscored month must never
+     look provisionally green or red. */
+  const stateOf=r=>r.rag==='green'?'g':r.rag==='amber'?'a':r.rag==='red'?'r'
+    :(r.mtd&&r.value!=null)?'mtd':(r.value!=null||r.score!=null)?'rep':'none';
+  const ST_LABEL={g:'On target',a:'Within tolerance',r:'Off target',mtd:'In progress, not yet scored',rep:'Reported, no target',none:'Not measured yet'};
+  /* Last month's verdict beside this month's: the builder scored every month it
+     offers, so this is a lookup of a finished answer, not a calculation. */
+  const prevM=sel&&months.length?months[months.indexOf(sel)+1]||null:null;
+  const prevOf=r0=>{ if(!prevM||!r0.months||!r0.months.length) return null;
+    return r0.months.find(x=>x.m===prevM)||null; };
+  const prevCell=r0=>{ const v=prevOf(r0);
+    if(!v) return '<span class="pv-nil">—</span>';
+    const st=stateOf(v);
+    return `<span class="pv" title="${esc(monthLabel(prevM))}: ${esc(ST_LABEL[st])}${v.display?' - '+esc(v.display):''}">`+
+      `<i class="tl tl-${st}" aria-hidden="true"></i>${v.score!=null?`<b>${esc(v.score)}</b>`:''}</span>`; };
+  const prevShort=prevM?monthLabel(prevM).slice(0,3):'';
+  /* THE MONTH AT A GLANCE (Ross, 04/12/2026: "Michael's is easily readable").
+     The last completed month, read off the verdicts the builder already gave
+     each KR, split into what is working and what to focus on - plus where the
+     month in progress stands. It always reads the last CLOSED month, whatever
+     the picker shows, so the headline never changes under the reader. */
+  const renderVerdict=()=>{
+    const box=$('verdict'); if(!box) return;
+    const lastM=defMonth&&months.length?months[months.indexOf(defMonth)+1]||null:null;
+    if(!lastM){ box.innerHTML=''; return; }
+    const at=(r0,m)=>(!r0.months||!r0.months.length)?null:(r0.months.find(x=>x.m===m)||null);
+    const label=r0=>String(r0.text||'').replace(/^\s*KR\s*\d*\s*[:.]?\s*/i,'');
+    const items=(s.rows||[]).map(r0=>({r0,v:at(r0,lastM)})).filter(x=>x.v).map(x=>({...x,st:stateOf(x.v)}));
+    const g=items.filter(x=>x.st==='g'), a=items.filter(x=>x.st==='a'), rd=items.filter(x=>x.st==='r');
+    const scored=g.length+a.length+rd.length;
+    const now={g:0,a:0,r:0,mtd:0,rep:0,none:0};
+    (s.rows||[]).forEach(r0=>{ const v=(!r0.months||!r0.months.length)?r0:(at(r0,defMonth)||{}); now[stateOf(v)]++; });
+    const oLabel=id=>{const o=objOf(id); return o?o.label:id;};
+    const item=x=>`<button type="button" class="vd-i"${x.r0.tab&&x.r0.tab!=='—'?` data-go="${esc(x.r0.tab)}"`:''}>`+
+      `<i class="tl tl-${x.st}" aria-hidden="true"></i><span class="vd-t"><b>${esc(label(x.r0))}</b>`+
+      `<em>${esc(oLabel(x.r0.objective))} · ${esc(x.v.display||'score only')} · target ${esc(x.r0.target||'—')}</em></span></button>`;
+    const list=(arr,empty)=>arr.length?arr.slice(0,5).map(item).join('')+
+      (arr.length>5?`<button type="button" class="vd-more" data-month="${esc(lastM)}">${arr.length-5} more in the scorecard</button>`:'')
+      :`<div class="vd-empty">${empty}</div>`;
+    const seg=(n,c)=>n?`<i class="sb-${c}" style="flex:${n}"></i>`:'';
+    box.innerHTML=`<section class="vd" aria-label="Last completed month">`+
+      `<div class="vd-head"><div class="vd-k">${esc(monthLabel(lastM))} · last completed month</div>`+
+      `<div class="vd-h">${scored?`${g.length} of ${scored} scored KRs on target`:'No KR was scored'}</div>`+
+      `<div class="vd-s">${rd.length} off target, ${a.length} within tolerance${items.length>scored?`, ${items.length-scored} not scored`:''}</div>`+
+      (scored?`<div class="sc-bar vd-bar">${seg(g.length,'g')}${seg(a.length,'a')}${seg(rd.length,'r')}</div>`:'')+
+      `<div class="vd-now"><b>${esc(monthLabel(defMonth))} so far:</b> ${now.g} on target, ${now.a} within tolerance, ${now.r} off target, ${now.mtd} in progress, ${now.none} not measured yet</div></div>`+
+      `<div class="vd-col"><h4><i class="tl tl-g"></i>Working</h4>${list(g,'Nothing on target last month.')}</div>`+
+      `<div class="vd-col"><h4><i class="tl tl-r"></i>Focus</h4>${list(rd.concat(a),'Nothing off target last month.')}</div>`+
+      `</section>`;
+    box.querySelectorAll('.vd-i[data-go]').forEach(b=>b.onclick=()=>gotoPage(b.dataset.go));
+    box.querySelectorAll('.vd-more').forEach(b=>b.onclick=()=>{ SC_MONTH=b.dataset.month; renderScorecard(SNAP||snap);
+      $('scorecard').closest('.card').scrollIntoView({behavior:'smooth',block:'start'}); });
+  };
+  const lights={};
+  (s.rows||[]).forEach(r0=>{ (lights[r0.objective]=lights[r0.objective]||[]).push([r0.kr,stateOf(variantOf(r0))]); });
+  const lightRow=id=>`<span class="tl-row" aria-hidden="true">`+(lights[id]||[]).map(([kr,st])=>
+    `<i class="tl tl-${st}" title="${esc(kr)}: ${esc(ST_LABEL[st])}"></i>`).join('')+`</span>`;
   const objOf=id=>(s.objectives||[]).find(o=>o.objective===id);
   const objPct=o=>{
     if(!o) return null;
@@ -1358,14 +1561,13 @@ function renderScorecard(snap){
       const o=objOf(r0.objective), p=objPct(o);
       const pct=p&&p.pct!=null?`${p.pct}%`:'—';
       const cnt=p?`${p.scored} of ${p.total} scored`:'';
-      head=`<tr><td colspan="6" style="padding-top:14px;border:0">`+
-        `<span style="font-weight:680">${esc(r0.objective)}</span>`+
-        `<span style="opacity:.75"> · ${esc(o?o.label:'')}</span>`+
-        `<span style="float:right;font-variant-numeric:tabular-nums">`+
-        `<b>${esc(pct)}</b> <span style="opacity:.65;font-weight:400">${esc(cnt)}</span></span>`+
+      head=`<tr class="obj"><td colspan="${prevM?7:6}">`+
+        `<div class="obj-h"><span class="obj-id">${esc(r0.objective)}</span>`+
+        `<span class="obj-l">${esc(o?o.label:'')}</span>${lightRow(r0.objective)}`+
+        `<span class="obj-p"><b>${esc(pct)}</b> <span>${esc(cnt)}</span></span></div>`+
         /* An objective whose percentage the builder deliberately withholds
            (OO1: Finance's scores only) says why, rather than a bare dash. */
-        (o&&o.pct_note?`<div class="dt" style="opacity:.7">${esc(o.pct_note)}</div>`:'')+
+        (o&&o.pct_note?`<div class="dt obj-note" title="${esc(o.pct_note)}">${esc(o.pct_note)}</div>`:'')+
         `</td></tr>`;
     }
     /* A SCORE-ONLY row (OO1: a pass/fail score from Finance's management
@@ -1373,6 +1575,7 @@ function renderScorecard(snap){
        dimmed and shows its basis, not "Needs: no source". */
     const measured=r.value!=null||r.score!=null;
     if(measured) shown++;
+    const st=stateOf(r); tally[st]++;
     const trend=r.trend?sparkline(r.trend):'';
     const trendNote=r.trend_note?`<div class="dt" style="opacity:.7">${esc(r.trend_note)}</div>`:'';
     const unit=r.trend&&r.trend_unit?`<div class="dt" style="opacity:.6">${esc(r.trend_unit)}</div>`:'';
@@ -1392,7 +1595,7 @@ function renderScorecard(snap){
       ? `<div class="dt" style="opacity:.75"><b>Not ${esc(monthLabel(sel))}</b> — this KR has no monthly form, so it is current state and does not follow the month picker.</div>`
       : '';
     const link=((r0.tab&&r0.tab!=='—')
-      ? ` <button class="lnk" data-go="${esc(r0.tab)}" style="background:none;border:0;color:var(--maki-orange);cursor:pointer;padding:0;font-size:12.5px">open →</button>`
+      ? ` <button class="lnk" data-go="${esc(r0.tab)}">Go to ${esc(pageName(r0.tab))}</button>`
       : '')+
       /* A document the builder says this figure is about (OO3 KR5: the
          month's supplier statement). The builder names it; this only links it. */
@@ -1406,13 +1609,20 @@ function renderScorecard(snap){
        band_status, and the chip follows the month on screen - the builder's
        word, not a decision made here. */
     const prop=((r.band_status!=null)?r.band_status:r0.band_status)==='proposed'
-      ? ` <span class="tag t-b" style="font-size:10.5px">PROPOSED BAND</span>` : '';
+      ? ` <span class="tag t-b">PROPOSED BAND</span>` : '';
     const kind=KIND[r0.source_kind]
-      ? `<span class="dt" style="opacity:.55">${esc(KIND[r0.source_kind])}</span>` : '';
+      ? `<div class="dt kind">${esc(KIND[r0.source_kind])}</div>` : '';
     const owner=r0.owner&&r0.owner!=='Operations'
-      ? ` <span class="tag t-n" style="font-size:10.5px">${esc(r0.owner)}</span>` : '';
-    return head+`<tr${measured?'':' style="opacity:.72"'}>`+
-      `<td><div>${esc(r0.kr)} <span style="opacity:.85">${esc(r0.text||'')}</span>${owner}${prop}</div>${kind}${detail}${ref}${offMonth}</td>`+
+      ? ` <span class="tag t-n">${esc(r0.owner)}</span>` : '';
+    /* The sheet's wording often repeats the KR number ("KR1: ...") beside the
+       KR column that already says it. The echo stays in the page - the row
+       still carries the sheet's exact wording - and is only hidden from view. */
+    const krFull=String(r0.text||''), krEcho=(krFull.match(/^\s*KR\s*\d*\s*[:.]?\s*/i)||[''])[0];
+    const krText=(krEcho?`<span class="kr-echo" aria-hidden="true">${esc(krEcho)}</span>`:'')+esc(krFull.slice(krEcho.length));
+    return head+`<tr class="st-${st}"${measured?'':' style="opacity:.72"'}>`+
+      `<td class="kr"><div class="kr-h"><span class="kr-id"><i class="tl tl-${st}" aria-hidden="true"></i>${esc(r0.kr)}</span>`+
+      `<span class="kr-w"><button type="button" class="kr-t" aria-expanded="false" title="Show how this is measured">${krText}</button>${owner}${prop}</span></div>`+
+      `<div class="kr-more">${detail}${ref}${kind}</div>${offMonth}</td>`+
       /* A long target or figure WRAPS (review, 12/10/2026): OO5 KR1's month
          split at a band change reads "6.7 avg from 12/10 · 7.8 to 11/10 - ...",
          and one nowrap cell that long pushed Score, Status and Trend out of
@@ -1424,6 +1634,7 @@ function renderScorecard(snap){
         : '—'}</td>`+
       `<td class="n">${scoreCell(r)}</td>`+
       `<td>${ragChip(r)}${link}</td>`+
+      (prevM?`<td class="pvc">${prevCell(r0)}</td>`:'')+
       `<td>${trend}${unit}${trendNote}</td></tr>`;
   }).join('');
   /* The Operating KPIs: real measurements Ross uses that are simply not on
@@ -1437,27 +1648,29 @@ function renderScorecard(snap){
       ? `<div class="dt">${esc(k.basis||'')}</div>`
       : `<div class="dt"><b>Needs:</b> ${esc(k.not_measured||'no source')}</div>`;
     const link=(k0.tab&&k0.tab!=='—')
-      ? ` <button class="lnk" data-go="${esc(k0.tab)}" style="background:none;border:0;color:var(--maki-orange);cursor:pointer;padding:0;font-size:12.5px">open →</button>`
+      ? ` <button class="lnk" data-go="${esc(k0.tab)}">Go to ${esc(pageName(k0.tab))}</button>`
       : '';
-    return `<tr${measured?'':' style="opacity:.72"'}>`+
-      `<td><div>${esc(k0.kr)}</div>${detail}</td>`+
+    const kst=stateOf(k);
+    return `<tr class="st-${kst}"${measured?'':' style="opacity:.72"'}>`+
+      `<td class="kr"><div class="kr-h kpi-h"><i class="tl tl-${kst}" aria-hidden="true"></i><button type="button" class="kr-t" aria-expanded="false" title="Show how this is measured">${esc(k0.kr)}</button></div>`+
+      `<div class="kr-more">${detail}</div></td>`+
       `<td class="n" style="white-space:nowrap">${esc(k0.target)}</td>`+
       `<td class="n" style="font-weight:650;white-space:nowrap">${esc(k.display||'—')}</td>`+
       `<td>${ragChip(k)}${link}</td>`+
       `<td>${k.trend?sparkline(k.trend):''}</td></tr>`;
   }).join('');
   const kpiTable=kpis.length
-    ? `<div style="margin-top:22px;font-weight:680">Operating KPIs (not OKRs)</div>`+
-      `<div class="prov" style="margin:2px 0 8px">Measurements Ross uses that are not on the 2026 Operations Input sheet, so they carry no OKR band and no score.</div>`+
+    ? `<h3 class="sc-sub">Operating KPIs</h3>`+
+      `<div class="sc-subnote">Not on the 2026 Operations Input sheet, so no band and no score.</div>`+
       `<table><thead><tr><th>KPI</th><th class="n">Target</th><th class="n">Now</th>`+
       `<th>Status</th><th>Trend</th></tr></thead><tbody>${kpiBody}</tbody></table>`
     : '';
   const ops=s.operations||null;
   const opsNow=ops&&ops.months&&ops.months.length&&sel?(ops.months.find(x=>x.m===sel)||ops):ops;
   const opsLine=opsNow&&opsNow.pct!=null
-    ? `<div style="margin-bottom:10px;font-size:15px">`+
-      `<b style="font-size:20px;font-variant-numeric:tabular-nums">${esc(opsNow.pct)}%</b>`+
-      ` <span style="opacity:.75">Operations · mean of ${esc(opsNow.scored)} of ${esc(opsNow.total)} objectives with a score`+
+    ? `<div class="sc-ops">`+
+      `<b>${esc(opsNow.pct)}%</b>`+
+      ` <span>Operations · mean of ${esc(opsNow.scored)} of ${esc(opsNow.total)} objectives with a score`+
       `${sel?' in '+esc(monthLabel(sel)):''}. OO1 is Finance's and is excluded.</span></div>`
     /* No objective scored this month (e.g. early in the month, when every
        measured KR is still month-to-date): a grey dash and why - never a
@@ -1467,9 +1680,9 @@ function renderScorecard(snap){
        has a scored KR", which the OO1 heading below would contradict. And a
        CLOSED month is not "month-to-date". */
     : opsNow
-    ? `<div style="margin-bottom:10px;font-size:15px">`+
-      `<b style="font-size:20px;color:var(--muted)">—</b>`+
-      ` <span style="opacity:.75">Operations · `+
+    ? `<div class="sc-ops">`+
+      `<b class="nil">—</b>`+
+      ` <span>Operations · `+
       ((objPct(objOf('OO1'))||{}).scored
         ? `none of OO2–OO6 has a scored KR${sel?' in '+esc(monthLabel(sel)):''} - only OO1 does, `+
           `and OO1 is Finance's and is excluded.`
@@ -1480,25 +1693,43 @@ function renderScorecard(snap){
       `</span></div>`
     : '';
   const picker=months.length>1
-    ? `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">`+
-      `<label for="sc-month" style="opacity:.8">Month</label>`+
+    ? `<div class="sc-pick">`+
+      `<label for="sc-month">Month</label>`+
       `<select id="sc-month">`+months.map(m=>
         `<option value="${esc(m)}"${m===sel?' selected':''}>${esc(monthLabel(m))}`+
         `${m===defMonth?' (current)':''}</option>`).join('')+`</select>`+
-      (isDefault?'':`<button class="lnk" id="sc-month-now" style="background:none;border:0;color:var(--maki-orange);cursor:pointer;padding:0">back to ${esc(monthLabel(defMonth))} →</button>`)+
+      (isDefault?'':`<button class="lnk" id="sc-month-now">Back to ${esc(monthLabel(defMonth))}</button>`)+
       `</div>`
     : '';
   /* overflow-x: a table wider than its card scrolls - .card clips, so a
      column pushed past the edge would otherwise simply vanish */
-  el.innerHTML=picker+opsLine+
-    '<div class="sc-x" style="overflow-x:auto"><table><thead><tr><th>Objective / KR</th><th class="n">Target</th><th class="n">Now</th>'+
-    '<th class="n">Score</th><th>Status</th><th>'+(isDefault?'Last 4 weeks':'4 weeks to month end')+'</th></tr></thead><tbody>'+body+'</tbody></table></div>'+
+  const stamp=k=>`<div class="sc-n sc-${k}${tally[k]?'':' zero'}"><b>${esc(tally[k])}</b><span>${ST_LABEL[k]}</span></div>`;
+  const order=['g','a','r','mtd'].concat(tally.rep?['rep']:[],['none']);
+  const all=order.reduce((n,k)=>n+tally[k],0)||1;
+  /* The bar is the same row counts drawn to scale - widths are shares of the
+     rows on screen, nothing more. */
+  const bar=`<div class="sc-bar" role="img" aria-label="${order.map(k=>tally[k]+' '+ST_LABEL[k]).join(', ')}">`+
+    order.filter(k=>tally[k]).map(k=>`<i class="sb-${k}" style="flex:${tally[k]}" title="${tally[k]} ${esc(ST_LABEL[k])}"></i>`).join('')+`</div>`;
+  const summary=`<div class="sc-top"><div class="sc-sum" aria-label="KRs by status">`+
+    order.map(stamp).join('')+`</div>${picker}</div>`+bar;
+  el.innerHTML=summary+opsLine+
+    '<div class="sc-x" style="overflow-x:auto"><table class="sc-tbl"><thead><tr><th>Objective / KR</th><th class="n">Target</th><th class="n">Now</th>'+
+    '<th class="n">Score</th><th>Status</th>'+(prevM?`<th class="pvc">${esc(prevShort)}</th>`:'')+'<th>'+(isDefault?'Last 4 weeks':'4 weeks to month end')+'</th></tr></thead><tbody>'+body+'</tbody></table></div>'+
     kpiTable+
-    `<div class="prov">${esc(shown)} of ${esc(s.total)} measured, ${esc(s.scored==null?'—':s.scored)} scored`+
-    (months.length>1?` · showing <b>${esc(monthLabel(sel))}</b>, which ${esc(monthly)} of ${esc(s.total)} rows are scored for`:'')+
-    `. ${esc(s.basis||'')}`+
-    (months.length>1&&s.month_basis?` ${esc(s.month_basis)}`:'')+`</div>`;
+    `<div class="prov sc-foot">${esc(shown)} of ${esc(s.total)} measured, ${esc(s.scored==null?'—':s.scored)} scored`+
+    (months.length>1?`, showing <b>${esc(monthLabel(sel))}</b>, which ${esc(monthly)} of ${esc(s.total)} rows are scored for`:'')+
+    `. <button type="button" class="lnk" id="sc-basis-t" aria-expanded="false">How scoring works</button>`+
+    `<div class="sc-basis" id="sc-basis">${esc(s.basis||'')}`+
+    (months.length>1&&s.month_basis?` ${esc(s.month_basis)}`:'')+`</div></div>`;
+  renderVerdict();
   el.querySelectorAll('button[data-go]').forEach(b=>b.onclick=()=>gotoPage(b.dataset.go));
+  el.querySelectorAll('.kr-t').forEach(b=>b.onclick=()=>{
+    const tr=b.closest('tr'), on=!tr.classList.contains('open');
+    tr.classList.toggle('open',on); b.setAttribute('aria-expanded',on);});
+  const bt=$('sc-basis-t');
+  if(bt) bt.onclick=()=>{const on=bt.getAttribute('aria-expanded')!=='true';
+    bt.setAttribute('aria-expanded',on); bt.textContent=on?'Hide how scoring works':'How scoring works';
+    $('sc-basis').classList.toggle('on',on);};
   const msel=$('sc-month');
   if(msel) msel.onchange=()=>{ SC_MONTH=msel.value; renderScorecard(SNAP||snap); };
   const mnow=$('sc-month-now');
@@ -2871,13 +3102,19 @@ function render(snap){
   renderScorecard(snap);
   renderKr1();
   $('signals').innerHTML=(snap.signals||[]).length?(snap.signals||[]).map(g=>
-    `<div class="sig" data-t="basis: ${esc(g.basis||'')}">${chip(g.severity==='red'?'r':g.severity==='amber'?'a':'b',
+    `<div class="sig sig-${g.severity==='red'?'r':g.severity==='amber'?'a':'b'}" data-t="basis: ${esc(g.basis||'')}">${chip(g.severity==='red'?'r':g.severity==='amber'?'a':'b',
       g.severity==='red'?'Escalate':g.severity==='amber'?'Review':'Note')}
      <div class="bod"><div class="hd">${esc(g.text)}</div><div class="dt">${esc(g.basis||'')}</div></div></div>`).join('')
     :'<div class="empty">Nothing flagged on this pull</div>';
-  $('gaps').innerHTML=(snap.gaps||[]).length?(snap.gaps||[]).map(g=>
-    `<div class="sig">${chip('n','Gap')}<div class="bod"><div class="dt" style="margin-top:2px">${esc(g)}</div></div></div>`).join('')
+  const gl=snap.gaps||[];
+  $('gaps').innerHTML=gl.length
+    ? `<div class="gap-sum"><b>${esc(gl.length)}</b> known gap${gl.length===1?'':'s'} in this pull. <button type="button" class="lnk" id="gaps-t" aria-expanded="false">Show the list</button></div>`+
+      `<div class="gap-list" id="gap-list">`+gl.map(g=>
+      `<div class="sig">${chip('n','Gap')}<div class="bod"><div class="dt" style="margin-top:2px">${esc(g)}</div></div></div>`).join('')+`</div>`
     :'<div class="empty">No gaps declared</div>';
+  const gt=$('gaps-t');
+  if(gt) gt.onclick=()=>{const on=gt.getAttribute('aria-expanded')!=='true';
+    gt.setAttribute('aria-expanded',on); gt.textContent=on?'Hide the list':'Show the list'; $('gap-list').classList.toggle('on',on);};
 }
 
 async function loadSnap(date){
@@ -3049,4 +3286,27 @@ async function loadDay(){
   } else $('d-asana').innerHTML=`<div class="err">${asaR.reason&&asaR.reason.message==='no-viewer'?'Not available in a plain browser':'Asana unavailable'}</div>`;
 }
 boot();
+/* Section notes (Ross, 04/12/2026): two lines on screen, the rest one click
+   away. Nothing is cut - the full text stays in the page. Notes are filled in
+   by the renderers, so this re-checks whenever the page changes. */
+(function(){
+  let queued=false;
+  const run=()=>{ queued=false;
+    document.querySelectorAll('.card-h .s').forEach(n=>{
+      const nx=n.nextElementSibling; let b=nx&&nx.classList.contains('s-more')?nx:null;
+      if(!n.textContent.trim()){ if(b) b.remove(); return; }
+      if(!n.classList.contains('clamp')) n.classList.add('clamp');
+      if(!n.offsetParent) return;                       /* on a hidden tab: check when it opens */
+      const over=n.classList.contains('open')||n.scrollHeight>n.clientHeight+2;
+      if(over&&!b){ b=document.createElement('button'); b.type='button'; b.className='s-more';
+        b.textContent='Read more'; b.setAttribute('aria-expanded','false');
+        b.onclick=()=>{ const o=n.classList.toggle('open'); b.textContent=o?'Show less':'Read more'; b.setAttribute('aria-expanded',o); };
+        n.after(b); }
+      else if(!over&&b) b.remove();
+    }); };
+  const later=()=>{ if(!queued){ queued=true; requestAnimationFrame(run); } };
+  new MutationObserver(later).observe(document.body,{childList:true,subtree:true,characterData:true});
+  addEventListener('resize',later);
+  document.addEventListener('click',e=>{ if(e.target.closest('#nav')) later(); });
+})();
 </script></body></html>
