@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ops Command</title>
 <!--
   Ops Command shell - reads baked JSON from data/ops_command/ (Pipe 9).
@@ -57,8 +57,10 @@ b,strong{font-weight:650}
 nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -4px}
 nav::-webkit-scrollbar{display:none}
 nav button{flex:0 0 auto;background:none;border:0;border-bottom:3px solid transparent;color:rgba(255,255,255,.66);
-  padding:10px 12px 9px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+  padding:10px 9px 9px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
 nav button:hover{color:#fff}
+nav button.grp{margin-left:11px;position:relative}
+nav button.grp::before{content:"";position:absolute;left:-7px;top:12px;bottom:12px;width:1px;background:rgba(255,255,255,.22)}
 nav button[aria-selected="true"]{color:#fff;border-bottom-color:var(--maki-orange)}
 
 /* ---------- page ---------- */
@@ -86,6 +88,7 @@ nav button[aria-selected="true"]{color:#fff;border-bottom-color:var(--maki-orang
   background:var(--nori);border-radius:0 0 3px 3px}
 .kpi .lb{color:var(--ink);font-size:13px;font-weight:600;line-height:1.3;text-transform:none;letter-spacing:0}
 .kpi .vl{font-size:40px;line-height:1;font-weight:800;font-stretch:var(--cond);letter-spacing:-.01em;margin:10px 0 8px;color:var(--nori)}
+.kpi .vl.vl-txt{font-size:24px;line-height:1.15;margin:12px 0 10px}
 .kpi .sb{color:var(--muted);font-size:12px;line-height:1.4;border-top:1px dashed var(--steel);padding-top:8px}
 .k-g{border-top-color:var(--g)}.k-r{border-top-color:var(--r)}.k-a{border-top-color:var(--a)}
 .k-b{border-top-color:var(--b)}.k-n{border-top-color:var(--n)}.k-o{border-top-color:var(--nori)}
@@ -619,11 +622,14 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtN=v=>v==null?'—':Number(v).toLocaleString('en-GB');
 
-const PAGES=[['p-over','Overview'],['p-train','Training'],['p-comp','Compliance'],
-  ['p-tasks','Task Completion'],['p-maint','Maintenance'],
-  ['p-qual','Quality & Broth'],['p-supp','Supply & Fulfilment'],['p-supi','Supplier Issues'],
-  ['p-cross','Cross-Reference'],['p-sites','Sites'],['p-feeds','Feeds'],['p-day','My day']];
-$('nav').innerHTML=PAGES.map(([id,lb],i)=>`<button role="tab" aria-selected="${i===0}" data-p="${id}">${lb}</button>`).join('');
+/* Tabs in groups (04/12/2026): Overview | people & standards | sites & kit |
+   supply | the system itself. The third field starts a group. */
+const PAGES=[['p-over','Overview'],
+  ['p-train','Training',1],['p-comp','Compliance'],['p-tasks','Task Completion'],
+  ['p-maint','Maintenance',1],['p-sites','Sites'],
+  ['p-supp','Supply & Fulfilment',1],['p-supi','Supplier Issues'],['p-qual','Quality & Broth'],
+  ['p-cross','Cross-Reference',1],['p-feeds','Feeds'],['p-day','My day']];
+$('nav').innerHTML=PAGES.map(([id,lb,g],i)=>`<button role="tab" aria-selected="${i===0}" data-p="${id}"${g?' class="grp"':''}>${lb}</button>`).join('');
 $('nav').addEventListener('click',e=>{
   const b=e.target.closest('button[data-p]'); if(!b) return;
   [...$('nav').children].forEach(x=>x.setAttribute('aria-selected',x===b));
@@ -682,6 +688,16 @@ function siteBoxes(host,items,empty){
    A snapshot baked before this block existed gets an explicit "predates"
    empty state - never a table of zeros. */
 let OTIF_MONTH=null;
+/* '2026-12-04' -> 'Fri 4 Dec 2026'. A label for the reader; the ISO date stays
+   the value everywhere it is used. */
+/* A ticket value that is a name ("Maki Birmingham Ltd") rather than a figure. */
+function vlText(v){ const t=String(v??'').replace(/<[^>]*>/g,'').trim(); return /[A-Za-z]{3,}/.test(t)&&!/^[\d£$€.,%+\-−–—\s/:]+[a-z%]{0,4}$/i.test(t); }
+function ukDay(d){
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||'')); if(!m) return d||'';
+  const dt=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
+  return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dt.getUTCDay()]+' '+(+m[3])+' '+
+    ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]+' '+m[1];
+}
 function monthLabel(m){
   const MN=['January','February','March','April','May','June','July',
             'August','September','October','November','December'];
@@ -1120,7 +1136,7 @@ function openWeekSpendModal(site){
      place - both are real numbers off the order itself. */
   const items=rows.reduce((s,f)=>s+(f.items||0),0);
   const lines=rows.reduce((s,f)=>s+(f.lines||0),0);
-  const kpi=(c,l,v,sb)=>`<div class="kpi k-${c}"><div class="lb">${esc(l)}</div><div class="vl">${v}</div><div class="sb">${esc(sb)}</div></div>`;
+  const kpi=(c,l,v,sb)=>`<div class="kpi k-${c}"><div class="lb">${esc(l)}</div><div class="vl${vlText(v)?' vl-txt':''}">${v}</div><div class="sb">${esc(sb)}</div></div>`;
   const chips='<div class="kpis" style="margin:2px 0 12px;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))">'+
     kpi('o','Total','£'+fmtN(Math.round(tot)),fmtN(ord)+' order'+(ord===1?'':'s'))+
     kpi('o','Items ordered',fmtN(items),fmtN(lines)+' order line'+(lines===1?'':'s'))+
@@ -1858,8 +1874,8 @@ function renderSupTotals(){
 }
 function render(snap){
   SNAP=snap;
-  const kpi=(c,l,v,sb)=>`<div class="kpi k-${c}"><div class="lb">${esc(l)}</div><div class="vl">${v}</div><div class="sb">${esc(sb)}</div></div>`;
-  $('m-pull').textContent=snap.pull_date||'—';
+  const kpi=(c,l,v,sb)=>`<div class="kpi k-${c}"><div class="lb">${esc(l)}</div><div class="vl${vlText(v)?' vl-txt':''}">${v}</div><div class="sb">${esc(sb)}</div></div>`;
+  $('m-pull').textContent=snap.pull_date?ukDay(snap.pull_date):'—';
   $('prov').textContent='source: '+(snap.source||'')+' · generated '+(snap.generated_at||'');
   $('foot').textContent='Ops Command · schema '+(snap.schema_version||'?')+' · Postgres is the system of record.';
 
@@ -1909,7 +1925,7 @@ function render(snap){
     });
   };
   const drawMand=kind=>{
-    const kpi=(c,l,v,sb)=>`<div class="kpi k-${c}"><div class="lb">${esc(l)}</div><div class="vl">${v}</div><div class="sb">${esc(sb)}</div></div>`;
+    const kpi=(c,l,v,sb)=>`<div class="kpi k-${c}"><div class="lb">${esc(l)}</div><div class="vl${vlText(v)?' vl-txt':''}">${v}</div><div class="sb">${esc(sb)}</div></div>`;
     const allSites=(mand.sites||[]), modules=(mand.modules||[]), cells=(mand.cells||[]);
     if(!allSites.length){
       $('tr-kpis').innerHTML='';
@@ -3158,7 +3174,7 @@ async function boot(){
   try{
     IDX=await fetchIndex();
     const ds=(IDX.dates||[]);
-    $('daysel').innerHTML=ds.map(d=>`<option value="${d}">${d}</option>`).join('');
+    $('daysel').innerHTML=ds.map(d=>`<option value="${d}">${ukDay(d)}</option>`).join('');
     $('daysel').onchange=e=>loadSnap(e.target.value).catch(er=>$('banner').innerHTML=`<div class="err">${esc(er.message)}</div>`);
     $('range-btns').addEventListener('click',e=>{
       const b=e.target.closest('.fbtn'); if(!b) return;
