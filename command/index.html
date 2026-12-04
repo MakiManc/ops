@@ -354,6 +354,21 @@ td.kr>.dt{font-size:12.5px;color:var(--a);margin:4px 0 0 calc(3.6em + 8px)}
 @media (max-width:980px){.vd{grid-template-columns:1fr}}
 @media (max-width:640px){.card{padding:16px 14px 18px}.sig-r,.sig-a{margin:0 -14px;padding:12px 14px}.vd{padding:18px 14px}}
 
+/* ---------- tab summaries ---------- */
+.glance:empty{display:none}
+.gl{background:var(--nori);color:#fff;border-radius:4px;padding:18px 22px;margin:0 0 18px}
+.gl-h{font-size:24px;line-height:1.15;font-weight:800;font-stretch:var(--cond);display:flex;align-items:center;gap:10px}
+.gl-h .tl{width:14px;height:14px}
+.gl-s{color:rgba(255,255,255,.72);font-size:13.5px;margin-top:5px;max-width:90ch}
+.gl-l{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:7px}
+.gl-l li{font-size:14px;line-height:1.45;color:rgba(255,255,255,.9)}
+.gl-l li b{color:#fff;font-weight:650}
+.gl-l li em{font-style:normal;color:rgba(255,255,255,.6);font-size:13px}
+.gl-l li .tl{margin-right:7px}
+.gl-l a{color:var(--maki-orange-soft);font-weight:600}
+.gl-sep{color:rgba(255,255,255,.4)}
+@media (max-width:640px){.gl{padding:16px 14px}.gl-h{font-size:21px}}
+
 @media (max-width:640px){
   .rail-in,.wrap{padding-left:14px;padding-right:14px}
   .brand h1{font-size:32px}
@@ -405,6 +420,7 @@ td.kr>.dt{font-size:12.5px;color:var(--a);margin:4px 0 0 calc(3.6em + 8px)}
 </div>
 
 <div class="page" id="p-train">
+  <div class="glance" id="gl-train"></div>
   <div class="filters" id="tr-mode"></div>
   <div class="filters" id="tr-filter"></div>
   <div class="kpis" id="tr-kpis"></div>
@@ -423,6 +439,7 @@ td.kr>.dt{font-size:12.5px;color:var(--a);margin:4px 0 0 calc(3.6em + 8px)}
 </div>
 
 <div class="page" id="p-comp">
+  <div class="glance" id="gl-comp"></div>
   <div class="cols">
     <div class="card"><div class="card-h"><div class="t">Form completion</div>
       <div class="s">GetCompliant forms · completed vs ongoing · current state, not sliced by the date range above</div></div>
@@ -451,6 +468,7 @@ td.kr>.dt{font-size:12.5px;color:var(--a);margin:4px 0 0 calc(3.6em + 8px)}
 </div>
 
 <div class="page" id="p-maint">
+  <div class="glance" id="gl-maint"></div>
   <!-- M&R Facilities app (25/09/2026): the system of record for statutory
        compliance and PPM, and the drill-down for OO2 KR1/KR2/KR4 on the
        Overview. Read-only; every figure is baked into snap.maintenance.facilities. -->
@@ -504,6 +522,7 @@ td.kr>.dt{font-size:12.5px;color:var(--a);margin:4px 0 0 calc(3.6em + 8px)}
 </div>
 
 <div class="page" id="p-supp">
+  <div class="glance" id="gl-supp"></div>
   <div class="kpis" id="supp-kpis"></div>
   <div class="card"><div class="card-h"><div class="t">Projected spend this week — by site &amp; supplier</div>
     <div class="s" id="fa-aging-sub">Kobas Outstanding Stock Orders · orders due this Mon–Sun, by target delivery date · click a site for its supplier breakdown · a projection, not a confirmed spend figure (see note)</div></div>
@@ -533,6 +552,7 @@ td.kr>.dt{font-size:12.5px;color:var(--a);margin:4px 0 0 calc(3.6em + 8px)}
 </div>
 
 <div class="page" id="p-supi">
+  <div class="glance" id="gl-supi"></div>
   <div id="sq-note"></div>
   <div class="kpis" id="sq-kpis"></div>
   <div class="card"><div class="card-h"><div class="t">KR1 &mdash; delivery issues raised, by month</div>
@@ -885,6 +905,99 @@ function weekOf(d){                     // Monday of the week containing an ISO 
    line-end direct labels + legend + tooltips. */
 const SQ_COLORS=['#2a78d6','#eb6834','#1baf7a','#eda100','#e87ba4'];
 let SQ_MODE='open';                     // open-first by default (Ross's direction)
+/* TAB SUMMARIES (Ross, 04/12/2026: make every tab as readable as the Overview).
+   Each tab opens with a few plain sentences: the headline, the worst few, and
+   what to look at. Every figure is one the builder already produced - a group
+   total, a KR verdict, or the top of a list the builder sorted worst first.
+   Nothing is summed, averaged or thresholded here; where the builder gave no
+   verdict there is no traffic light. */
+function renderGlances(snap){
+  const gbp=v=>'£'+fmtN(Math.round(v||0));
+  const pct=v=>v==null?'—':(Math.round(v*10)/10)+'%';
+  const kr=(o,k)=>((snap.scorecard||{}).rows||[]).find(r=>r.objective===o&&r.kr===k)||null;
+  const light=r=>r&&r.rag?`<i class="tl tl-${r.rag==='green'?'g':r.rag==='amber'?'a':'r'}" aria-hidden="true"></i>`:'';
+  const paint=(id,head,sub,lines,go)=>{ const el=$(id); if(!el) return;
+    if(!head){ el.innerHTML=''; return; }
+    el.innerHTML=`<section class="gl"><div class="gl-head"><div class="gl-h">${head}</div>`+
+      (sub?`<div class="gl-s">${sub}</div>`:'')+`</div>`+
+      `<ul class="gl-l">${lines.filter(Boolean).map(l=>`<li>${l}</li>`).join('')}</ul></section>`; };
+  const list=(arr,f)=>arr.map(f).join('<span class="gl-sep">, </span>');
+
+  /* Training: mandatory modules; the builder sorts sites worst first */
+  const tm=(snap.training||{}).mandatory||{}, ts=tm.sites||[];
+  if(ts.length){
+    const overdue=ts.filter(x=>x.people_overdue>0).length;
+    paint('gl-train',
+      `Lowest mandatory training: ${esc(ts[0].site)}, ${pct(ts[0].pct)}`,
+      '',
+      [`<b>Worst three sites:</b> `+list(ts.slice(0,3),x=>`${esc(x.site)} ${pct(x.pct)} <em>(${fmtN(x.people_overdue)} of ${fmtN(x.people)} people overdue)</em>`),
+       `<b>${fmtN(overdue)} of ${fmtN(ts.length)} sites</b> have at least one person overdue on a mandatory module.`,
+       `Mandatory modules tracked: ${esc((tm.modules||[]).length)}. Use the filters below to see one region or all modules.`]);
+  }
+
+  /* Compliance: scheduled-task areas and form completion */
+  const ca=((snap.compliance||{}).areas||[]).filter(a=>a.overdue>0).sort((a,b)=>b.overdue-a.overdue);
+  const cf=((snap.compliance||{}).forms||[]).filter(f=>f.live&&!f.archived&&!f.deleted&&f.pct_complete!=null);
+  const low=cf.slice().sort((a,b)=>a.pct_complete-b.pct_complete).slice(0,3);
+  const dev=cf.filter(f=>f.open>0).sort((a,b)=>b.open-a.open).slice(0,3);
+  if(ca.length||low.length){
+    paint('gl-comp',
+      ca.length?`${fmtN(ca.length)} checklist area${ca.length===1?'':'s'} with overdue tasks; worst is ${esc(ca[0].area)} (${fmtN(ca[0].overdue)} of ${fmtN(ca[0].tasks)})`:'No checklist area has overdue tasks',
+      '',
+      [ca.length>1?`<b>Overdue by area:</b> `+list(ca.slice(0,4),a=>`${esc(a.area==='(no area)'?'No area set':a.area)} ${fmtN(a.overdue)}`):'',
+       low.length?`<b>Lowest form completion:</b> `+list(low,f=>`${esc(String(f.form).trim())} ${pct(f.pct_complete)}`):'',
+       dev.length?`<b>Most open deviations:</b> `+list(dev,f=>`${esc(String(f.form).trim())} ${fmtN(f.open)}`):'']);
+  }
+
+  /* Maintenance: the Facilities app's own group figures and worst-first sites */
+  const fc=(snap.maintenance||{}).facilities||{};
+  if(fc.status==='ok'&&fc.group){
+    const g=fc.group, k4=kr('OO2','KR4'), k1=kr('OO2','KR1');
+    const worst=(fc.sites||[]).slice(0,3);
+    const con=(fc.contractors||[]).filter(c=>c.overdue>0).sort((a,b)=>b.overdue-a.overdue).slice(0,3);
+    const f=fc.faults||{};
+    paint('gl-maint',
+      `${light(k4)}Statutory compliance ${pct(g.kr4_pct)} across ${fmtN(fc.n_sites)} sites, target 100%`,
+      `${fmtN(g.overdue)} items overdue and ${fmtN(g.no_evidence)} with no certificate on file. From the M&R Facilities app, ${esc(ukDay(fc.as_of))}.`,
+      [worst.length?`<b>Lowest sites:</b> `+list(worst,x=>`${esc(x.trading_name||x.site)} ${pct(x.kr4_pct)}`+
+        (x.oldest_overdue_days!=null?` <em>(oldest overdue ${fmtN(x.oldest_overdue_days)} days)</em>`:'')):'',
+       g.kr1_pct!=null?`${light(k1)}<b>PPM on time:</b> ${pct(g.kr1_pct)} (${fmtN(g.kr1_ok)} of ${fmtN(g.kr1_n)}), target 95%.`:'',
+       con.length?`<b>Most overdue by contractor:</b> `+list(con,c=>`${esc(c.name)} ${fmtN(c.overdue)}`):'',
+       `<b>Open faults:</b> ${fmtN(f.open)}${f.open_over_14d?`, ${fmtN(f.open_over_14d)} open over 14 days`:''}${f.assets_down?`, ${fmtN(f.assets_down)} assets down`:''}.`]);
+  }
+
+  /* Supply & Fulfilment: this week's orders and price movement */
+  const sp=snap.supply||{}, wt=sp.week_totals;
+  if(wt){
+    const top=(sp.supplier_totals||[]).slice(0,3);
+    const spk=(sp.spikes_by_supplier||[]).slice(0,3);
+    const miss=((sp.coverage||{}).suppliers_missing_from_emails||[]);
+    const sus=sp.price_suspect||[];
+    paint('gl-supp',
+      `${gbp(wt.value_gbp)} of orders due this week, ${fmtN(wt.orders)} orders`,
+      `Week ${esc(ukDay(sp.week_start))} to ${esc(ukDay(sp.week_end))}, as placed in Kobas.`,
+      [top.length?`<b>Biggest suppliers:</b> `+list(top,x=>`${esc(x.supplier_canon||x.supplier)} ${gbp(x.value_gbp)}`):'',
+       spk.length?`<b>Most price spikes this month:</b> `+list(spk,x=>`${esc(x.supplier_canon||x.supplier)} ${fmtN(x.spikes)}`):'',
+       sus.length?`<b>${fmtN(sus.length)} price change${sus.length===1?'':'s'} look mis-keyed</b> (for example ${esc(sus[0].item)}), so check them in Kobas before acting.`:'',
+       miss.length?`<b>Missing from spend:</b> ${fmtN(miss.length)} suppliers send no Kobas confirmation email (${esc(miss.slice(0,4).join(', '))}${miss.length>4?' and others':''}).`:'']);
+  }
+
+  /* Supplier Issues: KR1 month and the open backlog */
+  const su=snap.suppliers||{}, km=((su.kr1||{}).months||[]).slice(-1)[0];
+  if(km){
+    const by=(km.suppliers||[]).slice().sort((a,b)=>b.issues-a.issues).slice(0,4);
+    const k=kr('OO3','KR1');
+    const back=(su.totals||[]).filter(t=>t.open>0).sort((a,b)=>b.open-a.open).slice(0,3);
+    const st=((su.statements||{}).monthly||[])[0];
+    paint('gl-supi',
+      `${light(k)}${fmtN(km.issues)} delivery issue${km.issues===1?'':'s'} raised in ${esc(monthLabel(km.month))}, target ${esc(km.target)} or fewer`,
+      km.mtd?`Month to date, so not judged yet.${km.last_answer?` Answers so far reach ${esc(ukDay(km.last_answer))}.`:''}`:(km.rag?'':'Not judged.'),
+      [by.length?`<b>By supplier:</b> `+list(by,x=>`${esc(x.supplier)} ${fmtN(x.issues)}`):'',
+       back.length?`<b>Biggest open form backlogs:</b> `+list(back,x=>`${esc(x.supplier)} ${fmtN(x.open)}`):'',
+       st?`<b>${esc(monthLabel(st.month))} supplier statement:</b> ${st.final?'final':'draft'}, ${fmtN(st.forms)} forms across ${fmtN(st.suppliers)} suppliers`+
+         (st.url?`. <a href="${esc(st.url)}" target="_blank" rel="noopener">Open the statement</a>`:'')+`.`:'']);
+  }
+}
 function pageName(id){const p=PAGES.find(x=>x[0]===id); return p?p[1]:'tab';}
 function gotoPage(id){const b=[...$('nav').children].find(x=>x.dataset.p===id); if(b) b.click();}
 function openSiteIssuesModal(site){
@@ -3117,6 +3230,7 @@ function render(snap){
     kpi('g','Feeds healthy',fmtN(s.feeds_ok),'fresh in the warehouse');
   renderScorecard(snap);
   renderKr1();
+  try{ renderGlances(snap); }catch(e){ console.error('glance',e); }
   $('signals').innerHTML=(snap.signals||[]).length?(snap.signals||[]).map(g=>
     `<div class="sig sig-${g.severity==='red'?'r':g.severity==='amber'?'a':'b'}" data-t="basis: ${esc(g.basis||'')}">${chip(g.severity==='red'?'r':g.severity==='amber'?'a':'b',
       g.severity==='red'?'Escalate':g.severity==='amber'?'Review':'Note')}
