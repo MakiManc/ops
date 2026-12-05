@@ -1,11 +1,19 @@
 {
- "attempted_at": "2026-12-04T08:34:51Z",
- "cause": "not_shared",
- "detail": "HTTP 403 - the Operations Input sheet is not shared with the service account. It is shared to the makiramen.com domain, which does not include a service account; Matthew needs to share it with the service account as Viewer",
- "failing_since": "2026-10-10T19:34:21Z",
- "http_status": 403,
- "last_ok_at": null,
- "ok": false,
- "series_missing": {},
- "series_read": []
+ "attempted_at": "2026-12-05T08:39:22Z",
+ "cause": "ok",
+ "detail": "read every series",
+ "failing_since": null,
+ "http_status": 200,
+ "last_ok_at": "2026-12-05T08:39:22Z",
+ "ok": true,
+ "series_missing": {
+  "oo6_kr1": "not_located",
+  "oo6_kr2_invoiced": "not_located"
+ },
+ "series_read": [
+  "oo2_kr3",
+  "oo3_kr3",
+  "oo4_kr1",
+  "oo4_kr4"
+ ]
 }
