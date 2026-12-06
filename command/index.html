@@ -369,6 +369,31 @@ td.kr>.dt{font-size:12.5px;color:var(--a);margin:4px 0 0 calc(3.6em + 8px)}
 .gl-sep{color:rgba(255,255,255,.4)}
 @media (max-width:640px){.gl{padding:16px 14px}.gl-h{font-size:21px}}
 
+/* ---------- month strip ---------- */
+.ms{display:inline-flex;gap:4px;align-items:center}
+.ms .tl{width:13px;height:13px}
+.ms .tl.on{outline:2px solid var(--nori);outline-offset:2px}
+.tl-blank{background:transparent;box-shadow:inset 0 0 0 1.5px var(--steel)}
+.ms .tl-blank{box-shadow:none;background:radial-gradient(circle,var(--steel) 2px,transparent 2.5px)}
+/* ---------- since the last bake ---------- */
+.sn{background:var(--slip);border:1px solid var(--steel);border-left:5px solid var(--maki-orange);border-radius:4px;padding:16px 22px;margin:0 0 18px}
+.sn-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sn-head h2{margin:0;font-size:22px;font-weight:800;font-stretch:var(--cond);color:var(--nori)}
+.sn-head span{color:var(--muted);font-size:13px}
+.sn ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
+.sn ul.sn-rest{display:none}.sn ul.sn-rest.on{display:grid}
+.sn li{font-size:14px;line-height:1.45;display:block}
+.sn li .tl{margin-right:8px;vertical-align:-1px}
+.sn li .tl-blank{box-shadow:inset 0 0 0 1.5px var(--faint)}
+.sn-k{font-weight:700;color:var(--nori);margin-right:2px}
+.sn-was{color:var(--muted)}
+.sn-to{color:var(--faint);margin:0 5px}
+.sn li b{font-weight:700}
+.sn-v{font-size:12px;font-weight:700;padding:1px 7px;border-radius:3px;margin-left:4px}
+.sn-g{background:var(--tl-g);color:#fff}.sn-a{background:var(--tl-a);color:#2B1D00}.sn-r{background:var(--tl-r);color:#fff}
+.sn-d{color:var(--muted);font-size:13px}
+.sn .lnk{margin-top:8px}
+
 @media (max-width:640px){
   .rail-in,.wrap{padding-left:14px;padding-right:14px}
   .brand h1{font-size:32px}
@@ -407,6 +432,7 @@ td.kr>.dt{font-size:12.5px;color:var(--a);margin:4px 0 0 calc(3.6em + 8px)}
 
 <div class="page on" id="p-over">
   <div class="kpis" id="kpis"></div>
+  <div id="since"></div>
   <div id="verdict"></div>
   <div class="card"><div class="card-h"><div class="t">Needs attention</div>
     <div class="s">Current state across the estate. Hover a line to see how it was worked out; these do not follow the date range.</div></div>
@@ -1628,6 +1654,21 @@ function renderScorecard(snap){
     return `<span class="pv" title="${esc(monthLabel(prevM))}: ${esc(ST_LABEL[st])}${v.display?' - '+esc(v.display):''}">`+
       `<i class="tl tl-${st}" aria-hidden="true"></i>${v.score!=null?`<b>${esc(v.score)}</b>`:''}</span>`; };
   const prevShort=prevM?monthLabel(prevM).slice(0,3):'';
+  /* MONTH STRIP (06/12/2026): the last five months the builder scored, oldest
+     to newest, one light each, so a KR that keeps missing shows as a run of
+     red. Each light is the builder's verdict for that month - a lookup. The
+     month on screen is ringed. A KR with no month-by-month history shows only
+     its current light. */
+  const stripM=months.slice(0,5).slice().reverse();
+  const stripHead=stripM.length?monthLabel(stripM[0]).slice(0,3)+'–'+monthLabel(stripM[stripM.length-1]).slice(0,3):'';
+  const stripCell=r0=>{
+    const hist=r0.months&&r0.months.length;
+    return `<span class="ms">`+stripM.map(m=>{
+      const v=hist?(r0.months.find(x=>x.m===m)||null):(m===defMonth?r0:null);
+      const st=v?stateOf(v):'blank';
+      const tip=`${monthLabel(m)}: `+(v?ST_LABEL[st]+(v.display?' - '+v.display:''):'no figure');
+      return `<i class="tl tl-${st}${m===sel?' on':''}" title="${esc(tip)}" aria-label="${esc(tip)}"></i>`;
+    }).join('')+`</span>`; };
   /* THE MONTH AT A GLANCE (Ross, 04/12/2026: "Michael's is easily readable").
      The last completed month, read off the verdicts the builder already gave
      each KR, split into what is working and what to focus on - plus where the
@@ -1690,7 +1731,7 @@ function renderScorecard(snap){
       const o=objOf(r0.objective), p=objPct(o);
       const pct=p&&p.pct!=null?`${p.pct}%`:'—';
       const cnt=p?`${p.scored} of ${p.total} scored`:'';
-      head=`<tr class="obj"><td colspan="${prevM?7:6}">`+
+      head=`<tr class="obj"><td colspan="${stripM.length?7:6}">`+
         `<div class="obj-h"><span class="obj-id">${esc(r0.objective)}</span>`+
         `<span class="obj-l">${esc(o?o.label:'')}</span>${lightRow(r0.objective)}`+
         `<span class="obj-p"><b>${esc(pct)}</b> <span>${esc(cnt)}</span></span></div>`+
@@ -1763,7 +1804,7 @@ function renderScorecard(snap){
         : '—'}</td>`+
       `<td class="n">${scoreCell(r)}</td>`+
       `<td>${ragChip(r)}${link}</td>`+
-      (prevM?`<td class="pvc">${prevCell(r0)}</td>`:'')+
+      (stripM.length?`<td class="pvc">${stripCell(r0)}</td>`:'')+
       `<td>${trend}${unit}${trendNote}</td></tr>`;
   }).join('');
   /* The Operating KPIs: real measurements Ross uses that are simply not on
@@ -1843,7 +1884,7 @@ function renderScorecard(snap){
     order.map(stamp).join('')+`</div>${picker}</div>`+bar;
   el.innerHTML=summary+opsLine+
     '<div class="sc-x" style="overflow-x:auto"><table class="sc-tbl"><thead><tr><th>Objective / KR</th><th class="n">Target</th><th class="n">Now</th>'+
-    '<th class="n">Score</th><th>Status</th>'+(prevM?`<th class="pvc">${esc(prevShort)}</th>`:'')+'<th>'+(isDefault?'Last 4 weeks':'4 weeks to month end')+'</th></tr></thead><tbody>'+body+'</tbody></table></div>'+
+    '<th class="n">Score</th><th>Status</th>'+(stripM.length?`<th class="pvc">${esc(stripHead)}</th>`:'')+'<th>'+(isDefault?'Last 4 weeks':'4 weeks to month end')+'</th></tr></thead><tbody>'+body+'</tbody></table></div>'+
     kpiTable+
     `<div class="prov sc-foot">${esc(shown)} of ${esc(s.total)} measured, ${esc(s.scored==null?'—':s.scored)} scored`+
     (months.length>1?`, showing <b>${esc(monthLabel(sel))}</b>, which ${esc(monthly)} of ${esc(s.total)} rows are scored for`:'')+
@@ -3251,6 +3292,79 @@ async function loadSnap(date){
   const r=await fetch(BASE+'snapshot_'+date+'.json'+cb(),{cache:'no-store'});
   if(!r.ok) throw new Error('snapshot_'+date+'.json → HTTP '+r.status);
   SNAP=await r.json(); calcEV(); render(SNAP);
+  loadSince(date).catch(e=>{ console.error('since',e); $('since').innerHTML=''; });
+}
+/* SINCE THE LAST BAKE (06/12/2026): what moved between the snapshot on screen
+   and the one before it. Both are finished bakes, so every line is "was X, now
+   Y" read from the two files - no figure is worked out here, and no arrow says
+   better or worse where the builder gave no verdict. */
+let PREV=null;
+async function loadSince(date){
+  const ds=(IDX&&IDX.dates)||[], i=ds.indexOf(date), pd=i>=0?ds[i+1]:null;
+  if(!pd){ $('since').innerHTML=''; return; }
+  if(!PREV||PREV.pull_date!==pd){
+    const r=await fetch(BASE+'snapshot_'+pd+'.json'+cb(),{cache:'no-store'});
+    if(!r.ok) throw new Error('snapshot_'+pd+'.json → HTTP '+r.status);
+    PREV=await r.json();
+  }
+  if(SNAP&&SNAP.pull_date===date) renderSince(SNAP,PREV);
+}
+function renderSince(now,was){
+  const box=$('since'); if(!box) return;
+  const out=[];                      // {w: weight for order, html}
+  const lt=st=>`<i class="tl tl-${st}" aria-hidden="true"></i>`;
+  const stOf=r=>r==null?'none':r.rag==='green'?'g':r.rag==='amber'?'a':r.rag==='red'?'r':(r.mtd&&r.value!=null)?'mtd':(r.value!=null||r.score!=null)?'rep':'none';
+  const strip=t=>String(t||'').replace(/^\s*KR\s*\d*\s*[:.]?\s*/i,'');
+  const mv=(a,b)=>`<span class="sn-was">${esc(a==null?'—':a)}</span><span class="sn-to" aria-label="now">→</span><b>${esc(b==null?'—':b)}</b>`;
+  /* KRs, for the month the builder is scoring now */
+  const nsc=now.scorecard||{}, wsc=was.scorecard||{}, m=nsc.month;
+  const at=(r,mm)=>!r?null:(r.months&&r.months.length)?(r.months.find(x=>x.m===mm)||null):r;
+  (nsc.rows||[]).forEach(r=>{
+    const p=(wsc.rows||[]).find(x=>x.objective===r.objective&&x.kr===r.kr);
+    const a=at(p,m), b=at(r,m);
+    const da=a&&a.display||null, db=b&&b.display||null, sa=stOf(a), sb=stOf(b);
+    if(da===db&&sa===sb) return;
+    const verdict=sa!==sb&&['g','a','r'].includes(sb);
+    out.push({w:verdict?(sb==='r'?0:1):3, html:`${lt(sb)}<span class="sn-k">${esc(r.objective)} ${esc(r.kr)}</span> ${esc(strip(r.text))}: ${mv(da,db)}`+
+      (verdict?` <span class="sn-v sn-${sb}">now ${sb==='g'?'on target':sb==='a'?'within tolerance':'off target'}</span>`:'')});
+  });
+  /* Facilities app group figures */
+  const fg=((now.maintenance||{}).facilities||{}).group, pg=((was.maintenance||{}).facilities||{}).group;
+  if(fg&&pg){
+    [['kr4_pct','Statutory compliance','%'],['overdue','Statutory items overdue',''],['no_evidence','Items with no certificate','']].forEach(([k,l,u])=>{
+      if(fg[k]!==pg[k]&&fg[k]!=null) out.push({w:2,html:`${lt('blank')}<span class="sn-k">Maintenance</span> ${l}: ${mv(pg[k]==null?null:pg[k]+u,fg[k]+u)}`});
+    });
+    const ns=((now.maintenance||{}).facilities||{}).sites||[], ps=((was.maintenance||{}).facilities||{}).sites||[];
+    const moved=ns.filter(x=>{const p=ps.find(y=>y.code===x.code); return p&&p.kr4_pct!==x.kr4_pct;});
+    if(moved.length) out.push({w:4,html:`${lt('blank')}<span class="sn-k">Maintenance</span> Site compliance moved at ${moved.slice(0,4).map(x=>{
+      const p=ps.find(y=>y.code===x.code); return `${esc(x.trading_name||x.site)} ${mv(p.kr4_pct+'%',x.kr4_pct+'%')}`;}).join(', ')}${moved.length>4?` and ${moved.length-4} more`:''}`});
+    const nf=((now.maintenance||{}).facilities||{}).faults||{}, pf=((was.maintenance||{}).facilities||{}).faults||{};
+    if(nf.open!==pf.open&&nf.open!=null) out.push({w:2,html:`${lt('blank')}<span class="sn-k">Maintenance</span> Open faults: ${mv(pf.open,nf.open)}`});
+  }
+  /* Delivery issues this month, by supplier */
+  const nk=(((now.suppliers||{}).kr1||{}).months||[]).slice(-1)[0], pk=(((was.suppliers||{}).kr1||{}).months||[]).find(x=>nk&&x.month===nk.month);
+  if(nk&&pk&&nk.issues!==pk.issues){
+    const sup=(nk.suppliers||[]).filter(x=>{const p=(pk.suppliers||[]).find(y=>y.supplier===x.supplier); return !p||p.issues!==x.issues;});
+    out.push({w:2,html:`${lt('blank')}<span class="sn-k">Suppliers</span> Delivery issues in ${esc(monthLabel(nk.month))}: ${mv(pk.issues,nk.issues)}`+
+      (sup.length?` <span class="sn-d">(${sup.map(x=>{const p=(pk.suppliers||[]).find(y=>y.supplier===x.supplier); return `${esc(x.supplier)} ${p?esc(p.issues)+'→':''}${esc(x.issues)}`;}).join(', ')})</span>`:'')});
+  }
+  /* New escalations */
+  const ws=new Set((was.signals||[]).map(g=>g.text));
+  (now.signals||[]).filter(g=>!ws.has(g.text)).forEach(g=>out.push({w:g.severity==='red'?0:2,
+    html:`${lt(g.severity==='red'?'r':g.severity==='amber'?'a':'blank')}<span class="sn-k">Flagged</span> ${esc(g.text)}`}));
+  /* Feeds that broke or recovered */
+  const wf={}; (was.feed_health||[]).forEach(f=>{wf[f.feed]=f.verdict;});
+  const broke=(now.feed_health||[]).filter(f=>wf[f.feed]&&wf[f.feed]!==f.verdict);
+  if(broke.length) out.push({w:5,html:`${lt('blank')}<span class="sn-k">Feeds</span> ${broke.slice(0,4).map(f=>`${esc(f.feed)} ${mv(wf[f.feed],f.verdict)}`).join(', ')}${broke.length>4?` and ${broke.length-4} more`:''}`});
+
+  out.sort((a,b)=>a.w-b.w);
+  const shown=out.slice(0,10);
+  box.innerHTML=`<section class="sn" aria-label="Since the last bake"><div class="sn-head"><h2>Since ${esc(ukDay(was.pull_date))}</h2>`+
+    `<span>${out.length?`${out.length} change${out.length===1?'':'s'} between the last two bakes`:'No change between the last two bakes'}</span></div>`+
+    (shown.length?`<ul>${shown.map(x=>`<li>${x.html}</li>`).join('')}</ul>`:'')+
+    (out.length>shown.length?`<button type="button" class="lnk" id="sn-more">Show ${out.length-shown.length} more</button><ul class="sn-rest">${out.slice(10).map(x=>`<li>${x.html}</li>`).join('')}</ul>`:'')+
+    `</section>`;
+  const mb=$('sn-more'); if(mb) mb.onclick=()=>{ box.querySelector('.sn-rest').classList.add('on'); mb.remove(); };
 }
 async function fetchIndex(){
   let lastErr;
