@@ -2,9 +2,9 @@
  "source": "Google Sheet 'Required Maintenance/Repair (Responses)' (owned by lincoln@makiramen.com), worksheet 'Form responses 1' (gid 1754461106) - the Google Form responses themselves, one row per submission",
  "source_url": "https://docs.google.com/spreadsheets/d/1_ssmA8xOdmdb8tKspL4qVvQ5DWYM1lVvI83iwrEyClA/edit#gid=1754461106",
  "source_kind": "form_responses",
- "source_as_of": "2026-12-04",
+ "source_as_of": "2026-12-05",
  "first_submission": "2024-01-13",
- "pulled_at": "2026-12-05T08:39:19Z",
+ "pulled_at": "2026-12-06T08:27:59Z",
  "pulled_by": "builders/refresh_maintenance.py (service account, headless)",
  "unresolved_site_labels": [
   "Factory - Dalkeith Road, Edinburgh",
@@ -16,6 +16,18 @@
   "RHQ"
  ],
  "tasks": [
+  {
+   "site": "Maki METRO",
+   "raw_site": "Maki 15 - Metrocentre, Newcastle",
+   "d": "2026-12-05",
+   "issue": "Kp sink needs new seal as water keeps flowing through gap",
+   "comment": "",
+   "status": "ongoing",
+   "urgency": "High Priority",
+   "completed_on": null,
+   "cost": null,
+   "raised_by": "Howard chan"
+  },
   {
    "site": "Maki Manchester LTD",
    "raw_site": "Maki 9 - York St - Manchester",
@@ -69,7 +81,7 @@
    "raw_site": "Maki 3 - Fountainbridge, Edinburgh",
    "d": "2026-12-04",
    "issue": "Pipe in the drinks store leaking again (disregard the identical one submitted for M8, that was a misclick)",
-   "comment": "",
+   "comment": "KRIS",
    "status": "ongoing",
    "urgency": "Medium Priority",
    "completed_on": null,
@@ -81,7 +93,7 @@
    "raw_site": "Maki 3 - Fountainbridge, Edinburgh",
    "d": "2026-12-04",
    "issue": "Pipe in the drinks store leaking again",
-   "comment": "",
+   "comment": "KRIS",
    "status": "ongoing",
    "urgency": "Medium Priority",
    "completed_on": null,
