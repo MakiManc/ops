@@ -394,6 +394,30 @@ td.kr>.dt{font-size:12.5px;color:var(--a);margin:4px 0 0 calc(3.6em + 8px)}
 .sn-d{color:var(--muted);font-size:13px}
 .sn .lnk{margin-top:8px}
 
+/* ---------- site page ---------- */
+.st-a{all:unset;cursor:pointer;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.st-a:hover{color:var(--maki-orange-soft)}
+.st-a:focus-visible{outline:2px solid var(--maki-orange)}
+.card .st-a:hover,.sig .st-a:hover{color:var(--maki-orange)}
+.st-bar{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:13px;color:var(--muted)}
+.st-bar .lnk{font-size:14px}
+.st-head{background:var(--nori);color:#fff;border-radius:4px;padding:20px 22px;margin:0 0 18px}
+.st-head h2{margin:0;font-size:38px;line-height:1;font-weight:800;font-stretch:var(--cond)}
+.st-meta{color:rgba(255,255,255,.7);font-size:13px;margin-top:8px}
+.st-kpis{margin-top:0}
+.st-h4{margin:16px 0 6px;font-size:13px;font-weight:700;color:var(--nori)}
+.st-list{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:13.5px}
+.st-list span{color:var(--muted)}
+b.neg{color:var(--r)}
+#st-body .prov a{color:var(--nori);font-weight:600}
+#st-body .prov a:hover{color:var(--maki-orange)}
+.st-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}
+.st-grid h4{margin:0 0 8px;font-size:13px;color:rgba(255,255,255,.75);font-weight:700}
+.st-chip{all:unset;box-sizing:border-box;display:inline-block;margin:0 6px 6px 0;padding:6px 10px;border-radius:4px;background:rgba(255,255,255,.09);font-size:13.5px;font-weight:600;cursor:pointer}
+.st-chip:hover{background:var(--maki-orange)}
+.st-chip:focus-visible{outline:2px solid var(--maki-orange)}
+@media (max-width:860px){.st-grid{grid-template-columns:1fr}}
+
 @media (max-width:640px){
   .rail-in,.wrap{padding-left:14px;padding-right:14px}
   .brand h1{font-size:32px}
@@ -483,6 +507,7 @@ td.kr>.dt{font-size:12.5px;color:var(--a);margin:4px 0 0 calc(3.6em + 8px)}
 </div>
 
 <div class="page" id="p-tasks">
+  <div class="glance" id="gl-tasks"></div>
   <div id="tk-note"></div>
   <div class="kpis" id="tk-kpis"></div>
   <div class="card"><div class="card-h"><div class="t">Scheduled task completion — on time, by site</div>
@@ -522,6 +547,7 @@ td.kr>.dt{font-size:12.5px;color:var(--a);margin:4px 0 0 calc(3.6em + 8px)}
 </div>
 
 <div class="page" id="p-qual">
+  <div class="glance" id="gl-qual"></div>
   <div id="qual-note"></div>
   <div class="kpis" id="qual-kpis"></div>
   <div class="note">Two different measurements sit on this page. The <b>factory</b> cards are the factory's own refractometer readings of the batch it produced &mdash; the score is the reading taken <b>after</b> ice is added, graded against its product's spec in force on the reading's own date (<span id="qual-fb-spec">tonkotsu 8&ndash;9, chicken 5&ndash;6</span>). The <b>site</b> cards below are GetCompliant broth checks of broth <b>as served</b>, graded against their own site spec (chicken 6&plusmn;1, tonkotsu 6&ndash;7). Same instrument, different moment in the broth's life — two specs, set separately, so neither band is read from the other even where the numbers match (tonkotsu's do from 12/10/2026). They are shown separately and never averaged into one another.</div>
@@ -608,6 +634,7 @@ td.kr>.dt{font-size:12.5px;color:var(--a);margin:4px 0 0 calc(3.6em + 8px)}
 </div>
 
 <div class="page" id="p-cross">
+  <div class="glance" id="gl-cross"></div>
   <div class="note">Cross-referencing quality and supply, by site and event date. <b>This is coincidence, not causation</b> — a broth deviation and a supplier issue at the same site within a few days is a place to look first, not proof of a link. Join key is site + date; site names differ across systems, so a hand-built alias map bridges GetCompliant and Kobas naming (see basis below).</div>
   <div class="card"><div class="card-h"><div class="t">Broth deviations with a nearby supplier issue</div>
     <div class="s" id="cr-sub">Same site, supplier issue within ±3 days of the broth deviation, by event date</div></div>
@@ -617,7 +644,14 @@ td.kr>.dt{font-size:12.5px;color:var(--a);margin:4px 0 0 calc(3.6em + 8px)}
     <div class="card-b" id="cr-timeline"></div></div>
 </div>
 
+<div class="page" id="p-site">
+  <div class="st-bar"><button type="button" class="lnk" id="st-back">Back</button>
+    <label for="st-pick">Site</label><select id="st-pick"></select></div>
+  <div id="st-body"></div>
+</div>
+
 <div class="page" id="p-sites">
+  <div class="glance" id="gl-sites"></div>
   <div class="filters" id="hc-filter"></div>
   <div class="card"><div class="card-h"><div class="t">Headcount by site</div>
     <div class="s" id="hc-sub">Flow roster, branch names resolved</div></div>
@@ -628,6 +662,7 @@ td.kr>.dt{font-size:12.5px;color:var(--a);margin:4px 0 0 calc(3.6em + 8px)}
 </div>
 
 <div class="page" id="p-feeds">
+  <div class="glance" id="gl-feeds"></div>
   <div class="card"><div class="card-h"><div class="t">Feed health <span id="b-fh"></span></div>
     <div class="s">Measured against Postgres, the system of record — the legacy sheet status is not a health signal</div></div>
     <div class="card-b" id="fh-tbl"></div></div>
@@ -663,6 +698,7 @@ const BASES = window.OPS_BASE ? [window.OPS_BASE]
 let BASE = BASES[0];
 const cb = () => '?cb=' + Date.now();   // hard-learned: a cached response served a day-old answer 29/07/2026
 const TARGET = 90;
+let TK_SITES=[];
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -680,6 +716,8 @@ $('nav').addEventListener('click',e=>{
   const b=e.target.closest('button[data-p]'); if(!b) return;
   [...$('nav').children].forEach(x=>x.setAttribute('aria-selected',x===b));
   PAGES.forEach(([id])=>$(id).classList.toggle('on',id===b.dataset.p));
+  $('p-site').classList.remove('on');
+  if(location.hash.startsWith('#site=')) history.replaceState(null,'',location.pathname+location.search);
   window.scrollTo(0,0);
 });
 
@@ -954,9 +992,9 @@ function renderGlances(snap){
   if(ts.length){
     const overdue=ts.filter(x=>x.people_overdue>0).length;
     paint('gl-train',
-      `Lowest mandatory training: ${esc(ts[0].site)}, ${pct(ts[0].pct)}`,
+      `Lowest mandatory training: ${siteLink(ts[0].site)}, ${pct(ts[0].pct)}`,
       '',
-      [`<b>Worst three sites:</b> `+list(ts.slice(0,3),x=>`${esc(x.site)} ${pct(x.pct)} <em>(${fmtN(x.people_overdue)} of ${fmtN(x.people)} people overdue)</em>`),
+      [`<b>Worst three sites:</b> `+list(ts.slice(0,3),x=>`${siteLink(x.site)} ${pct(x.pct)} <em>(${fmtN(x.people_overdue)} of ${fmtN(x.people)} people overdue)</em>`),
        `<b>${fmtN(overdue)} of ${fmtN(ts.length)} sites</b> have at least one person overdue on a mandatory module.`,
        `Mandatory modules tracked: ${esc((tm.modules||[]).length)}. Use the filters below to see one region or all modules.`]);
   }
@@ -985,7 +1023,7 @@ function renderGlances(snap){
     paint('gl-maint',
       `${light(k4)}Statutory compliance ${pct(g.kr4_pct)} across ${fmtN(fc.n_sites)} sites, target 100%`,
       `${fmtN(g.overdue)} items overdue and ${fmtN(g.no_evidence)} with no certificate on file. From the M&R Facilities app, ${esc(ukDay(fc.as_of))}.`,
-      [worst.length?`<b>Lowest sites:</b> `+list(worst,x=>`${esc(x.trading_name||x.site)} ${pct(x.kr4_pct)}`+
+      [worst.length?`<b>Lowest sites:</b> `+list(worst,x=>`${SITE_CODES[x.code]?`<button type="button" class="st-a" data-site="${SITE_CODES[x.code]}">${esc(x.trading_name||x.site)}</button>`:esc(x.trading_name||x.site)} ${pct(x.kr4_pct)}`+
         (x.oldest_overdue_days!=null?` <em>(oldest overdue ${fmtN(x.oldest_overdue_days)} days)</em>`:'')):'',
        g.kr1_pct!=null?`${light(k1)}<b>PPM on time:</b> ${pct(g.kr1_pct)} (${fmtN(g.kr1_ok)} of ${fmtN(g.kr1_n)}), target 95%.`:'',
        con.length?`<b>Most overdue by contractor:</b> `+list(con,c=>`${esc(c.name)} ${fmtN(c.overdue)}`):'',
@@ -1023,7 +1061,195 @@ function renderGlances(snap){
        st?`<b>${esc(monthLabel(st.month))} supplier statement:</b> ${st.final?'final':'draft'}, ${fmtN(st.forms)} forms across ${fmtN(st.suppliers)} suppliers`+
          (st.url?`. <a href="${esc(st.url)}" target="_blank" rel="noopener">Open the statement</a>`:'')+`.`:'']);
   }
+
+  /* Task Completion: the tab's own per-site figures (TK_SITES), lowest first */
+  const tks=(TK_SITES||[]).filter(t=>t.pct_on_time!=null);
+  if(tks.length){
+    const below=tks.filter(t=>t.pct_on_time<TARGET);
+    paint('gl-tasks',
+      `${fmtN(below.length)} of ${fmtN(tks.length)} sites below ${TARGET}% of checklists on time`,
+      `Over ${esc(evLabel())}. Change the range in the header to look further back.`,
+      [`<b>Lowest:</b> `+list(tks.slice(0,4),t=>`${siteLink(t.site)} ${pct(t.pct_on_time)} <em>(${fmtN(t.missed)} missed)</em>`),
+       below.length<tks.length?`<b>Highest:</b> `+list(tks.slice(-3).reverse(),t=>`${siteLink(t.site)} ${pct(t.pct_on_time)}`):'']);
+  }
+
+  /* Sites: who is where, and the way into each site's page */
+  const reg=siteRegistry(snap), sm=snap.summary||{};
+  const hcs=((snap.sites||{}).headcount||[]);
+  const byReg={scotland:[],north:[],south:[],other:[]};
+  Object.values(reg).forEach(r=>{ const g=r.gc.map(n=>(snap.site_regions||{})[n]).find(Boolean)||'other'; (byReg[g]||byReg.other).push(r); });
+  const RN={scotland:'Scotland & Newcastle',north:'North England & Midlands',south:'South England',other:'Other'};
+  const el=$('gl-sites');
+  if(el){
+    el.innerHTML=`<section class="gl"><div class="gl-head"><div class="gl-h">${fmtN(sm.employees)} people across ${fmtN(hcs.length)} sites on the Flow roster</div>`+
+      `<div class="gl-s">Open a site to see its training, maintenance, checklists, broth and orders on one page.</div></div>`+
+      `<div class="st-grid">`+Object.entries(byReg).filter(([,v])=>v.length).map(([g,v])=>`<div><h4>${RN[g]}</h4>`+
+        v.sort((a,b)=>a.label.localeCompare(b.label)).map(r=>`<button type="button" class="st-chip" data-site="${esc(r.key)}">${esc(r.label)}</button>`).join('')+`</div>`).join('')+
+      `</div></section>`;
+  }
+
+  /* Quality & Broth: the builder's grade counts */
+  const qf=((snap.quality||{}).factory)||{}, qb=((snap.quality||{}).broth)||{};
+  const fgr=qf.grades||{}, bgr=qb.grades||{};
+  const dvs=(qb.deviations||[]).slice().sort((a,b)=>b.d.localeCompare(a.d));
+  if(qf.scored||bgr.in!=null){
+    paint('gl-qual',
+      qf.scored?`Factory: ${fmtN(fgr.in)} of ${fmtN(qf.scored)} broth readings in band`:'Broth density',
+      qf.scored?`${fmtN(fgr.low)} read low and ${fmtN(fgr.high)} high.`+(qf.suspect?` ${fmtN(qf.suspect)} look mis-keyed.`:''):'',
+      [bgr.in!=null?`<b>Restaurants:</b> ${fmtN(bgr.in)} readings in band, ${fmtN(bgr.low)} low, ${fmtN(bgr.high)} high.`:'',
+       dvs.length?`<b>Latest deviations:</b> `+list(dvs.slice(0,3),d=>`${siteLink(d.site)} ${esc(d.kind)} ${esc(ukDay(d.d))}${d.open?' <em>(open)</em>':''}`):'']);
+  }
+
+  /* Cross-Reference: broth deviations that met a supplier issue */
+  const co=((snap.cross_ref||{}).coincidences||[]).slice().sort((a,b)=>String(b.broth_date).localeCompare(String(a.broth_date)));
+  paint('gl-cross',
+    co.length?`${fmtN(co.length)} broth deviation${co.length===1?'':'s'} landed near a supplier issue at the same site`:'No broth deviation landed near a supplier issue',
+    'A pointer to look at, not proof that one caused the other.',
+    co.slice(0,3).map(c=>`${siteLink(c.site,c.site_key)}: ${esc(c.broth_detail)} on ${esc(ukDay(c.broth_date))}, then `+
+      (c.supplier_issues||[]).slice(0,2).map(i=>`${esc(i.detail)} on ${esc(ukDay(i.d))}`).join(' and ')));
+
+  /* Feeds: the verifier's verdicts */
+  const fh=snap.feed_health||[];
+  if(fh.length){
+    const bad=fh.filter(f=>f.verdict!=='OK').sort((a,b)=>(b.age_days||0)-(a.age_days||0));
+    paint('gl-feeds',
+      `${fmtN(fh.length-bad.length)} of ${fmtN(fh.length)} feeds healthy`,
+      bad.length?`${fmtN(bad.filter(f=>f.verdict==='STALE').length)} stale and ${fmtN(bad.filter(f=>f.verdict==='WATCH').length)} to watch.`:'Every feed is fresh.',
+      bad.slice(0,6).map(f=>`<b>${esc(f.verdict==='STALE'?'Stale':f.verdict==='WATCH'?'Watch':f.verdict)}:</b> ${esc(f.feed)} <em>(last pulled ${esc(ukDay(f.latest_pull))}, ${fmtN(f.age_days)} days ago)</em>`));
+  }
 }
+/* ---------- SITES: one key per site across every system (06/12/2026) ----------
+   The builder's cross_ref.site_aliases already joins GetCompliant/Flow names
+   to Kobas names. The Facilities app uses M-codes, so this table joins those
+   (one building can carry two brands: M18 is Soho + Nori). A name nothing
+   matches stands as its own site rather than being guessed into another. */
+const SITE_CODES={M10:'leeds',M21:'birmingham',M6:'bath_st',M18:'soho',M11:'leicester',M13:'aberdeen',
+  M14:'meadowhall',M17:'lakeside',M16:'nottingham',M12:'newcastle',IKI:'south_ikigai',M8:'renfield',
+  M9:'manchester',M19:'shoreditch',M15:'metro',M1:'m1too',M20:'southampton',M3:'fountainbridge',M7:'sjq'};
+let SITE_OPEN=null;
+const normName=n=>String(n||'').replace(/ /g,' ').trim().toLowerCase();
+function siteRegistry(snap){
+  const al=((snap.cross_ref||{}).site_aliases)||{}, reg={};
+  Object.entries(al).forEach(([k,v])=>{ reg[k]={key:k,label:v.label||v.gc||k,gc:[v.gc].concat(v.gc_also||[]).filter(Boolean),kobas:v.kobas||null,codes:[]}; });
+  Object.entries(SITE_CODES).forEach(([c,k])=>{ if(reg[k]) reg[k].codes.push(c); });
+  const extra=new Set();
+  ((snap.sites||{}).headcount||[]).forEach(h=>extra.add(h.site));
+  (((snap.training||{}).mandatory||{}).sites||[]).forEach(h=>extra.add(h.site));
+  extra.forEach(n=>{ if(!siteKeyOf(n,reg)){ const k=normName(n).replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+    reg[k]={key:k,label:String(n).replace(/ /g,' '),gc:[n],kobas:null,codes:[]}; } });
+  return reg;
+}
+function siteKeyOf(name,reg){
+  reg=reg||(SNAP?siteRegistry(SNAP):{}); const n=normName(name); if(!n) return null;
+  for(const r of Object.values(reg)){
+    if(r.gc.some(g=>normName(g)===n)||normName(r.kobas)===n||normName(r.label)===n) return r.key;
+  }
+  return null;
+}
+const siteLink=(name,key)=>{ const k=key||siteKeyOf(name); return k?`<button type="button" class="st-a" data-site="${esc(k)}">${esc(String(name).replace(/ /g,' '))}</button>`:esc(name); };
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-site]'); if(b){ e.preventDefault(); openSite(b.dataset.site); } });
+function openSite(key){
+  if(!SNAP) return;
+  const reg=siteRegistry(SNAP); if(!reg[key]) return;
+  SITE_OPEN=key;
+  PAGES.forEach(([id])=>$(id).classList.remove('on'));
+  [...$('nav').children].forEach(x=>x.setAttribute('aria-selected','false'));
+  $('p-site').classList.add('on');
+  history.replaceState(null,'','#site='+key);
+  renderSite(key); window.scrollTo(0,0);
+}
+function renderSite(key){
+  const snap=SNAP, reg=siteRegistry(snap), r=reg[key]; if(!r) return;
+  const order=Object.values(reg).sort((a,b)=>a.label.localeCompare(b.label));
+  $('st-pick').innerHTML=order.map(x=>`<option value="${esc(x.key)}"${x.key===key?' selected':''}>${esc(x.label)}</option>`).join('');
+  $('st-pick').onchange=e=>openSite(e.target.value);
+  $('st-back').onclick=()=>gotoPage('p-sites');
+  const isGc=n=>r.gc.some(g=>normName(g)===normName(n));
+  const gbp=v=>'£'+fmtN(Math.round(v||0));
+  const pct=v=>v==null?'—':(Math.round(v*10)/10)+'%';
+  const region=r.gc.map(g=>(snap.site_regions||{})[g]).find(Boolean);
+  const REG={scotland:'Scotland & Newcastle',north:'North England & Midlands',south:'South England'};
+
+  const hc=((snap.sites||{}).headcount||[]).filter(h=>isGc(h.site));
+  const people=hc.length?hc.reduce((n,h)=>n+(h.people||0),0):null;
+  const tr=(((snap.training||{}).mandatory||{}).sites||[]).filter(t=>isGc(t.site));
+  const fs=(((snap.maintenance||{}).facilities||{}).sites||[]).filter(x=>r.codes.includes(x.code));
+  const tk=(TK_SITES||[]).filter(t=>isGc(t.site));
+  const sp=((snap.supply||{}).week_spend||[]).filter(w=>r.kobas&&normName(w.site)===normName(r.kobas));
+
+  /* tickets: the same figures each tab shows for this site */
+  const tk0=tk[0], tr0=tr[0], fs0=fs[0];
+  const tickets=
+    kpiS('o','People on the roster',people==null?'—':fmtN(people),hc.length?'Flow roster':'not on the Flow roster')+
+    kpiS(tr0?(tr0.pct>=MAND_TARGET?'g':'r'):'n','Mandatory training',tr0?pct(tr0.pct):'—',
+      tr0?`${fmtN(tr0.complete)} of ${fmtN(tr0.assigned)} modules · ${fmtN(tr0.people_overdue)} people overdue · target ${MAND_TARGET}%`:'no mandatory modules assigned')+
+    kpiS(fs0?(fs0.kr4_pct>=100?'g':'r'):'n','Statutory compliance',fs0?pct(fs0.kr4_pct):'—',
+      fs0?`${fmtN(fs0.overdue)} overdue · ${fmtN(fs0.no_evidence)} no certificate · target 100%`:(r.codes.length?'not in the Facilities app':'no Facilities app site'))+
+    kpiS(tk0&&tk0.pct_on_time!=null?(tk0.pct_on_time>=TARGET?'g':tk0.pct_on_time>=70?'a':'r'):'n','Checklists on time',tk0?pct(tk0.pct_on_time):'—',
+      tk0?`${fmtN(tk0.on_time)} of ${fmtN(tk0.on_time+tk0.missed)} scheduled tasks · ${esc(evLabel())}`:'no scheduled tasks in range')+
+    kpiS('o','Orders due this week',sp.length?gbp(sp.reduce((n,w)=>n+(w.value_gbp||0),0)):'—',
+      sp.length?`${fmtN(sp.reduce((n,w)=>n+(w.orders||0),0))} orders from ${fmtN(sp.length)} suppliers, as on the Supply tab`:'no Kobas orders this week');
+
+  /* maintenance */
+  const fc=(snap.maintenance||{}).facilities||{};
+  const maint=fs.length?fs.map(x=>`<table><tbody>`+
+      `<tr><td>Statutory items tracked</td><td class="n">${fmtN(x.tasks)}</td></tr>`+
+      `<tr><td>Current</td><td class="n">${fmtN(x.current)}</td></tr>`+
+      `<tr><td>Due in the next 30 days</td><td class="n">${fmtN(x.due30)}</td></tr>`+
+      `<tr><td>Overdue</td><td class="n">${x.overdue?`<b class="neg">${fmtN(x.overdue)}</b>`:'0'}</td></tr>`+
+      `<tr><td>No certificate on file</td><td class="n">${fmtN(x.no_evidence)}</td></tr>`+
+      (x.oldest_overdue_days!=null?`<tr><td>Oldest overdue item</td><td class="n">${fmtN(x.oldest_overdue_days)} days</td></tr>`:'')+
+      `</tbody></table><div class="prov">${esc(x.code)} · ${esc(x.trading_name||x.site)} · M&amp;R Facilities app, ${esc(ukDay(fc.as_of))}`+
+      ((fc.links||{}).compliance?` · <a href="${esc(fc.links.compliance)}" target="_blank" rel="noopener">Open the compliance register</a>`:'')+`</div>`).join('')
+    :'<div class="empty">This site is not in the M&amp;R Facilities app.</div>';
+
+  /* training: modules with people overdue */
+  const cells=(((snap.training||{}).mandatory||{}).cells||[]).filter(c=>isGc(c.site)&&c.assigned);
+  const trainB=cells.length?`<table><thead><tr><th>Module</th><th class="n">Assigned</th><th class="n">Complete</th><th class="n">Overdue</th></tr></thead><tbody>`+
+      cells.slice().sort((a,b)=>b.overdue-a.overdue).map(c=>`<tr><td>${esc(c.module)}</td><td class="n">${fmtN(c.assigned)}</td><td class="n">${fmtN(c.complete)}</td>`+
+        `<td class="n">${c.overdue?`<b class="neg">${fmtN(c.overdue)}</b>`:'0'}</td></tr>`).join('')+`</tbody></table>`
+    :'<div class="empty">No mandatory modules assigned at this site.</div>';
+
+  /* checklists: last seven days the feed has, and the latest late or missed */
+  const tc=((snap.tasks||{}).cells||[]).filter(c=>isGc(c.site)).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,7);
+  const dd=r.gc.map(g=>((snap.tasks||{}).drilldown||{})[g]).filter(Boolean).flatMap(x=>x.tasks||[]);
+  const late=dd.filter(t=>t.late||!t.answered).sort((a,b)=>String(b.due).localeCompare(String(a.due))).slice(0,6);
+  const tasksB=(tc.length?`<table><thead><tr><th>Day</th><th class="n">On time</th><th class="n">Missed</th></tr></thead><tbody>`+
+      tc.map(c=>`<tr><td>${esc(ukDay(c.d))}</td><td class="n">${fmtN(c.on_time)}</td><td class="n">${c.missed?`<b class="neg">${fmtN(c.missed)}</b>`:'0'}</td></tr>`).join('')+`</tbody></table>`
+      :'<div class="empty">No scheduled tasks for this site in this pull.</div>')+
+    (late.length?`<h4 class="st-h4">Latest late or missed</h4><ul class="st-list">`+late.map(t=>`<li><b>${esc(t.task)}</b> <span>due ${esc(String(t.due).slice(0,16))}${t.answered?`, answered ${esc(String(t.answered).slice(0,16))}`:', not answered'}</span></li>`).join('')+`</ul>`:'');
+
+  /* broth: latest readings and deviations */
+  const q=(snap.quality||{}).broth||{};
+  const br=(q.cells||[]).filter(c=>isGc(c.site)).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,8);
+  const dv=(q.deviations||[]).filter(c=>isGc(c.site)).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,5);
+  const GR={in:['g','In band'],low:['r','Low'],high:['r','High']};
+  const brothB=(br.length?`<table><thead><tr><th>Day</th><th>Broth</th><th class="n">Reading</th><th>Band</th><th>Grade</th></tr></thead><tbody>`+
+      br.map(c=>`<tr><td>${esc(ukDay(c.d))}</td><td>${esc(c.kind)}</td><td class="n">${c.value==null?'—':esc(c.value)}</td>`+
+        `<td>${c.band?esc(c.band[0]+'–'+c.band[1]):'—'}</td><td>${GR[c.grade]?chip(GR[c.grade][0],GR[c.grade][1]):chip('n',esc(c.grade||'—'))}</td></tr>`).join('')+`</tbody></table>`
+      :'<div class="empty">No broth density readings for this site in this pull.</div>')+
+    (dv.length?`<h4 class="st-h4">Broth deviations</h4><ul class="st-list">`+dv.map(d=>`<li><b>${esc(d.kind)}</b> <span>${esc(ukDay(d.d))}${d.value!=null?`, reading ${esc(d.value)}`:''}, ${d.open?'open':'closed'}</span></li>`).join('')+`</ul>`:'');
+
+  /* supply this week and recent issues */
+  const ev=((snap.cross_ref||{}).events||[]).filter(e=>e.site_key===key).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,10);
+  const supplyB=(sp.length?`<table><thead><tr><th>Supplier</th><th class="n">Orders</th><th class="n">Value</th></tr></thead><tbody>`+
+      sp.slice().sort((a,b)=>b.value_gbp-a.value_gbp).map(w=>`<tr><td>${esc(w.supplier_canon||w.supplier)}</td><td class="n">${fmtN(w.orders)}</td><td class="n">${gbp(w.value_gbp)}</td></tr>`).join('')+`</tbody></table>`
+      :`<div class="empty">${r.kobas?'No Kobas orders due this week.':'This site has no Kobas name, so its orders cannot be matched.'}</div>`)+
+    (ev.length?`<h4 class="st-h4">Recent supplier and broth events</h4><ul class="st-list">`+ev.map(e=>`<li><b>${esc(ukDay(e.d))}</b> <span>${esc(e.detail)}</span></li>`).join('')+`</ul>`:'');
+
+  const card=(t,b)=>`<div class="card"><div class="card-h"><div class="t">${t}</div></div><div class="card-b">${b}</div></div>`;
+  $('st-body').innerHTML=
+    `<section class="st-head"><h2>${esc(r.label)}</h2><div class="st-meta">`+
+      [region?REG[region]||region:null, r.codes.length?r.codes.join(', '):null,
+       r.gc.length?'GetCompliant / Flow: '+r.gc.map(g=>String(g).replace(/ /g,' ')).join(', '):null,
+       r.kobas?'Kobas: '+r.kobas:null].filter(Boolean).map(esc).join('<span class="gl-sep"> · </span>')+
+    `</div></section>`+
+    `<div class="kpis st-kpis">${tickets}</div>`+
+    `<div class="cols">${card('Maintenance',maint)}${card('Mandatory training by module',trainB)}</div>`+
+    `<div class="cols">${card('Checklists',tasksB)}${card('Broth density',brothB)}</div>`+
+    card('Orders due this week',supplyB);
+}
+const kpiS=(c,l,v,sb)=>`<div class="kpi k-${c}"><div class="lb">${esc(l)}</div><div class="vl${vlText(v)?' vl-txt':''}">${v}</div><div class="sb">${sb}</div></div>`;
 function pageName(id){const p=PAGES.find(x=>x[0]===id); return p?p[1]:'tab';}
 function gotoPage(id){const b=[...$('nav').children].find(x=>x.dataset.p===id); if(b) b.click();}
 function openSiteIssuesModal(site){
@@ -2234,6 +2460,7 @@ function render(snap){
     return {site,on_time:a.on_time,missed:a.missed,
       pct_on_time:tot?Math.round(1000*a.on_time/tot)/10:null};
   }).sort((a,b)=>(a.pct_on_time??0)-(b.pct_on_time??0));
+  TK_SITES=tkSites;   /* the same per-site figures this tab shows, for the summary and the site page */
   $('tk-note').innerHTML=tkCellsAll.length?'':'<div class="empty">No scheduled-task data in this pull.</div>';
   bars('tk-bars',tkSites.map(r=>({k:r.site,v:r.pct_on_time??0,raw:r.pct_on_time,
     tip:`${r.site} — ${fmtN(r.on_time)} on time of ${fmtN(r.on_time+r.missed)} scheduled tasks in range · click for detail`})),
@@ -3272,6 +3499,7 @@ function render(snap){
   renderScorecard(snap);
   renderKr1();
   try{ renderGlances(snap); }catch(e){ console.error('glance',e); }
+  try{ if($('p-site').classList.contains('on')&&SITE_OPEN) renderSite(SITE_OPEN); }catch(e){ console.error('site',e); }
   $('signals').innerHTML=(snap.signals||[]).length?(snap.signals||[]).map(g=>
     `<div class="sig sig-${g.severity==='red'?'r':g.severity==='amber'?'a':'b'}" data-t="basis: ${esc(g.basis||'')}">${chip(g.severity==='red'?'r':g.severity==='amber'?'a':'b',
       g.severity==='red'?'Escalate':g.severity==='amber'?'Review':'Note')}
@@ -3418,6 +3646,7 @@ async function boot(){
     if(!ds.length) throw new Error('snapshot index is empty');
     await fetchHealth();   // verifier verdict for the banner (BASE is set by fetchIndex)
     await loadSnap(ds[0]);
+    const hm=/^#site=([\w-]+)/.exec(location.hash); if(hm) openSite(hm[1]);
   }catch(e){
     $('banner').innerHTML=`<div class="err"><b>Could not load the baked data.</b> ${esc(e.message||e)}<br>
       Expected <code>${esc(BASE)}snapshot_index.json</code> — if this is a fresh deploy, give GitHub Pages a minute.</div>`;
