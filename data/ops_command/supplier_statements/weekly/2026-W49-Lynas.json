@@ -1,0 +1,88 @@
+{
+ "kind": "lynas_weekly_cut",
+ "week": "2026-W49",
+ "from": "2026-11-30",
+ "to": "2026-12-06",
+ "generated_on": "2026-12-07",
+ "updated_on": "2026-12-07",
+ "final": true,
+ "issue_feed_through": "2026-12-06",
+ "forms": 4,
+ "deliveries": 52,
+ "deliveries_counted": 52,
+ "rate": 92.3,
+ "not_measured": null,
+ "credit_flagged": 2,
+ "by_site": [
+  {
+   "site": "Maki SJQ Ltd",
+   "forms": 2
+  },
+  {
+   "site": "Maki METRO",
+   "forms": 1
+  },
+  {
+   "site": "Maki NE1 Ltd",
+   "forms": 1
+  }
+ ],
+ "by_category": [
+  {
+   "category": "shortage",
+   "forms": 2
+  },
+  {
+   "category": "other",
+   "forms": 1
+  },
+  {
+   "category": "wrong_item",
+   "forms": 1
+  }
+ ],
+ "issues": [
+  {
+   "d": "2026-12-03",
+   "site": "Maki SJQ Ltd",
+   "category": "shortage",
+   "open": true,
+   "attribution": "answered",
+   "form": "Lynas Delivery/Supplier Issue Form",
+   "text": "Missing one case of 6mm chicken fillet, but no charge in the invoice. Thanks.",
+   "credit_flag": true
+  },
+  {
+   "d": "2026-12-04",
+   "site": "Maki NE1 Ltd",
+   "category": "other",
+   "open": true,
+   "attribution": "answered",
+   "form": "Lynas Delivery/Supplier Issue Form",
+   "text": "lack one box of chicken slice 6mm",
+   "credit_flag": false
+  },
+  {
+   "d": "2026-12-04",
+   "site": "Maki SJQ Ltd",
+   "category": "shortage",
+   "open": true,
+   "attribution": "answered",
+   "form": "Lynas Delivery/Supplier Issue Form",
+   "text": "missing of 1 case chicken fillet by Lynas and no charged on invoice ",
+   "credit_flag": true
+  },
+  {
+   "d": "2026-12-05",
+   "site": "Maki METRO",
+   "category": "wrong_item",
+   "open": true,
+   "attribution": "answered",
+   "form": "Lynas Delivery/Supplier Issue Form",
+   "text": "wrong item send\nordered s6183 but received something different ",
+   "credit_flag": false
+  }
+ ],
+ "basis": "Lynas issue forms whose own answer date falls in the ISO week (Monday to Sunday), the same rows as the monthly statement; deliveries are Lynas orders in the Kobas order-confirmation emails with a delivery date in the week, counted for the rate only up to the newest day the issue feed covers. Rate = max(0, deliveries - issue forms) / deliveries - an issue-free rate, NOT on-time-in-full.",
+ "final_on": "2026-12-07"
+}
