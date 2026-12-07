@@ -1,25 +1,25 @@
 {
  "verifier_version": 2,
- "generated_at": "2026-12-06T20:11:19Z",
- "verified_date": "2026-12-06",
- "mode": "recheck",
+ "generated_at": "2026-12-07T08:39:46Z",
+ "verified_date": "2026-12-07",
+ "mode": "morning",
  "overall": "amber",
- "postgres_latest": "2026-12-06",
- "snapshot_latest": "2026-12-06",
+ "postgres_latest": "2026-12-07",
+ "snapshot_latest": "2026-12-07",
  "sizes": {
-  "maintenance_pulled_at": "2026-12-06T08:27:59Z",
-  "maintenance_source_as_of": "2026-12-05",
-  "facilities_pulled_at": "2026-12-06T08:28:10Z",
-  "facilities_as_of": "2026-12-06",
+  "maintenance_pulled_at": "2026-12-07T08:34:16Z",
+  "maintenance_source_as_of": "2026-12-07",
+  "facilities_pulled_at": "2026-12-07T08:34:30Z",
+  "facilities_as_of": "2026-12-07",
   "facilities_copy": "facilities_ppm.json",
-  "archive_mb": 607
+  "archive_mb": 611
  },
  "counts": {
   "expected_feeds": 32,
   "known_broken": 10,
   "best_effort": 22,
   "criticals": 0,
-  "warnings": 11,
+  "warnings": 12,
   "deferred": 0
  },
  "criticals": [],
@@ -29,35 +29,42 @@
    "level": "warning",
    "feed": "GC Deviations (prev day)",
    "class": "1-landed",
-   "detail": "last pull 2026-10-14 (53d old) - expected today"
+   "detail": "last pull 2026-10-14 (54d old) - expected today"
+  },
+  {
+   "check": "1-landed",
+   "level": "warning",
+   "feed": "GC Procedure Details",
+   "class": "1-landed",
+   "detail": "last pull 2026-12-06 (1d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Users",
    "class": "1-landed",
-   "detail": "last pull 2026-11-17 (19d old) - expected today"
+   "detail": "last pull 2026-11-17 (20d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Kobas Report - Maki Ramen - Weekly Outstanding Stock Orders Report",
    "class": "1-landed",
-   "detail": "last pull 2026-09-01 (96d old) - expected today"
+   "detail": "last pull 2026-09-01 (97d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Kobas Pack Prices",
    "class": "1-landed",
-   "detail": "last pull 2026-09-07 (90d old) - expected today"
+   "detail": "last pull 2026-09-07 (91d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Locations Changelog",
    "class": "1-landed",
-   "detail": "last pull 2026-12-01 (5d old) - expected today"
+   "detail": "last pull 2026-12-01 (6d old) - expected today"
   },
   {
    "check": "1-landed",
@@ -77,24 +84,24 @@
    "check": "5-unmanifested",
    "level": "warning",
    "feed": "Slerp Order Events",
-   "detail": "feed landed 334 rows today but is NOT in the manifest - add it (expected, best_effort, or known_broken) so it stops flying blind"
+   "detail": "feed landed 393 rows today but is NOT in the manifest - add it (expected, best_effort, or known_broken) so it stops flying blind"
   },
   {
    "check": "3-events",
    "level": "warning",
    "feed": "Kobas Report - Maki Ramen - Weekly Outstanding Stock Orders Report",
    "class": "3-events-stale",
-   "detail": "newest Order Placed is 2026-08-17 (111d old, window 10d) - and the last pull was 2026-09-01"
+   "detail": "newest Order Placed is 2026-08-17 (112d old, window 10d) - and the last pull was 2026-09-01"
   },
   {
    "check": "4c-attribution",
    "level": "warning",
-   "detail": "only 65.9% of price-report rows could be tied to a named supplier (floor 90.0%), so the per-supplier spike counts stay a drill-down rather than a scored row (OO3 KR2 counts estate-wide and is unaffected). 489 were proved from the pack-price export of 2026-09-07 and 1803 matched by ingredient and pack. A fresher export in Drive is what lifts it - the export is manual and the price report is weekly"
+   "detail": "only 64.3% of price-report rows could be tied to a named supplier (floor 90.0%), so the per-supplier spike counts stay a drill-down rather than a scored row (OO3 KR2 counts estate-wide and is unaffected). 498 were proved from the pack-price export of 2026-09-07 and 1991 matched by ingredient and pack. A fresher export in Drive is what lifts it - the export is manual and the price report is weekly"
   },
   {
    "check": "4f-oo1-ma",
    "level": "warning",
-   "detail": "oo1_ma.json: Finance's management account has not been read since 2026-10-16 - the read due 2026-11-07 has not happened; the latest attempt (2026-12-06 08:28 UK) failed: Drive has no file at that ID that the service account can read (HTTP 404) - its sharing was tightened, or it was moved or deleted; share it with the service account as Viewer, and check MA_FILE_ID"
+   "detail": "oo1_ma.json: Finance's management account has not been read since 2026-10-16 - the read due 2026-11-07 has not happened; the latest attempt (2026-12-07 08:34 UK) failed: Drive has no file at that ID that the service account can read (HTTP 404) - its sharing was tightened, or it was moved or deleted; share it with the service account as Viewer, and check MA_FILE_ID"
   }
  ],
  "deferred": [],
@@ -169,115 +176,115 @@
    "check": "0-receipts",
    "level": "ok",
    "feed": "daily-export",
-   "detail": "08:17 daily export: exit 0, 70721 rows written, finished 2026-12-06 08:24:55"
+   "detail": "08:17 daily export: exit 0, 64155 rows written, finished 2026-12-07 08:30:26"
   },
   {
    "check": "0-receipts",
    "level": "ok",
    "feed": "deep-pull",
-   "detail": "no 01:07 deep pull due today - it runs on Mondays only (2,000 Actions minutes a month); newest clean receipt 2026-11-30"
+   "detail": "01:07 deep pull: exit 0, 20963 rows written, finished 2026-12-07 07:01:51"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "Deep Flow Branch Resources",
-   "detail": "landed 2026-11-30"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Deep Flow Branch Resources",
-   "detail": "no pull today - last landed 2026-11-30, inside its 7-day cadence, so there are no rows to weigh"
+   "detail": "14694 rows (median 16559)"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "Deep Flow Certificates",
-   "detail": "landed 2026-11-30"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Deep Flow Certificates",
-   "detail": "no pull today - last landed 2026-11-30, inside its 7-day cadence, so there are no rows to weigh"
+   "detail": "1719 rows (median 1947)"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "Deep Flow Courses",
-   "detail": "landed 2026-11-30"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Deep Flow Courses",
-   "detail": "no pull today - last landed 2026-11-30, inside its 7-day cadence, so there are no rows to weigh"
+   "detail": "949 rows (median 1077)"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "Deep Flow Modules",
-   "detail": "landed 2026-11-30"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Deep Flow Modules",
-   "detail": "no pull today - last landed 2026-11-30, inside its 7-day cadence, so there are no rows to weigh"
+   "detail": "3347 rows (median 3819)"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "Deep Flow Profile XT",
-   "detail": "landed 2026-11-30"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Deep Flow Profile XT",
-   "detail": "no pull today - last landed 2026-11-30, inside its 7-day cadence, so there are no rows to weigh"
+   "detail": "253 rows (median 270)"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "Deep Run Log",
-   "detail": "landed 2026-11-30"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Deep Run Log",
-   "detail": "no pull today - last landed 2026-11-30, inside its 7-day cadence, so there are no rows to weigh"
+   "detail": "1 rows (median 1)"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "Flow Appraisals",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Flow Appraisals",
-   "detail": "440 rows (median 464)"
+   "detail": "441 rows (median 463)"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "Flow Branch Resources",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Flow Branch Resources",
-   "detail": "1966 rows (median 2000)"
+   "detail": "1995 rows (median 1995)"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "Flow Branches",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
@@ -289,31 +296,31 @@
    "check": "1-landed",
    "level": "ok",
    "feed": "Flow Certificates",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Flow Certificates",
-   "detail": "238 rows (median 228)"
+   "detail": "183 rows (median 238)"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "Flow Courses",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Flow Courses",
-   "detail": "108 rows (median 135)"
+   "detail": "106 rows (median 129)"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "Flow Departments",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
@@ -325,85 +332,85 @@
    "check": "1-landed",
    "level": "ok",
    "feed": "Flow Modules",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Flow Modules",
-   "detail": "473 rows (median 476)"
+   "detail": "398 rows (median 476)"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "Flow Profile XT",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Flow Profile XT",
-   "detail": "28 rows (median 35)"
+   "detail": "29 rows (median 31)"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "Flow Trainees",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Flow Trainees",
-   "detail": "439 rows (median 463)"
+   "detail": "440 rows (median 462)"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "Flow Trainees Ext",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Flow Trainees Ext",
-   "detail": "439 rows (median 463)"
+   "detail": "440 rows (median 462)"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "Flow Trainees ReadOnly",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Flow Trainees ReadOnly",
-   "detail": "1088 rows (median 1066)"
+   "detail": "1088 rows (median 1067)"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "Flow Training",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Flow Training",
-   "detail": "1200 rows (median 1278)"
+   "detail": "1159 rows (median 1265)"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "Flow Workbooks",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Flow Workbooks",
-   "detail": "440 rows (median 464)"
+   "detail": "441 rows (median 463)"
   },
   {
    "check": "1-landed",
@@ -415,7 +422,7 @@
    "check": "2-rows",
    "level": "ok",
    "feed": "GC Central Areas",
-   "detail": "34 rows (median 34)"
+   "detail": "no pull today - last landed 2026-12-06, inside its 4-day cadence, so there are no rows to weigh"
   },
   {
    "check": "1-landed",
@@ -427,50 +434,50 @@
    "check": "2-rows",
    "level": "ok",
    "feed": "GC Central Form Tasks",
-   "detail": "12685 rows (median 12665)"
+   "detail": "no pull today - last landed 2026-12-06, inside its 4-day cadence, so there are no rows to weigh"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "GC Central Module Tasks",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "GC Central Module Tasks",
-   "detail": "303 rows (median 302)"
+   "detail": "304 rows (median 302)"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Deviations (prev day)",
    "class": "1-landed",
-   "detail": "last pull 2026-10-14 (53d old) - expected today"
+   "detail": "last pull 2026-10-14 (54d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "GC Form Task Answers",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "GC Form Task Answers",
-   "detail": "2046 rows (median 2640)"
+   "detail": "1911 rows (median 2640)"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "GC Form Task Answers (prev day)",
-   "detail": "landed 2026-12-05"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "GC Form Task Answers (prev day)",
-   "detail": "no pull today - last landed 2026-12-05, inside its 4-day cadence, so there are no rows to weigh"
+   "detail": "162 rows (median 297)"
   },
   {
    "check": "1-landed",
@@ -482,13 +489,13 @@
    "check": "2-rows",
    "level": "ok",
    "feed": "GC Forms",
-   "detail": "74 rows (median 74)"
+   "detail": "no pull today - last landed 2026-12-06, inside its 4-day cadence, so there are no rows to weigh"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "GC Forms Overview",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
@@ -518,13 +525,13 @@
    "check": "2-rows",
    "level": "ok",
    "feed": "GC Location Groups",
-   "detail": "13 rows (median 13)"
+   "detail": "no pull today - last landed 2026-12-06, inside its 4-day cadence, so there are no rows to weigh"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "GC Locations",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
@@ -542,19 +549,14 @@
    "check": "2-rows",
    "level": "ok",
    "feed": "GC Modules",
-   "detail": "6 rows (median 6)"
+   "detail": "no pull today - last landed 2026-12-06, inside its 4-day cadence, so there are no rows to weigh"
   },
   {
    "check": "1-landed",
-   "level": "ok",
+   "level": "warning",
    "feed": "GC Procedure Details",
-   "detail": "landed 2026-12-06"
-  },
-  {
-   "check": "2-rows",
-   "level": "ok",
-   "feed": "GC Procedure Details",
-   "detail": "9 rows (median 9)"
+   "class": "1-landed",
+   "detail": "last pull 2026-12-06 (1d old) - expected today"
   },
   {
    "check": "1-landed",
@@ -566,7 +568,7 @@
    "check": "2-rows",
    "level": "ok",
    "feed": "GC Procedures",
-   "detail": "25 rows (median 25)"
+   "detail": "no pull today - last landed 2026-12-06, inside its 4-day cadence, so there are no rows to weigh"
   },
   {
    "check": "1-landed",
@@ -578,7 +580,7 @@
    "check": "2-rows",
    "level": "ok",
    "feed": "GC Procedures Refactor",
-   "detail": "25 rows (median 25)"
+   "detail": "no pull today - last landed 2026-12-06, inside its 4-day cadence, so there are no rows to weigh"
   },
   {
    "check": "1-landed",
@@ -590,99 +592,99 @@
    "check": "2-rows",
    "level": "ok",
    "feed": "GC Processes",
-   "detail": "37 rows (median 37)"
+   "detail": "no pull today - last landed 2026-12-06, inside its 4-day cadence, so there are no rows to weigh"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "GC Scheduled Task Answers",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "GC Scheduled Task Answers",
-   "detail": "40230 rows (median 40306)"
+   "detail": "40934 rows (median 40306)"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "GC Scheduled Task Answers (prev day)",
-   "detail": "landed 2026-12-05"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "GC Scheduled Task Answers (prev day)",
-   "detail": "no pull today - last landed 2026-12-05, inside its 4-day cadence, so there are no rows to weigh"
+   "detail": "5637 rows (median 4933)"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Users",
    "class": "1-landed",
-   "detail": "last pull 2026-11-17 (19d old) - expected today"
+   "detail": "last pull 2026-11-17 (20d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "GC Waste Module Settings",
-   "detail": "landed 2026-12-04"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "GC Waste Module Settings",
-   "detail": "no pull today - last landed 2026-12-04, inside its 4-day cadence, so there are no rows to weigh"
+   "detail": "5 rows (median 5)"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "Kobas Orders",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Kobas Orders",
-   "detail": "777 rows (median 788)"
+   "detail": "778 rows (median 786)"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "Kobas Report - Daily EPoS Item Recipes Report",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Kobas Report - Daily EPoS Item Recipes Report",
-   "detail": "1769 rows (median 2704)"
+   "detail": "1863 rows (median 2704)"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "Kobas Report - Daily Stock Batch Recipes Report",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Kobas Report - Daily Stock Batch Recipes Report",
-   "detail": "562 rows (median 715)"
+   "detail": "567 rows (median 715)"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Kobas Report - Maki Ramen - Weekly Outstanding Stock Orders Report",
    "class": "1-landed",
-   "detail": "last pull 2026-09-01 (96d old) - expected today"
+   "detail": "last pull 2026-09-01 (97d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "Kobas Report - Maki and Ramen - Weekly Stock Check Edits Report",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
@@ -694,38 +696,38 @@
    "check": "1-landed",
    "level": "ok",
    "feed": "Kobas Report - Weekly Ingredient Price Changes Report",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Kobas Report - Weekly Ingredient Price Changes Report",
-   "detail": "459 rows (median 393)"
+   "detail": "392 rows (median 426)"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "Kobas Report - Weekly Revenue and Cost of Sales by Category Report",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Kobas Report - Weekly Revenue and Cost of Sales by Category Report",
-   "detail": "597 rows (median 611)"
+   "detail": "610 rows (median 604)"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Kobas Pack Prices",
    "class": "1-landed",
-   "detail": "last pull 2026-09-07 (90d old) - expected today"
+   "detail": "last pull 2026-09-07 (91d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "ok",
    "feed": "JFC Factory POs",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
@@ -737,13 +739,13 @@
    "check": "1-landed",
    "level": "ok",
    "feed": "Supplier Issues",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Supplier Issues",
-   "detail": "7 rows (median 5)"
+   "detail": "5 rows (median 6)"
   },
   {
    "check": "1-landed",
@@ -809,20 +811,20 @@
    "check": "1-landed",
    "level": "ok",
    "feed": "Factory Broth Readings",
-   "detail": "landed 2026-12-06"
+   "detail": "landed 2026-12-07"
   },
   {
    "check": "2-rows",
    "level": "ok",
    "feed": "Factory Broth Readings",
-   "detail": "2199 rows (median 2159)"
+   "detail": "2203 rows (median 2166)"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Locations Changelog",
    "class": "1-landed",
-   "detail": "last pull 2026-12-01 (5d old) - expected today"
+   "detail": "last pull 2026-12-01 (6d old) - expected today"
   },
   {
    "check": "1-landed",
@@ -842,75 +844,75 @@
    "check": "5-unmanifested",
    "level": "warning",
    "feed": "Slerp Order Events",
-   "detail": "feed landed 334 rows today but is NOT in the manifest - add it (expected, best_effort, or known_broken) so it stops flying blind"
+   "detail": "feed landed 393 rows today but is NOT in the manifest - add it (expected, best_effort, or known_broken) so it stops flying blind"
   },
   {
    "check": "3-events",
    "level": "ok",
    "feed": "Deep Flow Modules",
-   "detail": "newest module_completed_date 2026-11-28 (8d old)"
+   "detail": "newest module_completed_date 2026-12-06 (1d old)"
   },
   {
    "check": "3-events",
    "level": "ok",
    "feed": "GC Form Task Answers",
-   "detail": "newest AnsweredDateTime 2026-12-05 (1d old)"
+   "detail": "newest AnsweredDateTime 2026-12-06 (1d old)"
   },
   {
    "check": "3-events",
    "level": "ok",
    "feed": "GC Scheduled Task Answers",
-   "detail": "newest AnsweredDateTime 2026-12-06 (0d old)"
+   "detail": "newest AnsweredDateTime 2026-12-06 (1d old)"
   },
   {
    "check": "3-events",
    "level": "ok",
    "feed": "Kobas Orders",
-   "detail": "newest Order Email Date 2026-12-05 (1d old)"
+   "detail": "newest Order Email Date 2026-12-07 (0d old)"
   },
   {
    "check": "3-events",
    "level": "warning",
    "feed": "Kobas Report - Maki Ramen - Weekly Outstanding Stock Orders Report",
    "class": "3-events-stale",
-   "detail": "newest Order Placed is 2026-08-17 (111d old, window 10d) - and the last pull was 2026-09-01"
+   "detail": "newest Order Placed is 2026-08-17 (112d old, window 10d) - and the last pull was 2026-09-01"
   },
   {
    "check": "3-events",
    "level": "ok",
    "feed": "Kobas Report - Maki and Ramen - Weekly Stock Check Edits Report",
-   "detail": "newest Edit Date/Time 2026-11-30 (6d old)"
+   "detail": "newest Edit Date/Time 2026-11-30 (7d old)"
   },
   {
    "check": "4a-snapshot",
    "level": "ok",
-   "detail": "dashboard snapshot 2026-12-06 matches the pull archive 2026-12-06"
+   "detail": "dashboard snapshot 2026-12-07 matches the pull archive 2026-12-07"
   },
   {
    "check": "6-side",
    "level": "ok",
-   "detail": "maintenance source pulled 2026-12-06 (0d ago), sheet content as of 2026-12-05"
+   "detail": "maintenance source pulled 2026-12-07 (0d ago), sheet content as of 2026-12-07"
   },
   {
    "check": "6-side",
    "level": "ok",
    "feed": "Facilities PPM summary",
-   "detail": "facilities feed pulled 2026-12-06 (0d ago, facilities_ppm.json), app data as of 2026-12-06"
+   "detail": "facilities feed pulled 2026-12-07 (0d ago, facilities_ppm.json), app data as of 2026-12-07"
   },
   {
    "check": "6-side",
    "level": "ok",
-   "detail": "pull archive 607 MB on disk (~1.7 GB/year growth; repo comfort bound ~5 GB)"
+   "detail": "pull archive 611 MB on disk (~1.7 GB/year growth; repo comfort bound ~5 GB)"
   },
   {
    "check": "4b-consistency",
    "level": "ok",
-   "detail": "recomputed aggregates match the live snapshot exactly: tasks_on_time=37216, tasks_missed=3014, week_spend_gbp=173634.48, broth_cells=4756, factory_broth_readings=2000, supplier_issues=296, training_outstanding=1566"
+   "detail": "recomputed aggregates match the live snapshot exactly: tasks_on_time=37930, tasks_missed=3004, week_spend_gbp=65982.15, broth_cells=4797, factory_broth_readings=2000, supplier_issues=297, training_outstanding=1626"
   },
   {
    "check": "4c-attribution",
    "level": "warning",
-   "detail": "only 65.9% of price-report rows could be tied to a named supplier (floor 90.0%), so the per-supplier spike counts stay a drill-down rather than a scored row (OO3 KR2 counts estate-wide and is unaffected). 489 were proved from the pack-price export of 2026-09-07 and 1803 matched by ingredient and pack. A fresher export in Drive is what lifts it - the export is manual and the price report is weekly"
+   "detail": "only 64.3% of price-report rows could be tied to a named supplier (floor 90.0%), so the per-supplier spike counts stay a drill-down rather than a scored row (OO3 KR2 counts estate-wide and is unaffected). 498 were proved from the pack-price export of 2026-09-07 and 1991 matched by ingredient and pack. A fresher export in Drive is what lifts it - the export is manual and the price report is weekly"
   },
   {
    "check": "4d-okr",
@@ -930,12 +932,12 @@
   {
    "check": "4d-okr",
    "level": "ok",
-   "detail": "okr_sheet.json pulled 2026-12-06 (0d); newest entered month per series: oo2_kr3 2026-07, oo3_kr3 2026-07, oo4_kr1 2026-07, oo4_kr4 2026-10"
+   "detail": "okr_sheet.json pulled 2026-12-07 (0d); newest entered month per series: oo2_kr3 2026-07, oo3_kr3 2026-07, oo4_kr1 2026-07, oo4_kr4 2026-11"
   },
   {
    "check": "aggregates",
    "level": "ok",
-   "detail": "5247 per-site daily aggregate rows upserted into ops_daily_aggregates.jsonl (7496 total)"
+   "detail": "5279 per-site daily aggregate rows upserted into ops_daily_aggregates.jsonl (7553 total)"
   },
   {
    "check": "4e-oo1-public",
@@ -945,8 +947,8 @@
   {
    "check": "4f-oo1-ma",
    "level": "warning",
-   "detail": "oo1_ma.json: Finance's management account has not been read since 2026-10-16 - the read due 2026-11-07 has not happened; the latest attempt (2026-12-06 08:28 UK) failed: Drive has no file at that ID that the service account can read (HTTP 404) - its sharing was tightened, or it was moved or deleted; share it with the service account as Viewer, and check MA_FILE_ID"
+   "detail": "oo1_ma.json: Finance's management account has not been read since 2026-10-16 - the read due 2026-11-07 has not happened; the latest attempt (2026-12-07 08:34 UK) failed: Drive has no file at that ID that the service account can read (HTTP 404) - its sharing was tightened, or it was moved or deleted; share it with the service account as Viewer, and check MA_FILE_ID"
   }
  ],
- "basis": "verify_ops_data.py v2 checks 0/1/2/3/4a/4b/5/6 against the committed pull archive and raw.githubusercontent.com; manifest v1 calibrated 2026-08-18; recheck run (morning defers timing-class failures to the 12:00 UTC recheck)"
+ "basis": "verify_ops_data.py v2 checks 0/1/2/3/4a/4b/5/6 against the committed pull archive and raw.githubusercontent.com; manifest v1 calibrated 2026-08-18; morning run (morning defers timing-class failures to the 12:00 UTC recheck)"
 }
