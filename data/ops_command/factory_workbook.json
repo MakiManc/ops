@@ -1,6 +1,6 @@
 {
  "basis": "From the factory's Weekly Report workbook ('AA FACTORY'), two tabs only. stocktake: each row of 'STOCK TAKE VARIANCE - WEEKLY' that has a variance, as the sheet writes it. site_orders: per day of 'CLOSING INVENTORY', per site, how many product lines it ordered from the factory and how many units. No product, money or person is kept - this repository is public.",
- "pulled_at": "2026-12-08T08:29:18Z",
+ "pulled_at": "2026-12-09T08:51:52Z",
  "site_orders": {
   "days": [
    {
@@ -10477,12 +10477,12 @@
    }
   ],
   "problems": [],
-  "read_at": "2026-12-08T08:29:18Z",
+  "read_at": "2026-12-09T08:51:52Z",
   "tab": "CLOSING INVENTORY"
  },
  "stocktake": {
-  "blank_rows": 130,
-  "read_at": "2026-12-08T08:29:18Z",
+  "blank_rows": 129,
+  "read_at": "2026-12-09T08:51:52Z",
   "rows": [
    {
     "row": 2,
@@ -10983,6 +10983,11 @@
     "row": 101,
     "variance": "-5.00%",
     "week": "23/11/2026"
+   },
+   {
+    "row": 102,
+    "variance": "-3.60%",
+    "week": "30/11/2026"
    }
   ],
   "tab": "STOCK TAKE VARIANCE - WEEKLY"
