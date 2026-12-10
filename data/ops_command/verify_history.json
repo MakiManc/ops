@@ -1,15 +1,6 @@
 {
  "runs": [
   {
-   "date": "2026-11-01",
-   "mode": "recheck",
-   "overall": "amber",
-   "criticals": 0,
-   "warnings": 13,
-   "deferred": 0,
-   "at": "2026-11-01T17:48:47Z"
-  },
-  {
    "date": "2026-11-02",
    "mode": "recheck",
    "overall": "amber",
@@ -539,6 +530,15 @@
    "warnings": 12,
    "deferred": 0,
    "at": "2026-12-09T08:58:04Z"
+  },
+  {
+   "date": "2026-12-10",
+   "mode": "morning",
+   "overall": "amber",
+   "criticals": 0,
+   "warnings": 26,
+   "deferred": 10,
+   "at": "2026-12-10T02:43:55Z"
   }
  ]
 }
