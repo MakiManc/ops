@@ -1,0 +1,118 @@
+{
+ "kind": "lynas_weekly_cut",
+ "week": "2026-W50",
+ "from": "2026-12-07",
+ "to": "2026-12-13",
+ "generated_on": "2026-12-14",
+ "updated_on": "2026-12-14",
+ "final": false,
+ "issue_feed_through": "2026-12-12",
+ "forms": 7,
+ "deliveries": 53,
+ "deliveries_counted": 53,
+ "rate": null,
+ "not_measured": "the issue feed reaches only 2026-12-12 - the week is not all in yet",
+ "credit_flagged": 4,
+ "by_site": [
+  {
+   "site": "Maki SJQ Ltd",
+   "forms": 3
+  },
+  {
+   "site": "Maki METRO",
+   "forms": 2
+  },
+  {
+   "site": "Maki Aberdeen Ltd",
+   "forms": 1
+  },
+  {
+   "site": "Maki NE1 Ltd",
+   "forms": 1
+  }
+ ],
+ "by_category": [
+  {
+   "category": "shortage",
+   "forms": 6
+  },
+  {
+   "category": "other",
+   "forms": 1
+  }
+ ],
+ "issues": [
+  {
+   "d": "2026-12-07",
+   "site": "Maki METRO",
+   "category": "shortage",
+   "open": false,
+   "attribution": "answered",
+   "form": "Lynas Delivery/Supplier Issue Form",
+   "text": "missing items ",
+   "credit_flag": false
+  },
+  {
+   "d": "2026-12-07",
+   "site": "Maki NE1 Ltd",
+   "category": "shortage",
+   "open": true,
+   "attribution": "answered",
+   "form": "Lynas Delivery/Supplier Issue Form",
+   "text": "5 Items Missing:\n3345 Chicken Karaage 1x\nKMMD20 Machine Dishwasher 308 1x\nMR017 Tonkotsu Diluted 1x\nCPAPCB AP Cloth Blue 1x\nCooked 6mm Chicken Fillet 1x (not included on invoice)",
+   "credit_flag": true
+  },
+  {
+   "d": "2026-12-07",
+   "site": "Maki SJQ Ltd",
+   "category": "shortage",
+   "open": true,
+   "attribution": "answered",
+   "form": "Lynas Delivery/Supplier Issue Form",
+   "text": "1. Missing below item of today delivery, but charged in the invoice, please ask for the credit note.\n- Blue roll 2-PLY (1×6items) x 3packs\n2. Missing below item of today delivery but no charge in the ",
+   "credit_flag": true
+  },
+  {
+   "d": "2026-12-08",
+   "site": "Maki SJQ Ltd",
+   "category": "shortage",
+   "open": true,
+   "attribution": "answered",
+   "form": "Lynas Delivery/Supplier Issue Form",
+   "text": "missing of reload 01 by Lynas on 8/12, we need credit back",
+   "credit_flag": true
+  },
+  {
+   "d": "2026-12-09",
+   "site": "Maki Aberdeen Ltd",
+   "category": "shortage",
+   "open": false,
+   "attribution": "answered",
+   "form": "Lynas Delivery/Supplier Issue Form",
+   "text": "missing 1* box spicy teriyaki, 1* carton egg whites, 1* box beef tataki ruined on delivery. \n#009474605",
+   "credit_flag": false
+  },
+  {
+   "d": "2026-12-09",
+   "site": "Maki METRO",
+   "category": "other",
+   "open": false,
+   "attribution": "answered",
+   "form": "Lynas Delivery/Supplier Issue Form",
+   "text": "sugar 1 package broken",
+   "credit_flag": false
+  },
+  {
+   "d": "2026-12-11",
+   "site": "Maki SJQ Ltd",
+   "category": "shortage",
+   "open": true,
+   "attribution": "answered",
+   "form": "Lynas Delivery/Supplier Issue Form",
+   "text": "missing 1 pack button sprouts and it hasn't been charged on invoice ",
+   "credit_flag": true
+  }
+ ],
+ "basis": "Lynas issue forms whose own answer date falls in the ISO week (Monday to Sunday), the same rows as the monthly statement; deliveries are Lynas orders in the Kobas order-confirmation emails with a delivery date in the week, counted for the rate only up to the newest day the issue feed covers. Rate = max(0, deliveries - issue forms) / deliveries - an issue-free rate, NOT on-time-in-full.",
+ "final_on": null
+}
