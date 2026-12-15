@@ -1,7 +1,7 @@
 {
  "verifier_version": 2,
- "generated_at": "2026-12-14T03:36:12Z",
- "verified_date": "2026-12-14",
+ "generated_at": "2026-12-15T09:52:22Z",
+ "verified_date": "2026-12-15",
  "mode": "morning",
  "overall": "amber",
  "postgres_latest": "2026-12-14",
@@ -19,7 +19,7 @@
   "known_broken": 10,
   "best_effort": 22,
   "criticals": 0,
-  "warnings": 39,
+  "warnings": 34,
   "deferred": 11
  },
  "criticals": [],
@@ -27,240 +27,205 @@
   {
    "check": "1-landed",
    "level": "warning",
-   "feed": "Deep Flow Branch Resources",
-   "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-07 (7d old) - expected today"
-  },
-  {
-   "check": "1-landed",
-   "level": "warning",
-   "feed": "Deep Flow Certificates",
-   "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-07 (7d old) - expected today"
-  },
-  {
-   "check": "1-landed",
-   "level": "warning",
-   "feed": "Deep Flow Courses",
-   "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-07 (7d old) - expected today"
-  },
-  {
-   "check": "1-landed",
-   "level": "warning",
-   "feed": "Deep Flow Modules",
-   "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-07 (7d old) - expected today"
-  },
-  {
-   "check": "1-landed",
-   "level": "warning",
-   "feed": "Deep Flow Profile XT",
-   "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-07 (7d old) - expected today"
-  },
-  {
-   "check": "1-landed",
-   "level": "warning",
-   "feed": "Deep Run Log",
-   "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-07 (7d old) - expected today"
-  },
-  {
-   "check": "1-landed",
-   "level": "warning",
    "feed": "Flow Appraisals",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Branch Resources",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Branches",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Certificates",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Courses",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Departments",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Modules",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Profile XT",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Trainees",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Trainees Ext",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Trainees ReadOnly",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Training",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Workbooks",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Central Areas",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-10 (4d old) - expected today"
+   "detail": "last pull 2026-12-10 (5d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Central Form Tasks",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-09 (5d old) - expected today"
+   "detail": "last pull 2026-12-09 (6d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Deviations (prev day)",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-10-14 (61d old) - expected today"
+   "detail": "last pull 2026-10-14 (62d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Forms",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-10 (4d old) - expected today"
+   "detail": "last pull 2026-12-10 (5d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Location Groups",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-10 (4d old) - expected today"
+   "detail": "last pull 2026-12-10 (5d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Modules",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-10 (4d old) - expected today"
+   "detail": "last pull 2026-12-10 (5d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Procedure Details",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-10 (4d old) - expected today"
+   "detail": "last pull 2026-12-10 (5d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Procedures",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-10 (4d old) - expected today"
+   "detail": "last pull 2026-12-10 (5d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Procedures Refactor",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-10 (4d old) - expected today"
+   "detail": "last pull 2026-12-10 (5d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Processes",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-10 (4d old) - expected today"
+   "detail": "last pull 2026-12-10 (5d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Waste Module Settings",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-10 (4d old) - expected today"
+   "detail": "last pull 2026-12-10 (5d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Kobas Report - Maki Ramen - Weekly Outstanding Stock Orders Report",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-09-01 (104d old) - expected today"
+   "detail": "last pull 2026-09-01 (105d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Kobas Pack Prices",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-09-07 (98d old) - expected today"
+   "detail": "last pull 2026-09-07 (99d old) - expected today"
+  },
+  {
+   "check": "1-landed",
+   "level": "warning",
+   "feed": "JFC Factory POs",
+   "class": "1-landed-inflight",
+   "detail": "last pull 2026-12-14 (1d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Factory Broth Readings",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Locations Changelog",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-01 (13d old) - expected today"
+   "detail": "last pull 2026-12-01 (14d old) - expected today"
   },
   {
    "check": "1-landed",
@@ -281,7 +246,7 @@
    "level": "warning",
    "feed": "Kobas Report - Maki Ramen - Weekly Outstanding Stock Orders Report",
    "class": "3-events-stale",
-   "detail": "newest Order Placed is 2026-08-17 (119d old, window 10d) - and the last pull was 2026-09-01"
+   "detail": "newest Order Placed is 2026-08-17 (120d old, window 10d) - and the last pull was 2026-09-01"
   },
   {
    "check": "4c-attribution",
@@ -303,74 +268,73 @@
    "detail": "no receipt from the 08:17 daily export today - the run either never started or died before writing anything  [deferred - rechecked at 12:00 UTC]"
   },
   {
-   "check": "0-receipts",
-   "level": "deferred",
-   "feed": "deep-pull",
-   "class": "0-receipts-missing",
-   "detail": "no receipt from the 01:07 deep pull today - the run either never started or died before writing anything  [deferred - rechecked at 12:00 UTC]"
-  },
-  {
    "check": "1-landed",
    "level": "deferred",
    "feed": "GC Central Module Tasks",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today  [deferred - rechecked at 12:00 UTC]"
+   "detail": "last pull 2026-12-13 (2d old) - expected today  [deferred - rechecked at 12:00 UTC]"
   },
   {
    "check": "1-landed",
    "level": "deferred",
    "feed": "GC Form Task Answers",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today  [deferred - rechecked at 12:00 UTC]"
+   "detail": "last pull 2026-12-13 (2d old) - expected today  [deferred - rechecked at 12:00 UTC]"
   },
   {
    "check": "1-landed",
    "level": "deferred",
    "feed": "GC Forms Overview",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today  [deferred - rechecked at 12:00 UTC]"
+   "detail": "last pull 2026-12-13 (2d old) - expected today  [deferred - rechecked at 12:00 UTC]"
   },
   {
    "check": "1-landed",
    "level": "deferred",
    "feed": "GC Locations",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today  [deferred - rechecked at 12:00 UTC]"
+   "detail": "last pull 2026-12-13 (2d old) - expected today  [deferred - rechecked at 12:00 UTC]"
   },
   {
    "check": "1-landed",
    "level": "deferred",
    "feed": "GC Scheduled Task Answers",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today  [deferred - rechecked at 12:00 UTC]"
+   "detail": "last pull 2026-12-13 (2d old) - expected today  [deferred - rechecked at 12:00 UTC]"
   },
   {
    "check": "1-landed",
    "level": "deferred",
    "feed": "Kobas Orders",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today  [deferred - rechecked at 12:00 UTC]"
+   "detail": "last pull 2026-12-13 (2d old) - expected today  [deferred - rechecked at 12:00 UTC]"
   },
   {
    "check": "1-landed",
    "level": "deferred",
    "feed": "Kobas Report - Daily EPoS Item Recipes Report",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today  [deferred - rechecked at 12:00 UTC]"
+   "detail": "last pull 2026-12-13 (2d old) - expected today  [deferred - rechecked at 12:00 UTC]"
   },
   {
    "check": "1-landed",
    "level": "deferred",
    "feed": "Kobas Report - Daily Stock Batch Recipes Report",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today  [deferred - rechecked at 12:00 UTC]"
+   "detail": "last pull 2026-12-13 (2d old) - expected today  [deferred - rechecked at 12:00 UTC]"
   },
   {
    "check": "1-landed",
    "level": "deferred",
    "feed": "Supplier Issues",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today  [deferred - rechecked at 12:00 UTC]"
+   "detail": "last pull 2026-12-13 (2d old) - expected today  [deferred - rechecked at 12:00 UTC]"
+  },
+  {
+   "check": "4b-consistency",
+   "level": "deferred",
+   "class": "4b-consistency",
+   "detail": "live dashboard aggregates do not match a fresh recompute from the pull archive - training_outstanding: live 1619 vs recomputed 1762 (a builder deploy after the 09:00 bake causes this legitimately - rebake via workflow_dispatch if so)  [deferred - rechecked at 12:00 UTC]"
   }
  ],
  "known_broken": [
@@ -449,178 +413,207 @@
   },
   {
    "check": "0-receipts",
-   "level": "deferred",
+   "level": "ok",
    "feed": "deep-pull",
-   "class": "0-receipts-missing",
-   "detail": "no receipt from the 01:07 deep pull today - the run either never started or died before writing anything  [deferred - rechecked at 12:00 UTC]"
+   "detail": "no 01:07 deep pull due today - it runs on Mondays only (2,000 Actions minutes a month); newest clean receipt 2026-12-14"
   },
   {
    "check": "1-landed",
-   "level": "warning",
+   "level": "ok",
    "feed": "Deep Flow Branch Resources",
-   "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-07 (7d old) - expected today"
+   "detail": "landed 2026-12-14"
+  },
+  {
+   "check": "2-rows",
+   "level": "ok",
+   "feed": "Deep Flow Branch Resources",
+   "detail": "no pull today - last landed 2026-12-14, inside its 7-day cadence, so there are no rows to weigh"
   },
   {
    "check": "1-landed",
-   "level": "warning",
+   "level": "ok",
    "feed": "Deep Flow Certificates",
-   "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-07 (7d old) - expected today"
+   "detail": "landed 2026-12-14"
+  },
+  {
+   "check": "2-rows",
+   "level": "ok",
+   "feed": "Deep Flow Certificates",
+   "detail": "no pull today - last landed 2026-12-14, inside its 7-day cadence, so there are no rows to weigh"
   },
   {
    "check": "1-landed",
-   "level": "warning",
+   "level": "ok",
    "feed": "Deep Flow Courses",
-   "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-07 (7d old) - expected today"
+   "detail": "landed 2026-12-14"
+  },
+  {
+   "check": "2-rows",
+   "level": "ok",
+   "feed": "Deep Flow Courses",
+   "detail": "no pull today - last landed 2026-12-14, inside its 7-day cadence, so there are no rows to weigh"
   },
   {
    "check": "1-landed",
-   "level": "warning",
+   "level": "ok",
    "feed": "Deep Flow Modules",
-   "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-07 (7d old) - expected today"
+   "detail": "landed 2026-12-14"
+  },
+  {
+   "check": "2-rows",
+   "level": "ok",
+   "feed": "Deep Flow Modules",
+   "detail": "no pull today - last landed 2026-12-14, inside its 7-day cadence, so there are no rows to weigh"
   },
   {
    "check": "1-landed",
-   "level": "warning",
+   "level": "ok",
    "feed": "Deep Flow Profile XT",
-   "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-07 (7d old) - expected today"
+   "detail": "landed 2026-12-14"
+  },
+  {
+   "check": "2-rows",
+   "level": "ok",
+   "feed": "Deep Flow Profile XT",
+   "detail": "no pull today - last landed 2026-12-14, inside its 7-day cadence, so there are no rows to weigh"
   },
   {
    "check": "1-landed",
-   "level": "warning",
+   "level": "ok",
    "feed": "Deep Run Log",
-   "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-07 (7d old) - expected today"
+   "detail": "landed 2026-12-14"
+  },
+  {
+   "check": "2-rows",
+   "level": "ok",
+   "feed": "Deep Run Log",
+   "detail": "no pull today - last landed 2026-12-14, inside its 7-day cadence, so there are no rows to weigh"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Appraisals",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Branch Resources",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Branches",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Certificates",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Courses",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Departments",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Modules",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Profile XT",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Trainees",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Trainees Ext",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Trainees ReadOnly",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Training",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Flow Workbooks",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Central Areas",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-10 (4d old) - expected today"
+   "detail": "last pull 2026-12-10 (5d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Central Form Tasks",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-09 (5d old) - expected today"
+   "detail": "last pull 2026-12-09 (6d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "deferred",
    "feed": "GC Central Module Tasks",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today  [deferred - rechecked at 12:00 UTC]"
+   "detail": "last pull 2026-12-13 (2d old) - expected today  [deferred - rechecked at 12:00 UTC]"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Deviations (prev day)",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-10-14 (61d old) - expected today"
+   "detail": "last pull 2026-10-14 (62d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "deferred",
    "feed": "GC Form Task Answers",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today  [deferred - rechecked at 12:00 UTC]"
+   "detail": "last pull 2026-12-13 (2d old) - expected today  [deferred - rechecked at 12:00 UTC]"
   },
   {
    "check": "1-landed",
@@ -639,14 +632,14 @@
    "level": "warning",
    "feed": "GC Forms",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-10 (4d old) - expected today"
+   "detail": "last pull 2026-12-10 (5d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "deferred",
    "feed": "GC Forms Overview",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today  [deferred - rechecked at 12:00 UTC]"
+   "detail": "last pull 2026-12-13 (2d old) - expected today  [deferred - rechecked at 12:00 UTC]"
   },
   {
    "check": "1-landed",
@@ -665,56 +658,56 @@
    "level": "warning",
    "feed": "GC Location Groups",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-10 (4d old) - expected today"
+   "detail": "last pull 2026-12-10 (5d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "deferred",
    "feed": "GC Locations",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today  [deferred - rechecked at 12:00 UTC]"
+   "detail": "last pull 2026-12-13 (2d old) - expected today  [deferred - rechecked at 12:00 UTC]"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Modules",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-10 (4d old) - expected today"
+   "detail": "last pull 2026-12-10 (5d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Procedure Details",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-10 (4d old) - expected today"
+   "detail": "last pull 2026-12-10 (5d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Procedures",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-10 (4d old) - expected today"
+   "detail": "last pull 2026-12-10 (5d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Procedures Refactor",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-10 (4d old) - expected today"
+   "detail": "last pull 2026-12-10 (5d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Processes",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-10 (4d old) - expected today"
+   "detail": "last pull 2026-12-10 (5d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "deferred",
    "feed": "GC Scheduled Task Answers",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today  [deferred - rechecked at 12:00 UTC]"
+   "detail": "last pull 2026-12-13 (2d old) - expected today  [deferred - rechecked at 12:00 UTC]"
   },
   {
    "check": "1-landed",
@@ -745,35 +738,35 @@
    "level": "warning",
    "feed": "GC Waste Module Settings",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-10 (4d old) - expected today"
+   "detail": "last pull 2026-12-10 (5d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "deferred",
    "feed": "Kobas Orders",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today  [deferred - rechecked at 12:00 UTC]"
+   "detail": "last pull 2026-12-13 (2d old) - expected today  [deferred - rechecked at 12:00 UTC]"
   },
   {
    "check": "1-landed",
    "level": "deferred",
    "feed": "Kobas Report - Daily EPoS Item Recipes Report",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today  [deferred - rechecked at 12:00 UTC]"
+   "detail": "last pull 2026-12-13 (2d old) - expected today  [deferred - rechecked at 12:00 UTC]"
   },
   {
    "check": "1-landed",
    "level": "deferred",
    "feed": "Kobas Report - Daily Stock Batch Recipes Report",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today  [deferred - rechecked at 12:00 UTC]"
+   "detail": "last pull 2026-12-13 (2d old) - expected today  [deferred - rechecked at 12:00 UTC]"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "Kobas Report - Maki Ramen - Weekly Outstanding Stock Orders Report",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-09-01 (104d old) - expected today"
+   "detail": "last pull 2026-09-01 (105d old) - expected today"
   },
   {
    "check": "1-landed",
@@ -816,26 +809,21 @@
    "level": "warning",
    "feed": "Kobas Pack Prices",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-09-07 (98d old) - expected today"
+   "detail": "last pull 2026-09-07 (99d old) - expected today"
   },
   {
    "check": "1-landed",
-   "level": "ok",
+   "level": "warning",
    "feed": "JFC Factory POs",
-   "detail": "landed 2026-12-14"
-  },
-  {
-   "check": "2-rows",
-   "level": "ok",
-   "feed": "JFC Factory POs",
-   "detail": "83 rows (median 82)"
+   "class": "1-landed-inflight",
+   "detail": "last pull 2026-12-14 (1d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "deferred",
    "feed": "Supplier Issues",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today  [deferred - rechecked at 12:00 UTC]"
+   "detail": "last pull 2026-12-13 (2d old) - expected today  [deferred - rechecked at 12:00 UTC]"
   },
   {
    "check": "1-landed",
@@ -902,14 +890,14 @@
    "level": "warning",
    "feed": "Factory Broth Readings",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-13 (1d old) - expected today"
+   "detail": "last pull 2026-12-13 (2d old) - expected today"
   },
   {
    "check": "1-landed",
    "level": "warning",
    "feed": "GC Locations Changelog",
    "class": "1-landed-inflight",
-   "detail": "last pull 2026-12-01 (13d old) - expected today"
+   "detail": "last pull 2026-12-01 (14d old) - expected today"
   },
   {
    "check": "1-landed",
@@ -929,38 +917,38 @@
    "check": "3-events",
    "level": "ok",
    "feed": "Deep Flow Modules",
-   "detail": "newest module_completed_date 2026-12-06 (8d old)"
+   "detail": "newest module_completed_date 2026-12-13 (2d old)"
   },
   {
    "check": "3-events",
    "level": "ok",
    "feed": "GC Form Task Answers",
-   "detail": "newest AnsweredDateTime 2026-12-12 (2d old)"
+   "detail": "newest AnsweredDateTime 2026-12-12 (3d old)"
   },
   {
    "check": "3-events",
    "level": "ok",
    "feed": "GC Scheduled Task Answers",
-   "detail": "newest AnsweredDateTime 2026-12-13 (1d old)"
+   "detail": "newest AnsweredDateTime 2026-12-13 (2d old)"
   },
   {
    "check": "3-events",
    "level": "ok",
    "feed": "Kobas Orders",
-   "detail": "newest Order Email Date 2026-12-13 (1d old)"
+   "detail": "newest Order Email Date 2026-12-13 (2d old)"
   },
   {
    "check": "3-events",
    "level": "warning",
    "feed": "Kobas Report - Maki Ramen - Weekly Outstanding Stock Orders Report",
    "class": "3-events-stale",
-   "detail": "newest Order Placed is 2026-08-17 (119d old, window 10d) - and the last pull was 2026-09-01"
+   "detail": "newest Order Placed is 2026-08-17 (120d old, window 10d) - and the last pull was 2026-09-01"
   },
   {
    "check": "3-events",
    "level": "ok",
    "feed": "Kobas Report - Maki and Ramen - Weekly Stock Check Edits Report",
-   "detail": "newest Edit Date/Time 2026-12-07 (7d old)"
+   "detail": "newest Edit Date/Time 2026-12-07 (8d old)"
   },
   {
    "check": "4a-snapshot",
@@ -975,13 +963,13 @@
   {
    "check": "6-side",
    "level": "ok",
-   "detail": "maintenance source pulled 2026-12-14 (0d ago), sheet content as of 2026-12-12"
+   "detail": "maintenance source pulled 2026-12-14 (1d ago), sheet content as of 2026-12-12"
   },
   {
    "check": "6-side",
    "level": "ok",
    "feed": "Facilities PPM summary",
-   "detail": "facilities feed pulled 2026-12-14 (0d ago, facilities_ppm.json), app data as of 2026-12-14"
+   "detail": "facilities feed pulled 2026-12-14 (1d ago, facilities_ppm.json), app data as of 2026-12-14"
   },
   {
    "check": "6-side",
@@ -990,8 +978,9 @@
   },
   {
    "check": "4b-consistency",
-   "level": "ok",
-   "detail": "recomputed aggregates match the live snapshot exactly: tasks_on_time=37982, tasks_missed=2381, week_spend_gbp=81042.62, broth_cells=5054, factory_broth_readings=2000, supplier_issues=312, training_outstanding=1619"
+   "level": "deferred",
+   "class": "4b-consistency",
+   "detail": "live dashboard aggregates do not match a fresh recompute from the pull archive - training_outstanding: live 1619 vs recomputed 1762 (a builder deploy after the 09:00 bake causes this legitimately - rebake via workflow_dispatch if so)  [deferred - rechecked at 12:00 UTC]"
   },
   {
    "check": "4c-attribution",
@@ -1016,7 +1005,7 @@
   {
    "check": "4d-okr",
    "level": "ok",
-   "detail": "okr_sheet.json pulled 2026-12-14 (0d); newest entered month per series: oo2_kr3 2026-07, oo3_kr3 2026-07, oo4_kr1 2026-07, oo4_kr4 2026-11"
+   "detail": "okr_sheet.json pulled 2026-12-14 (1d); newest entered month per series: oo2_kr3 2026-07, oo3_kr3 2026-07, oo4_kr1 2026-07, oo4_kr4 2026-11"
   },
   {
    "check": "aggregates",
