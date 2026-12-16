@@ -25,6 +25,8 @@ export interface CatalogueProduct {
   inboundQty: number | null
   inboundExpected: string | null
   rechargeUnitPrice: number | null
+  /** What this site pays per item: franchise price at a franchise, site price at ours. */
+  unitPrice: number | null
   mappedLines: number
   /** 'email' means the item is held in the store that reports no stock figures. */
   supplyRoute?: 'mercium' | 'email'
@@ -207,12 +209,14 @@ function ProductCard({ product, showPrices, siteId, onAdded }: {
           </p>
         )}
 
-        {showPrices && (
-          <p className="mt-1 text-sm text-purple-900">
-            {money(product.rechargeUnitPrice)} each
-            {product.rechargeUnitPrice === null && ' — no price set, so this cannot be recharged yet'}
-          </p>
-        )}
+        {/* Every site sees its own price since 16 December 2026: the franchise price at a
+            franchise, the site price at one of ours. A dash, never £0, when there is none. */}
+        <p className="mt-1 text-sm text-purple-900">
+          {money(product.unitPrice)} each
+          {product.unitPrice === null && (showPrices
+            ? ' — no price set, so this goes on your invoice at £0'
+            : ' — no price set')}
+        </p>
 
         <p className="mt-2 text-xs text-gray-500">
           {notTracked

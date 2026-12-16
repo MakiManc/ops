@@ -99,12 +99,26 @@ describe('the basket', () => {
     await waitFor(() => expect(screen.getByText(/— each/)).toBeDefined())
   })
 
-  it('shows no prices at all at a corporate site', async () => {
-    serve(basket())
+  it('shows one of our sites its site price, and never says it will be recharged', async () => {
+    // Ross, 16 December 2026: our GMs see their prices too. They are still not recharged.
+    serve(basket({
+      lines: [{ productId: 1, productName: 'Ramen Bowl', qtyRequested: 24, available: 100, rechargeUnitPrice: null, unitPrice: 4.54 }],
+    }))
     render(<Basket siteId={1} onSubmitted={() => {}} />)
-    await waitFor(() => expect(screen.getByText('Ramen Bowl')).toBeDefined())
-    expect(screen.queryByText(/£/)).toBeNull()
+    await waitFor(() => expect(screen.getByText(/£4\.54 each/)).toBeDefined())
+    expect(screen.getByText(/Order value at site prices: £108\.96/)).toBeDefined()
     expect(screen.queryByText(/recharged/i)).toBeNull()
+  })
+
+  it('says how many items a total leaves out for want of a price', async () => {
+    serve(basket({
+      lines: [
+        { productId: 1, productName: 'Ramen Bowl', qtyRequested: 10, available: 100, rechargeUnitPrice: null, unitPrice: 4.54 },
+        { productId: 2, productName: 'Freezer', qtyRequested: 1, available: 100, rechargeUnitPrice: null, unitPrice: null },
+      ],
+    }))
+    render(<Basket siteId={1} onSubmitted={() => {}} />)
+    await waitFor(() => expect(screen.getByText(/One item has no price yet/)).toBeDefined())
   })
 
   it('shows a blocking check against the line it belongs to', async () => {

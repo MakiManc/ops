@@ -471,7 +471,7 @@ export function App({ googleClientId }: { googleClientId: string }) {
                         <span className="font-medium text-gray-900">{s.code}</span>
                         <span className="text-gray-700"> · {s.name}</span>
                         {s.recharge && (
-                          // Franchise GMs see prices and a recharge total; corporate ones never do.
+                          // Franchise sites are recharged at the franchise price; ours see the site price.
                           <span className="ml-2 text-xs font-semibold text-purple-900 bg-purple-100 px-2 py-1 rounded">
                             Recharged
                           </span>

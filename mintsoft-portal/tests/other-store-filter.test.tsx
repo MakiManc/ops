@@ -24,7 +24,7 @@ const product = (over: Record<string, unknown> = {}) => ({
   packSize: null, unit: 'Case', imageUrl: null,
   available: 40, availableBasis: 'From 1 Mintsoft line.', status: 'in_stock',
   stockSyncedAt: '2026-11-24T09:00:00Z', parLevel: null,
-  inboundQty: null, inboundExpected: null, rechargeUnitPrice: null, mappedLines: 1,
+  inboundQty: null, inboundExpected: null, rechargeUnitPrice: null, unitPrice: null, mappedLines: 1,
   supplyRoute: 'mercium', qtyInRequest: 0, ...over,
 })
 

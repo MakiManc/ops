@@ -15,7 +15,7 @@ interface Priced {
   docDate: string | null; source: string | null
   distinctPrices: number; lowest: number | null; highest: number | null
   flags: string | null; note: string | null
-  goodsPrice: number; status: string
+  goodsPrice: number; status: string; packSize: number | null
 }
 interface File {
   basis: string; description: string; sourceFile: string; sourceSheet: string
@@ -94,14 +94,27 @@ describe('the price file', () => {
     }
   })
 
-  it('prices nothing by the pack, because the portal orders by the unit', () => {
+  it('prices a pack-quoted row per item, never at the pack price', () => {
+    // Ross, 16 December 2026: per item. The portal orders by the item, so a pack price on
+    // a line of 200 would overstate it by the pack size -- 10x and 50x for the two rows.
+    for (const p of file.priced.filter((x) => x.packSize)) {
+      expect(p.unit, p.product).toMatch(/^item \(from pack of \d+/)
+      expect(p.unit, p.product).toContain(`pack of ${p.packSize}`)
+    }
+    const chopsticks = file.priced.find((p) => p.product === 'Black Chopsticks')
+    const spoon = file.priced.find((p) => p.product === 'Red Spoon for sauce')
+    expect(chopsticks).toMatchObject({ packSize: 10, goodsPrice: 0.302, unitPrice: 0.37 })
+    expect(spoon).toMatchObject({ packSize: 50, goodsPrice: 0.1078, unitPrice: 0.13 })
+  })
+
+  it('prices nothing at a pack price', () => {
     // This is the 10x and 50x error. Black Chopsticks are GBP 3.02 for a pack of ten
     // pairs and Red Spoon for sauce is GBP 5.39 for a pack of fifty, and every product in
     // the catalogue has pack_size 1 and unit "unit". Pricing a line of 200 at a pack
     // price overstates it by the pack size, and GBP 3.02 looks every bit as reasonable as
     // 30p on a report. Both are in `unpriced` with that as the reason; if an alias ever
     // points at another pack-quoted row, this is what says so.
-    const packed = file.priced.filter((p) => p.unit && /\bpack\b/i.test(p.unit))
+    const packed = file.priced.filter((p) => !p.packSize && p.unit && /\bpack\b/i.test(p.unit))
     expect(packed.map((p) => `${p.product} @ ${p.unit}`)).toEqual([])
   })
 

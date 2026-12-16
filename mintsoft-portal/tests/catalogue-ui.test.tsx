@@ -15,7 +15,7 @@ const product = (over: Partial<CatalogueProduct> = {}): CatalogueProduct => ({
   productId: 1, name: 'Ramen Bowl', category: 'Crockery', packSize: 12, unit: 'each',
   imageUrl: null, available: 35, availableBasis: '40 on hand less 5 allocated.',
   status: 'in_stock', stockSyncedAt: new Date().toISOString(), parLevel: 24,
-  inboundQty: null, inboundExpected: null, rechargeUnitPrice: null, mappedLines: 1, ...over,
+  inboundQty: null, inboundExpected: null, rechargeUnitPrice: null, unitPrice: null, mappedLines: 1, ...over,
 })
 
 function serve(
@@ -99,22 +99,28 @@ describe('the staleness banner', () => {
 
 describe('prices', () => {
   it('are shown at a franchise site', async () => {
-    serve([product({ rechargeUnitPrice: 2.5 })], undefined, true)
+    serve([product({ rechargeUnitPrice: 2.5, unitPrice: 2.5 })], undefined, true)
     render(<Catalogue siteId={1} />)
     await waitFor(() => expect(screen.getByText(/£2\.50 each/)).toBeDefined())
   })
 
-  it('are absent entirely at a corporate site', async () => {
-    serve([product({ rechargeUnitPrice: null })], undefined, false)
+  it('are shown at one of our own sites too, at the site price (Ross, 16 December 2026)', async () => {
+    serve([product({ rechargeUnitPrice: null, unitPrice: 4.54 })], undefined, false)
     render(<Catalogue siteId={1} />)
-    await waitFor(() => expect(screen.getByText('Ramen Bowl')).toBeDefined())
-    expect(screen.queryByText(/£/)).toBeNull()
+    await waitFor(() => expect(screen.getByText(/£4\.54 each/)).toBeDefined())
   })
 
-  it('says a franchise product has no price rather than showing nothing', async () => {
-    serve([product({ rechargeUnitPrice: null })], undefined, true)
+  it('says a franchise product has no price, and that it goes at £0', async () => {
+    serve([product({ rechargeUnitPrice: null, unitPrice: null })], undefined, true)
+    render(<Catalogue siteId={1} />)
+    await waitFor(() => expect(screen.getByText(/no price set, so this goes on your invoice at £0/)).toBeDefined())
+  })
+
+  it('says one of our products has no price rather than showing £0', async () => {
+    serve([product({ unitPrice: null })], undefined, false)
     render(<Catalogue siteId={1} />)
     await waitFor(() => expect(screen.getByText(/no price set/)).toBeDefined())
+    expect(screen.queryByText(/£0/)).toBeNull()
   })
 })
 

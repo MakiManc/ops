@@ -28,8 +28,10 @@ WHICH ROWS ARE PRICED
             a near match is not a price, and 0 is not a price either.
 
 Two rows are quoted per pack (chopsticks per 10 pairs, red sauce spoons per 50) and the
-portal orders by the unit, so they stay unpriced until somebody says what one portal unit
-is. tests/price-file.test.ts holds that line.
+portal orders by the item. Ross, 16 December 2026: price them per item. So the pack price
+is divided by the pack size read from the file's own Unit column -- one pair of chopsticks,
+one spoon -- then rounded to the penny. Only products listed in PER_ITEM get that; any
+other pack-quoted row stops the build, and tests/price-file.test.ts holds that line.
 
 WHY THERE IS A HAND-WRITTEN MAP IN HERE
 
@@ -83,15 +85,17 @@ ALIAS: dict[str, tuple[str, str | None]] = {
         'Wooden table top with copper edges, Birch wood (Square) 600x600', None),
 }
 
+# Quoted per pack, priced per item (Ross, 16 December 2026). The pack size is read from
+# the file's Unit column, never typed here, so a change of pack in the file carries through;
+# the value is what the Unit must say, so a different pack stops the build instead.
+PER_ITEM: dict[str, str] = {
+    'Black Chopsticks': 'pack of 10 pairs',
+    'Red Spoon for sauce': 'pack of 50',
+}
+
 # Products the file cannot price, for a reason the file itself does not give. Open gap
 # rows need no entry here: their own note becomes the reason.
 UNPRICED: dict[str, str] = {
-    'Black Chopsticks':
-        'Quoted per pack of 10 pairs (\u00a33.02 goods), and the portal orders by the unit, '
-        'so a per-unit price cannot be read off it.',
-    'Red Spoon for sauce':
-        'Quoted per pack of 50 (\u00a35.39 goods), and the portal orders by the unit, so '
-        'there is no per-unit price to use.',
     'ROUND TABLE - GOLDEN RIM  - MRK001':
         'The file prices plain 900mm and 1100mm round tables. No golden-rim price.',
     'Round Table Top (Copper)':
@@ -187,6 +191,24 @@ def main(xlsx: str, products: list[str]) -> dict:
             })
             continue
 
+        unit = text(row['Unit'])
+        pack = re.fullmatch(r'pack of (\d+)\b.*', unit or '', re.I)
+        pack_size = None
+        if pack:
+            if product not in PER_ITEM:
+                raise SystemExit(
+                    f'{product!r} is quoted per {unit!r}. Add it to PER_ITEM to price it per '
+                    'item, or to UNPRICED.'
+                )
+            if unit != PER_ITEM[product]:
+                raise SystemExit(f'{product!r}: the file now says {unit!r}, not {PER_ITEM[product]!r}. Check the pack.')
+            pack_size = int(pack.group(1))
+            price = float(price) / pack_size
+            goods = float(goods) / pack_size
+            unit = f'item (from {unit} at \u00a3{penny(row[PRICE_COLUMN])})'
+        elif product in PER_ITEM:
+            raise SystemExit(f'{product!r} is in PER_ITEM but the file no longer quotes it per pack.')
+
         flags = f'Check: {file_note}' if status == 'Check' and file_note else (
             'Check: the price file marks this line to be checked.' if status == 'Check' else file_note)
         site = penny(price)
@@ -196,8 +218,9 @@ def main(xlsx: str, products: list[str]) -> dict:
             'match': match,
             'unitPrice': site,
             'goodsPrice': round(float(goods), 4),
+            'packSize': pack_size,
             'currency': 'GBP',
-            'unit': text(row['Unit']),
+            'unit': unit,
             'spec': None,
             'docDate': as_date(row.get('Quotation date')),
             'orderNo': None,

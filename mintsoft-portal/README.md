@@ -116,13 +116,15 @@ Two price points since 16 December 2026 (Ross):
   `products.recharge_unit_price` by `npm run recharge`. This is what a franchise GM sees,
   what the approval queue totals, and what approval freezes onto the order.
 
-Corporate GMs do not see prices. The Ordered-by-site report costs our sites at the site
+Our own sites' GMs see the site price in the catalogue and basket; franchise GMs see the
+franchise price. Only franchise orders are recharged. The Ordered-by-site report costs our sites at the site
 price and franchises at the franchise price, from today's prices, so an earlier month
 changes when the price file does.
 
-**69 of 93 products have a price; 24 do not, and each says why.** "Open gap" rows in the
-file are never priced, even where the cell holds a number. Black chopsticks and the red
-sauce spoon are quoted per pack against products the portal orders by the unit. Rows the
+**71 of 93 products have a price; 22 do not, and each says why.** "Open gap" rows in the
+file are never priced, even where the cell holds a number. Black chopsticks (pack of 10
+pairs) and the red sauce spoon (pack of 50) are priced per item: the pack price divided by
+the pack size from the file's Unit column, then rounded to the penny. Rows the
 file marks "Check" are priced, and the file's note travels with the price. An unpriced line
 on a franchise order can still be approved; it goes on at £0 and the screen says so.
 
