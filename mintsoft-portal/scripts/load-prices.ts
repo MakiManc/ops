@@ -89,12 +89,15 @@ const products = (sql('SELECT id, name, active, supply_route FROM products ORDER
  * the retired row -- so the price would have been written against a product nothing reads
  * and the five active ones would have come out of this with no price and no reason for it.
  */
+// Names are compared trimmed: the price file carried "Ramen Bowl Vegan " with a trailing
+// space, which left the product on its old price with nothing but a "?" to say so.
+const key = (name: string): string => name.trim()
 const byName = new Map<string, Product>()
 for (const p of products) {
-  const held = byName.get(p.name)
-  if (!held || (!held.active && p.active)) byName.set(p.name, p)
+  const held = byName.get(key(p.name))
+  if (!held || (!held.active && p.active)) byName.set(key(p.name), p)
 }
-const collisions = products.filter((p) => byName.get(p.name)?.id !== p.id)
+const collisions = products.filter((p) => byName.get(key(p.name))?.id !== p.id)
 if (collisions.length) {
   console.log(
     dim(`  ${collisions.length} product(s) share a name with another and did not get the price: `
@@ -120,7 +123,7 @@ const row = (
   reason: string | null,
   extra: Record<string, string | number | null>,
 ): void => {
-  const p = byName.get(product)
+  const p = byName.get(key(product))
   if (!p) {
     console.log(`${bad('?')} ${product}  is not in the catalogue any more — price not loaded`)
     missing++
