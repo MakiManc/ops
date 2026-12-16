@@ -14,6 +14,8 @@ interface Check { code: string; severity: 'blocks' | 'needs_reason' | 'note'; me
 interface Line {
   productId: number; productName: string; qtyRequested: number
   available: number | null; rechargeUnitPrice: number | null
+  /** What this site pays per item, franchise or not. Absent from an older server. */
+  unitPrice?: number | null
   /**
    * Which warehouse holds it. Eight of the other store's products are near-twins of
    * Mercium ones by name, so a basket showing only a name cannot be checked: "Cup" is
@@ -282,9 +284,11 @@ export function Basket({ siteId, onSubmitted, onGoToCatalogue }: {
   const blocking = data.checks.filter((c) => c.severity === 'blocks')
   const needsReason = data.checks.filter((c) => c.severity === 'needs_reason')
   const needsEarlyReason = data.checks.some((c) => c.code === 'too_soon' && c.severity === 'needs_reason')
-  const rechargeTotal = data.recharge
-    ? data.lines.reduce((sum, l) => sum + l.qtyRequested * (l.rechargeUnitPrice ?? 0), 0)
-    : null
+  const priceOf = (l: { unitPrice?: number | null; rechargeUnitPrice: number | null }) =>
+    l.unitPrice !== undefined ? l.unitPrice : l.rechargeUnitPrice
+  // Unpriced lines are added in at nothing, so the total says how many there are.
+  const orderTotal = data.lines.reduce((sum, l) => sum + l.qtyRequested * (priceOf(l) ?? 0), 0)
+  const unpricedLines = data.lines.filter((l) => priceOf(l) === null && l.qtyRequested > 0).length
 
   /**
    * Why the button is off, in the order a person would fix them. Derived in one place
@@ -363,12 +367,10 @@ export function Basket({ siteId, onSubmitted, onGoToCatalogue }: {
                 </button>
               </div>
 
-              {data.recharge && (
-                <p className="mt-2 text-sm text-purple-900">
-                  {money(line.rechargeUnitPrice)} each ·{' '}
-                  {money(line.rechargeUnitPrice === null ? null : line.rechargeUnitPrice * line.qtyRequested)} for this line
-                </p>
-              )}
+              <p className="mt-2 text-sm text-purple-900">
+                {money(priceOf(line))} each ·{' '}
+                {money(priceOf(line) === null ? null : (priceOf(line) ?? 0) * line.qtyRequested)} for this line
+              </p>
 
               {lineChecks.map((check) => (
                 <p key={check.code} className={`mt-2 text-sm border rounded-lg p-2 ${SEVERITY_STYLE[check.severity]}`}>
@@ -380,12 +382,14 @@ export function Basket({ siteId, onSubmitted, onGoToCatalogue }: {
         })}
       </ul>
 
-      {data.recharge && (
-        <p className="rounded-xl border border-purple-300 bg-purple-50 p-3 text-purple-900">
-          <strong>This order will be recharged to your site.</strong>{' '}
-          Total so far: {money(rechargeTotal)}. A delivery fee may be added on top.
-        </p>
-      )}
+      <p className="rounded-xl border border-purple-300 bg-purple-50 p-3 text-purple-900">
+        {data.recharge
+          ? <><strong>This order will be recharged to your site.</strong>{' '}Total so far: {money(orderTotal)}. A delivery fee may be added on top.</>
+          : <>Order value at site prices: {money(orderTotal)}. Shipping is not included.</>}
+        {unpricedLines > 0 && (
+          <> {unpricedLines === 1 ? 'One item has' : `${unpricedLines} items have`} no price yet and {unpricedLines === 1 ? 'is' : 'are'} not in this total.</>
+        )}
+      </p>
 
       {data.checks.filter((c) => !c.productId).map((check) => (
         <p key={check.code} className={`text-sm border rounded-xl p-3 ${SEVERITY_STYLE[check.severity]}`}>

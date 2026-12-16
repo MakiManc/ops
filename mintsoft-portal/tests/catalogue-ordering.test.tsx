@@ -17,7 +17,7 @@ const product = (over: Partial<CatalogueProduct> = {}): CatalogueProduct => ({
   productId: 7, name: 'Ramen Bowl', category: 'Crockery', packSize: 12, unit: 'each',
   imageUrl: null, available: 35, availableBasis: '40 on hand less 5 allocated.',
   status: 'in_stock', stockSyncedAt: new Date().toISOString(), parLevel: 24,
-  inboundQty: null, inboundExpected: null, rechargeUnitPrice: null, mappedLines: 1, ...over,
+  inboundQty: null, inboundExpected: null, rechargeUnitPrice: null, unitPrice: null, mappedLines: 1, ...over,
 })
 
 /** Routes the catalogue fetch, the open-request fetch and the add-line POST. */

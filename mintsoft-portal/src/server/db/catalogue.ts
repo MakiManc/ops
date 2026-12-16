@@ -40,8 +40,18 @@ export interface CatalogueItem {
   inboundQty: number | null
   inboundExpected: string | null
 
-  /** Only ever populated for franchise sites; corporate sites never see a price. */
+  /**
+   * The franchise price. Only ever populated for franchise sites: it is what approval
+   * freezes onto a recharge order, so a corporate site must never carry one.
+   */
   rechargeUnitPrice: number | null
+
+  /**
+   * The price this site pays per item, for showing on screen: the franchise price at a
+   * franchise, the site price at one of ours (Ross, 16 December 2026: our GMs see their
+   * prices too). Null when there is no price. Display only; approval never reads it.
+   */
+  unitPrice: number | null
 
   /**
    * Which warehouse holds it, which changes what the stock figure MEANS.
@@ -63,6 +73,7 @@ interface ProductRow {
   image_url: string | null
   stock_type: 'internal' | 'expansion'
   recharge_unit_price: number | null
+  site_price: number | null
   par_level: number | null
   max_per_order: number | null
   supply_route: SupplyRoute | null
@@ -85,8 +96,10 @@ interface InboundRow {
 /**
  * The catalogue for one site.
  *
- * `showPrices` comes from the site's recharge flag, not from the caller — a corporate
- * site is never shown a price, and that is decided here rather than left to the screen.
+ * `showPrices` is the site's recharge flag, not the caller's choice. It decides which
+ * price the site pays: a franchise gets the franchise price (and only a franchise gets
+ * `rechargeUnitPrice`, which approval freezes onto the order); one of our sites gets the
+ * site price, for display.
  */
 export async function catalogueForSite(
   db: Database,
@@ -97,9 +110,11 @@ export async function catalogueForSite(
   const { results: products } = await db
     .prepare(
       `SELECT p.id, p.name, p.category, p.pack_size, p.unit, p.image_url, p.stock_type,
-              p.recharge_unit_price, p.supply_route, sp.par_level, sp.max_per_order
+              p.recharge_unit_price, pp.unit_price AS site_price,
+              p.supply_route, sp.par_level, sp.max_per_order
          FROM products p
          LEFT JOIN site_products sp ON sp.product_id = p.id AND sp.site_id = ?
+         LEFT JOIN product_prices pp ON pp.product_id = p.id
         WHERE p.active = 1
         ORDER BY COALESCE(p.category, 'zzz'), p.name`,
     )
@@ -241,6 +256,7 @@ export async function catalogueForSite(
       inboundQty: inb?.qty ?? null,
       inboundExpected: inb?.expected ?? null,
       rechargeUnitPrice: showPrices ? p.recharge_unit_price : null,
+      unitPrice: showPrices ? p.recharge_unit_price : p.site_price,
     }
   })
 }

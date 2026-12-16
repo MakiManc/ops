@@ -127,13 +127,25 @@ describe('inbound', () => {
 })
 
 describe('prices', () => {
-  it('never shows a price to a corporate site', async () => {
-    // Corporate sites are not recharged, so a price on screen is both wrong and alarming.
+  it('never gives a corporate site a franchise price', async () => {
+    // Approval freezes rechargeUnitPrice onto a recharge order; ours are never recharged.
     expect((await read(1, false))[0]!.rechargeUnitPrice).toBeNull()
   })
 
-  it('shows the price to a franchise site', async () => {
-    expect((await read(2, true))[0]!.rechargeUnitPrice).toBe(2.5)
+  it('shows one of our sites the site price (Ross, 16 December 2026)', async () => {
+    fake.exec(`INSERT INTO product_prices (product_id, basis, unit_price) VALUES (1, 'landed', 2.27)`)
+    expect((await read(1, false))[0]!.unitPrice).toBe(2.27)
+  })
+
+  it('shows nothing, not zero, where one of our products has no site price', async () => {
+    expect((await read(1, false))[0]!.unitPrice).toBeNull()
+  })
+
+  it('shows a franchise site the franchise price, not the site price', async () => {
+    fake.exec(`INSERT INTO product_prices (product_id, basis, unit_price) VALUES (1, 'landed', 2.27)`)
+    const item = (await read(2, true))[0]!
+    expect(item.rechargeUnitPrice).toBe(2.5)
+    expect(item.unitPrice).toBe(2.5)
   })
 })
 

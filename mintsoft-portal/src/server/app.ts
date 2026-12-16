@@ -172,8 +172,8 @@ export const createApp = () => {
       user: { name: user.name, email: user.email, role: user.role },
       sites: sites.map((s) => ({
         id: s.id, code: s.code, name: s.name, type: s.type,
-        // Only franchise sites are ever shown prices; corporate sites are never
-        // recharged and never see one.
+        // Franchise sites are recharged at the franchise price. Our own sites see the
+        // site price but are not recharged.
         recharge: s.recharge === 1,
       })),
     })
@@ -273,6 +273,8 @@ export const createApp = () => {
         rechargeUnitPrice: site?.recharge === 1
           ? catalogue.find((p) => p.productId === l.productId)?.rechargeUnitPrice ?? null
           : null,
+        // What this site pays per item, franchise or not, for the basket to show.
+        unitPrice: catalogue.find((p) => p.productId === l.productId)?.unitPrice ?? null,
       })),
       recharge: site?.recharge === 1,
       checks: checkBasket(basketLines, {
