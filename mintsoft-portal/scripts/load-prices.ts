@@ -9,6 +9,10 @@
  * hand-written map between Mintsoft's product names and the supplier documents' and the
  * reasoning for every pairing. Read that file's header before changing a price.
  *
+ * Since 16 December 2026 the price it loads is OUR SITES' price (goods plus estimated duty
+ * and import VAT, before shipping). Franchise prices are derived from it by npm run
+ * recharge, which has to be run after this one.
+ *
  * Writes only to our own database. It never touches Mintsoft.
  *
  * It matches on the product name, which is what the price file has to work with, and it

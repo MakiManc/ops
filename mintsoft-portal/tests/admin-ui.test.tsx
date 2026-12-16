@@ -42,8 +42,8 @@ describe('what each site has ordered', () => {
     siteCount: 1, itemCount: 66,
     cost: 51.6, unpricedProducts: 1, unpricedItems: 6,
     priceBasisNote:
-      'Supplier cost of goods, from the China Stock Price File. Excludes freight '
-      + '(quoted per CBM, with no per-product volume on record) and excludes UK VAT and duty.',
+      'Our sites are costed at the site price from the China stock price file. '
+      + 'Franchise sites are costed at the franchise price. Shipping is not included.',
     warnings: [], ...over,
   })
 
@@ -60,10 +60,10 @@ describe('what each site has ordered', () => {
   it('says what kind of cost it is, next to the cost', async () => {
     serve(report())
     render(<OrderedBySite />)
-    // Supplier cost of goods reads as "what the site owes" unless it says otherwise.
-    await waitFor(() => expect(screen.getByText(/Supplier cost of goods/)).toBeDefined())
-    expect(screen.getByText(/Excludes freight/)).toBeDefined()
-    expect(screen.getByText(/VAT and duty/)).toBeDefined()
+    // Two price points, and neither includes shipping: the total has to say which it is.
+    await waitFor(() => expect(screen.getByText(/costed at the site price/)).toBeDefined())
+    expect(screen.getByText(/franchise price/)).toBeDefined()
+    expect(screen.getByText(/Shipping is not included/)).toBeDefined()
   })
 
   it('marks a total that is short, rather than presenting it as the whole', async () => {

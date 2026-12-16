@@ -202,7 +202,7 @@ function RequestCard({ item, onChanged }: {
             {item.order.recharge && (
               <p className="mt-1 text-sm text-purple-900">
                 {money(line.rechargeUnitPrice)} each
-                {line.rechargeUnitPrice === null && ' — no price set, so this cannot be approved'}
+                {line.rechargeUnitPrice === null && ' — no price set, so this goes on the invoice at £0'}
               </p>
             )}
           </li>

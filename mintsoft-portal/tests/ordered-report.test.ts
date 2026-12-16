@@ -10,8 +10,9 @@
  * The two things this has to get right are which quantity it counts and which orders it
  * counts at all. Both are easy to get wrong in a direction that overstates.
  *
- * It costs what it can from the China Stock Price File, and the thing to get right there
- * is the opposite direction: 28 of 93 products have no price in that file, so every total
+ * It costs what it can from the China stock price file, our sites at the site price and
+ * franchises at the franchise price, and the thing to get right there is the opposite
+ * direction: 24 of 93 products have no price in that file, so every total
  * is short, and the tests below pin that a missing price never reads as nothing. A gap
  * that shows is recoverable; a gap folded into a total is not.
  */
@@ -88,12 +89,65 @@ describe('every site, not just the franchises', () => {
     order(1, 1, 'MR-M19-001', '2026-10-02T11:00:00Z', [[48, 60, 60]])
     price(48, 0.86)
     const report = await orderedBySite(db, '2026-10')
-    // Supplier cost reads as "what the site owes" to anyone who is not told otherwise,
-    // and it is neither: no freight, no VAT, no duty, no markup.
+    // Two price points since 16 December 2026, and neither includes shipping. Anyone
+    // reading a total has to be told which one it is and what it leaves out.
     expect(report.cost).toBe(51.6)
-    expect(report.priceBasisNote).toMatch(/[Ss]upplier cost of goods/)
-    expect(report.priceBasisNote).toMatch(/[Ee]xcludes freight/)
-    expect(report.priceBasisNote).toMatch(/VAT and duty/)
+    expect(report.priceBasisNote).toMatch(/site price/)
+    expect(report.priceBasisNote).toMatch(/franchise price, the site price plus 10%/)
+    expect(report.priceBasisNote).toMatch(/Shipping is not included/)
+  })
+})
+
+describe('two price points (Ross, 16 December 2026)', () => {
+  const franchisePrice = (productId: number, value: number | null) =>
+    fake.exec(`UPDATE products SET recharge_unit_price = ${value ?? 'NULL'} WHERE id = ${productId}`)
+
+  it('costs our sites at the site price and a franchise at the franchise price', async () => {
+    price(48, 1.06)
+    franchisePrice(48, 1.17)
+    order(1, 1, 'MR-M19-001', '2026-10-02T11:00:00Z', [[48, 100, 100]])
+    order(2, 3, 'MR-MAF1-001', '2026-10-02T11:00:00Z', [[48, 10, 10]])
+
+    const report = await orderedBySite(db, '2026-10')
+    const m19 = report.sites.find((s) => s.siteCode === 'M19')
+    const maf1 = report.sites.find((s) => s.siteCode === 'MAF1')
+    expect(m19?.products[0]?.unitPrice).toBe(1.06)
+    expect(m19?.cost).toBe(106)
+    expect(maf1?.products[0]?.unitPrice).toBe(1.17)
+    expect(maf1?.cost).toBe(11.7)
+    expect(report.cost).toBe(117.7)
+  })
+
+  it('sums the two price points across sites, and shows no single unit price for them', async () => {
+    price(48, 1.06)
+    franchisePrice(48, 1.17)
+    order(1, 1, 'MR-M19-001', '2026-10-02T11:00:00Z', [[48, 100, 100]])
+    order(2, 3, 'MR-MAF1-001', '2026-10-02T11:00:00Z', [[48, 10, 10]])
+
+    const report = await orderedBySite(db, '2026-10')
+    expect(report.productTotals[0]).toMatchObject({ qty: 110, cost: 117.7, unitPrice: null })
+    expect(report.unpricedItems).toBe(0)
+  })
+
+  it('reports a franchise line with no franchise price as unpriced, not at the site price', async () => {
+    // The site price is right there, and using it would undercharge by 10% without a word.
+    price(48, 1.06)
+    order(1, 3, 'MR-MAF1-001', '2026-10-02T11:00:00Z', [[48, 10, 10]])
+
+    const report = await orderedBySite(db, '2026-10')
+    const line = report.sites[0]?.products[0]
+    expect(line?.unitPrice).toBeNull()
+    expect(line?.cost).toBeNull()
+    expect(line?.gapReason).toMatch(/npm run recharge/)
+    expect(report.unpricedItems).toBe(10)
+  })
+
+  it('follows today\'s price for an earlier month, as asked', async () => {
+    price(48, 1.06)
+    order(1, 1, 'MR-M19-001', '2026-10-02T11:00:00Z', [[48, 10, 10]])
+    expect((await orderedBySite(db, '2026-10')).cost).toBe(10.6)
+    fake.exec(`UPDATE product_prices SET unit_price = 1.20 WHERE product_id = 48`)
+    expect((await orderedBySite(db, '2026-10')).cost).toBe(12)
   })
 })
 
