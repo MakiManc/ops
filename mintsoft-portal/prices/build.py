@@ -1,149 +1,105 @@
 #!/usr/bin/env python3
 """
-Turns the China Stock Price File into prices/china-stock-prices.json.
+Turns the China stock price file into prices/china-stock-prices.json.
 
-Run:  python3 -I prices/build.py <path to China_Stock_Price_File.xlsx>
+Run:  python3 -I prices/build.py <price file .xlsx> <portal-products.json> > prices/china-stock-prices.json
+
+WHAT THE PRICE IS (Ross, 16 December 2026)
+
+The file is Maki_Ramen_China_Stock_Price_File_2026-12-16.xlsx, exported from the 'Price
+file' tab of the China order quote request sheet. Its prices are Cici's quotations.
+
+Ross set this as the price for OUR OWN SITES, and chose the column "Est. price with duty
+and VAT, before shipping": the latest goods price plus customs duty at 2.7% plus import
+VAT at 20% on goods and duty. Both rates are the file's own stated assumptions. It still
+excludes shipping (GBP 200 per CBM, no per-product volume on record).
+
+Franchise sites pay that site price plus 10%. That is set by scripts/set-recharge-prices.ts
+(npm run recharge) from what this file loads, not here.
+
+The figure is rounded to the penny, half up. The file's own cell is unrounded (4.535232).
+
+WHICH ROWS ARE PRICED
+
+  Current   priced.
+  Check     priced, and the file's note travels with the price so the report shows it.
+  Open gap  NOT priced, even where the cell holds a number. The Maki Biru glasses carry 0
+            and the 30*60*80 planter carries the 60*60*80 planter's 60 with no quotation:
+            a near match is not a price, and 0 is not a price either.
+
+Two rows are quoted per pack (chopsticks per 10 pairs, red sauce spoons per 50) and the
+portal orders by the unit, so they stay unpriced until somebody says what one portal unit
+is. tests/price-file.test.ts holds that line.
 
 WHY THERE IS A HAND-WRITTEN MAP IN HERE
 
-The portal's product names come from Mintsoft ("150ML LADLE - MRK011"); the price
-file's come from supplier quotations in Google Drive ("150ml Ladel"). Only 46 of the
-portal's 93 products match by name after case, punctuation and the site-code suffix are
-normalised away, so something has to bridge the other 47.
-
-Fuzzy matching was tried and rejected. At a 0.80 similarity cutoff it paired:
-
-  "2.0L TUB + LID"  and  "4.5L TUB + LID"  both -> "4L tub + Lid"      (wrong size, twice)
-  "CAST IRON TEA POT (900ML)"              -> "Cast iron Tea Pot (600ml)"  (wrong capacity)
-  "Round Table Base"                       -> "Round Table" at GBP 99     (a base is not a table)
-  "SAKURA TREES PLANTERS ... 30*60*80"     -> "... 60*60*80cm"            (wrong size)
-
-Three of those four put a confidently wrong number on a finance report, which is worse
-than a gap. So the bridge is the ALIAS table below: every pair read against the file's
-size/spec column by hand. Where the file genuinely cannot answer, the product goes in
-UNPRICED with the reason, and the report shows it as unpriced rather than guessing.
-
-WHICH SHEET THE PRICES COME FROM
-
-"Price List (GBP)", the latest supplier unit price per product. Not "Recharge prices
-(to sites)", although that sheet is named for what we want, because:
-
-  - not one of its 156 rows carries a date, so "the current price" cannot be identified
-  - 100 of those 156 rows simply repeat the supplier cost (ratio 1.0), so they are not
-    recharge prices at all
-  - 29 of its 55 products disagree with themselves across the four documents it draws on
-  - the file's own Read me warns the pack size changes between those documents
-    ("3.02 per pack of 10 pairs vs 1.51 per pack of 5 pairs")
-
-So the price here is COST OF GOODS. It excludes freight, which the supplier quotes per
-CBM (GBP 200-210) with no per-product volume recorded anywhere in the file, and it
-excludes UK VAT and duty. The report says so wherever it shows a total.
+The portal's product names come from Mintsoft ("150ML LADLE - MRK011"); the file's come
+from supplier quotations. Most match once case, punctuation and the site-code suffix are
+normalised away. The rest are bridged by the ALIAS table below, each pair read by hand.
+Fuzzy matching was tried in October and rejected: it paired a 2.0L tub with a 4L one and
+a 900ml teapot with a 600ml one, which put confidently wrong numbers on a report.
 """
 import json, re, sys, datetime
+from decimal import Decimal, ROUND_HALF_UP
 import openpyxl
 
-SHEET = 'Price List (GBP)'
+SHEET = 'Price file'
+HEADER_ROW = 9
+PRICE_COLUMN = 'Est. price with duty and VAT, before shipping (£)'
+GOODS_COLUMN = 'Latest price (£)'
 
-# portal product name -> name in the price file. Checked by hand against the file's
-# 'Size / spec' column; the note is carried through to the report where it matters.
+# portal product name -> name in the price file, with a note where the pairing needs one.
 ALIAS: dict[str, tuple[str, str | None]] = {
-    '150ML LADLE - MRK011': ('150ml Ladel', None),
-    '2.0L TUB + LID - MRK011': ('2L tub + Lid', None),
     'Ceramic teacups': ('ceramic tea cups', None),
     'DRINKS MENU COVERS - MRK001': ('Drink Menu Covers A5', None),
-    'High Chairs - MRK008': ('high chair', None),
+    'Donburi Plates': ('Donburi Plates with logo', None),
+    'LANTERN WALL - MRK002': ('Lantern Wall (25*50cm)', None),
     'MENU COVERS - MRK001': ('Menu Covers A4', None),
-    'MENU HOLDERS - MRK001': ('Menu Holders(A5)', None),
-    'MILK TEA BOTTLE WITH LOGO - MRK002': (
-        'Milk tea bottle',
-        'The file’s row is a plain 500ML milk tea bottle; this product says "with logo". '
-        'Same supplier orders, so taken as the same bottle.',
-    ),
-    # One hoodie price covers every size: the file's size/spec reads "37XL/38XXL".
-    'M&R Hoodie (Black)- L - MRK010': ('M&R HOODIE (black)', 'One price covers L, XL and XXL.'),
-    'M&R Hoodie (Black)- XL - MRK010': ('M&R HOODIE (black)', 'One price covers L, XL and XXL.'),
-    'M&R Hoodie (Black)- XXL - MRK010': ('M&R HOODIE (black)', 'One price covers L, XL and XXL.'),
-    'M&R Hoodie(pink)- L - MRK010': ('M&R HOODIE (pink)', 'One price covers L, XL and XXL.'),
-    'M&R Hoodie(pink)- XL - MRK010': ('M&R HOODIE (pink)', 'One price covers L, XL and XXL.'),
-    'M&R Hoodie(pink)- XXL - MRK010': ('M&R HOODIE (pink)', 'One price covers L, XL and XXL.'),
-    # The file's one round-table row is explicitly "Round table table top 900mm Diameter".
-    'SAKURA TREES PLANTERS WITH LOGO - 60*60* 80 - MRK002': ('Sakura Trees Planters with logo', None),
+    'MENU HOLDERS - MRK001': ('Menu Holders (A5)', None),
+    'MILK TEA BOTTLE WITH LOGO - MRK002': ('Milk Tea Bottle with logo (500ml)', None),
+    'Ramen Strainers': ('Ramen Strainers (12cm)', None),
+    'Round Table': ('Round Table 900mm', None),
+    'STRAW - MRK002': ('Straw (12*230mm)', None),
+    # An Open gap row in the file, so this comes out unpriced with the file's reason.
+    'SAKURA TREES PLANTERS WITH LOGO - 30*60*80 - MRK002': (
+        'Sakura Trees Planters with logo (30*60*80cm)', None),
+    'SAKURA TREES PLANTERS WITH LOGO - 60*60* 80 - MRK002': (
+        'Sakura Trees Planters with logo (60*60*80cm)', None),
     # Copper-edged birch tops: the file carries a rectangle (1200x600) and a square (600x600).
-    'RECTANGLE TABLETOP (COPPER) - MRK007': ('Wooden table top with copper edges Birch wood (Rectangle)', None),
+    'RECTANGLE TABLETOP (COPPER) - MRK007': (
+        'Wooden table top with copper edges, Birch wood (Rectangle) 1200x600', None),
     'WODDEN TABLE TOP WITH COPPER EDGES BIRCH WOOD (RECTANGLE) - MRK002': (
-        'Wooden table top with copper edges Birch wood (Rectangle)', None),
+        'Wooden table top with copper edges, Birch wood (Rectangle) 1200x600', None),
     'Wodden table top with copper edges Birch wood (Rectangle)': (
-        'Wooden table top with copper edges Birch wood (Rectangle)', None),
+        'Wooden table top with copper edges, Birch wood (Rectangle) 1200x600', None),
     'WODDEN TABLE TOP WITH COPPER EDGES BIRCH WOOD (RECTANGLE) - GOLDEN RIM - MRK008': (
-        'Wooden table top with copper edges Birch wood (Rectangle)',
+        'Wooden table top with copper edges, Birch wood (Rectangle) 1200x600',
         'Priced as the rectangle copper-edged top. The file has no separate golden-rim price, '
         'so if the rim costs more this is under.',
     ),
-    'Square Table Top (Copper)': ('Wooden table top with copper edges Birch wood (Square)', None),
+    'Square Table Top (Copper)': (
+        'Wooden table top with copper edges, Birch wood (Square) 600x600', None),
     'Wooden tabletop with copper edges Birch wood (Square)': (
-        'Wooden table top with copper edges Birch wood (Square)', None),
+        'Wooden table top with copper edges, Birch wood (Square) 600x600', None),
 }
 
-# Products the file cannot price. The reason is shown in the report, because "no price"
-# with a reason is actionable and "no price" on its own just looks broken.
+# Products the file cannot price, for a reason the file itself does not give. Open gap
+# rows need no entry here: their own note becomes the reason.
 UNPRICED: dict[str, str] = {
-    # Quoted per pack, for products the portal orders by the unit. The portal's pack_size
-    # is 1 and its unit is "unit", so pricing a line of 200 at the pack price would be out
-    # by the pack size -- 10x and 50x respectively. The per-unit price genuinely is not
-    # known: the Read me warns the chopstick pack size changes between documents
-    # ("3.02 per pack of 10 pairs vs 1.51 per pack of 5 pairs").
     'Black Chopsticks':
-        'Quoted per pack, not per pair, and the pack size changes between documents '
-        '(\u00a33.02 per pack of 10 pairs on the latest, \u00a31.51 per pack of 5 pairs '
-        'elsewhere). A per-unit price cannot be read off it.',
+        'Quoted per pack of 10 pairs (\u00a33.02 goods), and the portal orders by the unit, '
+        'so a per-unit price cannot be read off it.',
     'Red Spoon for sauce':
-        'Quoted at \u00a35.39 per pack of 50, and the portal orders these by the unit, so '
+        'Quoted per pack of 50 (\u00a35.39 goods), and the portal orders by the unit, so '
         'there is no per-unit price to use.',
-    '4.5L TUB + LID - MRK011': 'The file prices a 2L and a 4L tub, not a 4.5L one.',
-    'BANNERS': 'No banner appears anywhere in the price file.',
-    'BLACK SPOON FOR SAUCE - MRK012':
-        'Only the red sauce spoon is priced. The file’s Gaps sheet lists order 260305 '
-        '"Black spoon" as having no accessible priced document.',
-    'Blue Cups Round- MRK005':
-        'The file’s only cup lines are disposables ("CUPS" at 8p); this is tableware.',
-    'Blue Cups Sphere - MRK005':
-        'The file’s only cup lines are disposables ("CUPS" at 8p); this is tableware.',
-    'Blue Spoons - MRK005': 'Only the red sauce spoon is priced.',
-    'CAST IRON TEA POT (900ML) - MRK008':
-        'The file prices the 600ml pot only, which the portal carries as its own product.',
-    'Disposable chopsticks - MRK010':
-        'The file’s Gaps sheet lists order 260605 "Disposable chopsticks (Mercium)" as '
-        'having no accessible priced document.',
-    'Disposable paper apron - MRK010': 'Not in the price file.',
-    'FREEZER': 'Not in the price file.',
-    'Fresh Seal Bowl - MRK005':
-        'The nearest line is a 1250ML takeaway bowl and lid at 13.8p, which is a different thing.',
-    'MAKI BIRU HALF PINT GLASSES - MRK001': 'No Maki Biru glassware in the price file.',
-    'MAKI BIRU PINT GLASSES': 'No Maki Biru glassware in the price file.',
-    'MAKI BIRU PINT GLASSES - MRK001': 'No Maki Biru glassware in the price file.',
-    'Paper Sushi Tube - MRK006':
-        'The sushi tube is quoted at 78p on a "sets; pack 140 sets/box" basis, so whether that '
-        'is per tube or per box of 140 is not clear enough to price a line with.',
-    'Planters':
-        'The file prices only the 60*60*80cm sakura planter, not a planter in general.',
-    'ROUND TABLE - 1100MM - MRK002':
-        'The file’s round table is a 900mm top. The 1100mm is not separately priced.',
     'ROUND TABLE - GOLDEN RIM  - MRK001':
-        'The file’s round table is a plain 900mm top. No golden-rim price.',
+        'The file prices plain 900mm and 1100mm round tables. No golden-rim price.',
     'Round Table Top (Copper)':
-        'The file prices a plain 900mm round top; its copper-edged tops are the rectangle and '
-        'the square. No copper-edged round top.',
-    'Round plate with gold coating at the Edges - MRK005': 'Not in the price file.',
-    'SAKURA TREES PLANTERS WITH LOGO - 30*60*80 - MRK002':
-        'The file prices the 60*60*80cm planter. This is a different size.',
-    'Sushi plates Blue - MRK005': 'Not in the price file.',
-    # The file's Read me: "Table bases are never priced separately on the supplier
-    # documents; the price sits on the table-top row."
-    'Rectangle Table Base': 'Table bases are not priced separately; the price sits on the table top.',
-    'Round Table Base': 'Table bases are not priced separately; the price sits on the table top.',
-    'Square Table Base': 'Table bases are not priced separately; the price sits on the table top.',
+        'The file prices plain round tables; its copper-edged tops are the rectangle and the '
+        'square. No copper-edged round top.',
     'ROUND TABLE BASE FOR SQUARE TABLE - MRK001':
-        'Table bases are not priced separately; the price sits on the table top.',
+        'Table bases are listed on every quotation with no price. Confirm whether the base '
+        'is included in the table top price.',
 }
 
 
@@ -155,21 +111,36 @@ def norm(s: object) -> str:
 
 
 def read_sheet(wb, name: str) -> list[dict]:
+    """The product table, which starts below a title block of notes and assumptions."""
     ws = wb[name]
-    rs = list(ws.iter_rows(values_only=True))
+    rs = list(ws.iter_rows(min_row=HEADER_ROW, values_only=True))
     head = [str(c).strip() if c is not None else '' for c in rs[0]]
-    return [
-        dict(zip(head, r)) for r in rs[1:]
-        if not all(c is None or str(c).strip() == '' for c in r)
-    ]
+    for want in ('Product', 'Unit', GOODS_COLUMN, PRICE_COLUMN, 'Status', 'Note'):
+        if want not in head:
+            raise SystemExit(f'{name!r} has no {want!r} column in row {HEADER_ROW}. Has the layout changed?')
+    return [dict(zip(head, r)) for r in rs[1:] if r[1] is not None and str(r[1]).strip()]
 
 
 def as_date(v: object) -> str | None:
     if v is None or str(v).strip() == '':
         return None
-    if isinstance(v, (datetime.datetime, datetime.date)):
-        return v.date().isoformat() if isinstance(v, datetime.datetime) else v.isoformat()
+    if isinstance(v, datetime.datetime):
+        return v.date().isoformat()
+    if isinstance(v, datetime.date):
+        return v.isoformat()
     return str(v)[:10]
+
+
+def penny(v: object) -> float:
+    """To the penny, half up, as money rounds. Decimal from the repr, not the binary float."""
+    return float(Decimal(repr(float(v))).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
+
+
+def text(v: object) -> str | None:
+    # The file's notes name the mailbox a quotation was not shared with. An address has no
+    # place in a committed file or on a report, and the sentence reads fine without it.
+    t = re.sub(r'\s*with\s+\S+@\S+?(?=[.,;]?(\s|$))', '', str(v).strip()) if v is not None else ''
+    return t or None
 
 
 def main(xlsx: str, products: list[str]) -> dict:
@@ -178,9 +149,7 @@ def main(xlsx: str, products: list[str]) -> dict:
 
     by_name: dict[str, dict] = {}
     for r in rows:
-        name = str(r['Product'] or '').strip()
-        if name:
-            by_name[name] = r
+        by_name[str(r['Product']).strip()] = r
     by_norm: dict[str, dict] = {}
     for name, r in by_name.items():
         by_norm.setdefault(norm(name), r)
@@ -207,42 +176,52 @@ def main(xlsx: str, products: list[str]) -> dict:
                 )
             match = 'exact'
 
-        price = row['Latest unit price']
-        if price is None:
-            unpriced.append({'product': product, 'reason': f'The {SHEET} row carries no price.'})
+        status = text(row['Status']) or ''
+        file_note = text(row['Note'])
+        price = row[PRICE_COLUMN]
+        goods = row[GOODS_COLUMN]
+        if status == 'Open gap' or price in (None, '') or float(price) <= 0:
+            unpriced.append({
+                'product': product,
+                'reason': file_note or 'The price file has no price for this line.',
+            })
             continue
 
-        distinct = int(row['No. of distinct prices'] or 1)
+        flags = f'Check: {file_note}' if status == 'Check' and file_note else (
+            'Check: the price file marks this line to be checked.' if status == 'Check' else file_note)
+        site = penny(price)
         priced.append({
             'product': product,
             'fileProduct': str(row['Product']).strip(),
             'match': match,
-            'unitPrice': round(float(price), 4),
-            'currency': str(row['Currency'] or 'GBP').strip(),
-            'unit': (str(row['Unit (as on latest doc)']).strip() or None)
-                    if row['Unit (as on latest doc)'] else None,
-            'spec': (str(row['Size / spec']).strip() or None) if row['Size / spec'] else None,
-            'docDate': as_date(row['Latest doc date']),
-            'orderNo': str(row['Order no.']).strip() if row['Order no.'] else None,
-            'source': str(row['Latest source (click to open)'] or '').strip() or None,
-            'distinctPrices': distinct,
-            'lowest': round(float(row['Lowest price']), 4) if row['Lowest price'] is not None else None,
-            'highest': round(float(row['Highest price']), 4) if row['Highest price'] is not None else None,
-            'flags': str(row['Flags']).strip() if row['Flags'] else None,
+            'unitPrice': site,
+            'goodsPrice': round(float(goods), 4),
+            'currency': 'GBP',
+            'unit': text(row['Unit']),
+            'spec': None,
+            'docDate': as_date(row.get('Quotation date')),
+            'orderNo': None,
+            'source': text(row.get('Quotation / order')) or 'China stock price file 2026-12-16',
+            'status': status,
+            'distinctPrices': 1,
+            'lowest': site,
+            'highest': site,
+            'flags': flags,
             'note': note,
         })
 
     priced.sort(key=lambda p: p['product'])
     unpriced.sort(key=lambda p: p['product'])
     return {
-        'basis': 'supplier',
+        'basis': 'landed',
         'description':
-            'Latest supplier unit price per product, goods only. Excludes freight, which is '
-            'quoted per CBM (GBP 200-210) with no per-product volume on record, and excludes '
-            'UK VAT and duty.',
-        'sourceFile': 'China Stock Price File',
-        'sourceSheet': SHEET,
-        'compiled': '2026-10-06',
+            'Site price: the latest goods price from Cici\'s quotations plus estimated customs '
+            'duty (2.7%) and import VAT (20% on goods and duty), before shipping. Excludes '
+            'freight, quoted at GBP 200 per CBM with no per-product volume on record. '
+            'Franchise sites pay this plus 10%.',
+        'sourceFile': 'China stock price file 2026-12-16',
+        'sourceSheet': f'{SHEET}: {PRICE_COLUMN}',
+        'compiled': '2026-12-16',
         'priced': priced,
         'unpriced': unpriced,
     }

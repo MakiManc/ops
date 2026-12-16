@@ -62,7 +62,11 @@ export interface OrderedProduct {
   qty: number
   /** How many of the site's orders this product appeared on. */
   orders: number
-  /** Supplier cost per unit, or null when the price file cannot price this product. */
+  /**
+   * What the site pays per unit: the site price for our sites, the franchise price for a
+   * franchise. Null when there is no price. On the cross-site totals, null also when the
+   * sites ordering it pay different prices; the cost is still summed.
+   */
   unitPrice: number | null
   /** qty x unitPrice, or null when there is no price. Never 0 standing in for unknown. */
   cost: number | null
@@ -82,7 +86,7 @@ export interface OrderedSite {
   ordersWithMercium: number
   productCount: number
   itemCount: number
-  /** Supplier cost of the products that have a price. Not the whole site -- see below. */
+  /** Cost of the products that have a price, at this site's price point. Not the whole site -- see below. */
   cost: number
   /** How many of the site's products have no price, so the cost is known to be short. */
   unpricedProducts: number
@@ -98,7 +102,7 @@ export interface OrderedReport {
   productTotals: OrderedProduct[]
   siteCount: number
   itemCount: number
-  /** Supplier cost across every site, for the products that have a price. */
+  /** Cost across every site, each at its own price point, for the products that have a price. */
   cost: number
   /** Products with no price, across the month, and the items they account for. */
   unpricedProducts: number
@@ -115,11 +119,13 @@ interface Row {
   site_code: string
   site_name: string
   site_type: string
+  site_recharge: number
   product_id: number
   product_name: string
   supply_route: 'mercium' | 'email' | null
   qty_approved: number | null
   unit_price: number | null
+  franchise_price: number | null
   gap_reason: string | null
   price_note: string | null
   distinct_prices: number | null
@@ -132,8 +138,28 @@ interface Row {
  * figure this far from "what the site pays" has to arrive with the caveat attached.
  */
 export const PRICE_BASIS_NOTE =
-  'Supplier cost of goods, from the China Stock Price File. Excludes freight '
-  + '(quoted per CBM, with no per-product volume on record) and excludes UK VAT and duty.'
+  'Our sites are costed at the site price from the China stock price file: goods plus '
+  + 'estimated duty and import VAT, before shipping. Franchise sites are costed at the '
+  + 'franchise price, the site price plus 10%. Shipping is not included. Figures use '
+  + 'today\'s prices, so an earlier month changes when the price file does.'
+
+/**
+ * The price a row is costed at: what that kind of site pays.
+ *
+ * Ross, 16 December 2026: two price points, ours and the franchisees', and the report
+ * follows them. Read live from the product rather than from the approval snapshot,
+ * because that is what was asked for ("edit to follow the new price points") and because
+ * the snapshot only exists on franchise orders.
+ */
+function rowPrice(r: Row): { price: number | null; gap: string | null } {
+  if (r.site_recharge !== 1) return { price: r.unit_price, gap: r.gap_reason }
+  if (r.franchise_price !== null) return { price: r.franchise_price, gap: null }
+  return {
+    price: null,
+    gap: r.gap_reason
+      ?? (r.unit_price !== null ? 'Has a site price but no franchise price yet. Run "npm run recharge".' : null),
+  }
+}
 
 /** Money, to the penny. Floating point otherwise leaves 1.9000000000000001 on a report. */
 const round2 = (n: number): number => Math.round(n * 100) / 100
@@ -162,7 +188,9 @@ export async function orderedBySite(db: Database, month: string): Promise<Ordere
     .prepare(
       `SELECT o.order_number, o.status,
               s.code AS site_code, s.name AS site_name, s.type AS site_type,
+              s.recharge AS site_recharge,
               p.id AS product_id, p.name AS product_name, p.supply_route,
+              p.recharge_unit_price AS franchise_price,
               ol.qty_approved,
               pp.unit_price, pp.gap_reason, pp.note AS price_note,
               pp.distinct_prices, pp.lowest, pp.highest
@@ -244,17 +272,19 @@ export async function orderedBySite(db: Database, month: string): Promise<Ordere
       continue
     }
 
+    const { price, gap } = rowPrice(r)
     const existing = site.products.find((p) => p.productId === r.product_id)
     const product = existing ?? {
       productId: r.product_id, productName: r.product_name,
       supplyRoute: r.supply_route === 'email' ? 'email' as const : 'mercium' as const,
       qty: 0, orders: 0,
-      unitPrice: r.unit_price, cost: null, gapReason: r.gap_reason, priceNote: priceNote(r),
+      unitPrice: price, cost: null, gapReason: gap, priceNote: priceNote(r),
     }
     product.qty += r.qty_approved
     // Recomputed from the running quantity rather than added to, so a product appearing
-    // on two orders cannot drift from qty x price.
-    product.cost = r.unit_price === null ? null : round2(product.qty * r.unit_price)
+    // on two orders cannot drift from qty x price. One site is one kind of site, so the
+    // price is the same on every row for it.
+    product.cost = price === null ? null : round2(product.qty * price)
     if (!existing) site.products.push(product)
 
     const key = `${r.site_code}|${r.product_id}`
@@ -265,17 +295,28 @@ export async function orderedBySite(db: Database, month: string): Promise<Ordere
     site.itemCount += r.qty_approved
     bySite.set(r.site_code, site)
 
+    // Across every site the product mixes two price points, so the total's cost is the sum
+    // of what each line was costed at, and its unit price is shown only when every line
+    // agreed on one. A product with any unpriced line has no total cost: part of it is
+    // unknown, and a figure that is quietly short is worse than a dash.
     const total = totals.get(r.product_id) ?? {
       productId: r.product_id, productName: r.product_name,
       supplyRoute: r.supply_route === 'email' ? 'email' as const : 'mercium' as const,
       qty: 0, orders: 0,
-      unitPrice: r.unit_price, cost: null, gapReason: r.gap_reason, priceNote: priceNote(r),
+      unitPrice: price, cost: 0 as number | null, gapReason: gap, priceNote: priceNote(r),
     }
     total.qty += r.qty_approved
     total.orders += 1
-    total.cost = r.unit_price === null ? null : round2(total.qty * r.unit_price)
+    if (price === null) {
+      total.cost = null
+      total.unitPrice = null
+      total.gapReason = total.gapReason ?? gap
+    } else if (total.cost !== null) {
+      total.cost = round2(total.cost + r.qty_approved * price)
+      if (total.unitPrice !== null && total.unitPrice !== price) total.unitPrice = null
+    }
     totals.set(r.product_id, total)
-    if (r.unit_price === null) unpriced.add(r.product_id)
+    if (price === null) unpriced.add(r.product_id)
   }
 
   const sites = [...bySite.values()]
@@ -309,12 +350,12 @@ export async function orderedBySite(db: Database, month: string): Promise<Ordere
 
   const productTotals = [...totals.values()]
     .sort((a, b) => b.qty - a.qty || a.productName.localeCompare(b.productName))
-  const unpricedItems = productTotals.filter((p) => p.unitPrice === null).reduce((n, p) => n + p.qty, 0)
+  const unpricedItems = productTotals.filter((p) => p.cost === null).reduce((n, p) => n + p.qty, 0)
 
   if (unpriced.size > 0) {
     warnings.push(
       `${unpriced.size} of the ${productTotals.length} products ordered ${unpriced.size === 1 ? 'has' : 'have'} `
-        + `no price in the China Stock Price File, covering ${unpricedItems} `
+        + `no price for at least one site that ordered it, covering ${unpricedItems} `
         + `item${unpricedItems === 1 ? '' : 's'}. The cost shown leaves ${unpriced.size === 1 ? 'it' : 'them'} `
         + 'out, so it is short by however much they are worth. Each one says why.',
     )
@@ -331,8 +372,8 @@ export async function orderedBySite(db: Database, month: string): Promise<Ordere
     warnings.push(
       `${noPriceOtherStore} product${noPriceOtherStore === 1 ? '' : 's'} ordered this month `
         + `${noPriceOtherStore === 1 ? 'is' : 'are'} held outside Mercium and ${noPriceOtherStore === 1 ? 'has' : 'have'} `
-        + 'no supplier cost on record. The China Stock Price File prices Mercium imports only, '
-        + 'so these need a cost from their own supplier before a franchise can be recharged '
+        + 'no price on record. The China stock price file prices Mercium imports only, '
+        + 'so these need a price from their own supplier before a site can be costed or a franchise recharged '
         + `for ${noPriceOtherStore === 1 ? 'it' : 'them'}.`,
     )
   }

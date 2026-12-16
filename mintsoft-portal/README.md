@@ -97,7 +97,7 @@ Other scripts:
 
 ```sh
 npm run gen:types   # refresh the Mintsoft models from the published spec (no credentials needed)
-npm run prices      # load the China Stock prices; add -- --apply to write them
+npm run prices      # load the site prices; add -- --apply to write them
 npm run typecheck
 npm test
 npm run build
@@ -105,25 +105,26 @@ npm run build
 
 ### Prices
 
-The Ordered-by-site report costs what it can from the China Stock Price File. Two things
-to know before quoting a figure off it.
+Two price points since 16 December 2026 (Ross):
 
-**It is supplier cost of goods.** Not what a site should be charged. It excludes freight,
-which the supplier quotes per CBM (£200–210) with no per-product volume recorded anywhere
-in the file, and it excludes UK VAT and duty. The report says so next to every total, and
-`PRICE_BASIS_NOTE` in `src/server/reports/ordered.ts` is the wording.
+- **Site price**, for our own sites. From the China stock price file of 16 December 2026,
+  column "Est. price with duty and VAT, before shipping": the latest goods price from Cici's
+  quotations plus estimated customs duty (2.7%) and import VAT (20% on goods and duty),
+  to the penny. It excludes shipping (£200 per CBM, no per-product volume on record).
+  Loaded into `product_prices` by `npm run prices`.
+- **Franchise price**, for franchise sites: the site price plus 10%. Written to
+  `products.recharge_unit_price` by `npm run recharge`. This is what a franchise GM sees,
+  what the approval queue totals, and what approval freezes onto the order.
 
-**65 of 93 products have a price; 28 do not, and each says why.** Table bases are never
-priced separately on the supplier documents (the price sits on the table top). Black
-chopsticks and the red sauce spoon are quoted per pack against products the portal orders
-by the unit, so there is no per-unit price to use. The rest are simply not in the file.
-A site's cost therefore arrives next to the count of its unpriced products, because a
-total that quietly left them out would understate every site that ordered one.
+Corporate GMs do not see prices. The Ordered-by-site report costs our sites at the site
+price and franchises at the franchise price, from today's prices, so an earlier month
+changes when the price file does.
 
-The file's own "Recharge prices (to sites)" sheet is **not** the source, despite the name.
-Not one of its 156 rows carries a date, 100 of them just repeat the supplier cost, and 29
-of its 55 products disagree with themselves across the four documents it draws on. There
-is no way to read "the current price" off it. `prices/build.py` has the detail.
+**69 of 93 products have a price; 24 do not, and each says why.** "Open gap" rows in the
+file are never priced, even where the cell holds a number. Black chopsticks and the red
+sauce spoon are quoted per pack against products the portal orders by the unit. Rows the
+file marks "Check" are priced, and the file's note travels with the price. An unpriced line
+on a franchise order can still be approved; it goes on at £0 and the screen says so.
 
 To reload after the catalogue changes or a new price file arrives:
 
@@ -131,6 +132,8 @@ To reload after the catalogue changes or a new price file arrives:
 python3 -I prices/build.py <China_Stock_Price_File.xlsx> <products.json> > prices/china-stock-prices.json
 npm run prices                 # check what it would do
 npm run prices -- --apply      # write it
+npm run recharge               # then the franchise prices: check
+npm run recharge -- --apply    # and write
 ```
 
 The dry run fails loudly if an active product is not in the file at all, which is the case

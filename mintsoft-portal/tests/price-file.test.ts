@@ -15,6 +15,7 @@ interface Priced {
   docDate: string | null; source: string | null
   distinctPrices: number; lowest: number | null; highest: number | null
   flags: string | null; note: string | null
+  goodsPrice: number; status: string
 }
 interface File {
   basis: string; description: string; sourceFile: string; sourceSheet: string
@@ -27,10 +28,50 @@ const file = JSON.parse(
 
 describe('the price file', () => {
   it('says what kind of price it holds, and what it leaves out', () => {
-    expect(file.basis).toBe('supplier')
-    expect(file.description).toMatch(/goods only/)
-    expect(file.description).toMatch(/freight/)
-    expect(file.description).toMatch(/VAT and duty/)
+    // Our own sites' price since 16 December 2026: goods plus estimated duty and import
+    // VAT, before shipping. 'landed' is the closest basis the table has for that.
+    expect(file.basis).toBe('landed')
+    expect(file.description).toMatch(/duty/)
+    expect(file.description).toMatch(/VAT/)
+    expect(file.description).toMatch(/before shipping/)
+    expect(file.description).toMatch(/[Ff]ranchise sites pay this plus 10%/)
+  })
+
+  it('takes the duty-and-VAT column, not the goods price (Ross, 16 December 2026)', () => {
+    // goods x 1.027 duty, then x 1.20 VAT on goods and duty, to the penny. A price equal
+    // to the goods figure means the builder read the wrong column.
+    for (const p of file.priced) {
+      const goods = p.goodsPrice
+      expect(goods, p.product).toBeGreaterThan(0)
+      const want = Math.round(goods * 1.027 * 1.2 * 100) / 100
+      expect(Math.abs(p.unitPrice - want), `${p.product}: goods £${goods}`).toBeLessThanOrEqual(0.01)
+      expect(p.unitPrice, p.product).toBeGreaterThan(goods)
+    }
+  })
+
+  it('holds every price to the penny', () => {
+    for (const p of file.priced) {
+      expect(Math.round(p.unitPrice * 100) / 100, p.product).toBe(p.unitPrice)
+    }
+  })
+
+  it('never prices a line the file calls an open gap', () => {
+    // The file puts 0 against the Maki Biru glasses and the 60*60*80 planter's 60 against
+    // the 30*60*80 one, with no quotation for either. Neither is a price.
+    expect(file.priced.filter((p) => p.status === 'Open gap').map((p) => p.product)).toEqual([])
+    const gaps = file.unpriced.map((u) => u.product)
+    expect(gaps).toContain('MAKI BIRU PINT GLASSES - MRK001')
+    expect(gaps).toContain('SAKURA TREES PLANTERS WITH LOGO - 30*60*80 - MRK002')
+  })
+
+  it('carries the file\'s "check" note with every price it marks to check', () => {
+    for (const p of file.priced.filter((x) => x.status === 'Check')) {
+      expect(p.flags, p.product).toMatch(/^Check:/)
+    }
+  })
+
+  it('puts no email address in a committed file', () => {
+    expect(JSON.stringify(file)).not.toMatch(/@[a-z0-9-]+\.[a-z]/i)
   })
 
   it('places every product exactly once, priced or not', () => {

@@ -166,17 +166,17 @@ Every one of these is **dry-run by default** and prints exactly what it would ch
 
 | Command | What it does |
 |---|---|
-| `npm run prices` | Loads supplier costs from `prices/china-stock-prices.json` |
+| `npm run prices` | Loads our sites' prices (duty and VAT in, shipping out) from `prices/china-stock-prices.json` |
 | `npm run sweep-prices -- <results.json>` | Writes prices found in invoices outside that file |
-| `npm run recharge` | Sets franchise price = supplier cost + 15% |
+| `npm run recharge` | Sets franchise price = site price + 10% |
 | `npm run remap` | Attaches unmapped Mintsoft lines to products after Mercium merge duplicates |
 | `npm run offline-stock` | Adds the non-Mercium products; safe to re-run, it is idempotent |
 | `npm run photos` | Matches image files to products |
 | `npm run backfill:orders` | Pulls historic orders out of Mintsoft into the portal |
 | `npm run spot-check` | Compares portal stock against Mintsoft, read-only |
 
-`npm run recharge` is the one to re-run whenever costs change — new costs do not reach a
-franchise invoice until it has.
+`npm run recharge` is the one to re-run whenever prices change, after `npm run prices` — new
+prices do not reach a franchise order until it has.
 
 ## 7. Secrets
 
