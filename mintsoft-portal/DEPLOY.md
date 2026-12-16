@@ -1,7 +1,12 @@
 # Deploying the portal
 
-Everything here is one-time setup that needs a Cloudflare account. Nothing in this file
-has been run yet — the portal has only been run locally.
+Everything here is one-time setup that needs a Cloudflare account.
+
+**This has all been done.** The portal is live at <https://mintsoft-portal.pages.dev>,
+sites order on it daily, and the database, secrets and sync worker are all in place. Read
+this file to understand how the pieces were put together, or to set the whole thing up
+again somewhere else. To change the running system, see
+[CONNECTING.md](CONNECTING.md).
 
 ## What you need to hand
 

@@ -138,8 +138,10 @@ worth catching: a product with no row cannot even say why it has no price.
 
 ## Deploying
 
-Live at <https://mintsoft-portal.pages.dev>. See [DEPLOY.md](DEPLOY.md) for the one-time
-setup and for what to check when somebody cannot sign in.
+Live at <https://mintsoft-portal.pages.dev>. [CONNECTING.md](CONNECTING.md) is the guide
+to changing the running system: where everything is, how to reach the live database, what
+can be changed from a screen instead of in code, and the traps. [DEPLOY.md](DEPLOY.md) is
+the one-time setup and what to check when somebody cannot sign in.
 
 ```sh
 npm run build
