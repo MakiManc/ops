@@ -4,14 +4,14 @@
  "from": "2026-12-07",
  "to": "2026-12-13",
  "generated_on": "2026-12-14",
- "updated_on": "2026-12-14",
- "final": false,
- "issue_feed_through": "2026-12-12",
- "forms": 7,
+ "updated_on": "2026-12-16",
+ "final": true,
+ "issue_feed_through": "2026-12-15",
+ "forms": 8,
  "deliveries": 53,
  "deliveries_counted": 53,
- "rate": null,
- "not_measured": "the issue feed reaches only 2026-12-12 - the week is not all in yet",
+ "rate": 84.9,
+ "not_measured": null,
  "credit_flagged": 4,
  "by_site": [
   {
@@ -23,11 +23,11 @@
    "forms": 2
   },
   {
-   "site": "Maki Aberdeen Ltd",
-   "forms": 1
+   "site": "Maki NE1 Ltd",
+   "forms": 2
   },
   {
-   "site": "Maki NE1 Ltd",
+   "site": "Maki Aberdeen Ltd",
    "forms": 1
   }
  ],
@@ -38,7 +38,7 @@
   },
   {
    "category": "other",
-   "forms": 1
+   "forms": 2
   }
  ],
  "issues": [
@@ -111,8 +111,18 @@
    "form": "Lynas Delivery/Supplier Issue Form",
    "text": "missing 1 pack button sprouts and it hasn't been charged on invoice ",
    "credit_flag": true
+  },
+  {
+   "d": "2026-12-13",
+   "site": "Maki NE1 Ltd",
+   "category": "other",
+   "open": true,
+   "attribution": "answered",
+   "form": "Lynas Delivery/Supplier Issue Form",
+   "text": "lack gloves 5\noil 1\nveg mayo 1\nblue micro fibre cloth 2\nGreen micro fibre cloth 2\nmayo 1\nbin bag 5\noat milk 1\ncoconut milk 1\nsoba sauce 1",
+   "credit_flag": false
   }
  ],
  "basis": "Lynas issue forms whose own answer date falls in the ISO week (Monday to Sunday), the same rows as the monthly statement; deliveries are Lynas orders in the Kobas order-confirmation emails with a delivery date in the week, counted for the rate only up to the newest day the issue feed covers. Rate = max(0, deliveries - issue forms) / deliveries - an issue-free rate, NOT on-time-in-full.",
- "final_on": null
+ "final_on": "2026-12-16"
 }
