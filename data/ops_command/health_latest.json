@@ -1,9 +1,9 @@
 {
  "verifier_version": 2,
- "generated_at": "2026-12-18T08:32:56Z",
+ "generated_at": "2026-12-18T17:34:48Z",
  "verified_date": "2026-12-18",
- "mode": "morning",
- "overall": "amber",
+ "mode": "recheck",
+ "overall": "red",
  "postgres_latest": "2026-12-18",
  "snapshot_latest": "2026-12-18",
  "sizes": {
@@ -18,11 +18,18 @@
   "expected_feeds": 32,
   "known_broken": 10,
   "best_effort": 22,
-  "criticals": 0,
+  "criticals": 1,
   "warnings": 11,
   "deferred": 0
  },
- "criticals": [],
+ "criticals": [
+  {
+   "check": "4b-consistency",
+   "level": "critical",
+   "class": "4b-consistency",
+   "detail": "recompute failed - the builder exited 1: ize='10GiB'\n\nPossible solutions:\n* Reducing the number of threads (SET threads=X)\n* Disabling insertion-order preservation (SET preserve_insertion_order=false)\n* Increasing the memory limit (SET memory_limit='...GB')\n\nSee also https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads\n"
+  }
+ ],
  "warnings": [
   {
    "check": "1-landed",
@@ -87,9 +94,9 @@
    "detail": "newest Order Placed is 2026-08-17 (123d old, window 10d) - and the last pull was 2026-09-01"
   },
   {
-   "check": "4c-attribution",
+   "check": "aggregates",
    "level": "warning",
-   "detail": "only 63.2% of price-report rows could be tied to a named supplier (floor 90.0%), so the per-supplier spike counts stay a drill-down rather than a scored row (OO3 KR2 counts estate-wide and is unaffected). 505 were proved from the pack-price export of 2026-09-07 and 2203 matched by ingredient and pack. A fresher export in Drive is what lifts it - the export is manual and the price report is weekly"
+   "detail": "no recomputed snapshot available - aggregates archive not updated this run"
   },
   {
    "check": "4f-oo1-ma",
@@ -904,38 +911,14 @@
   },
   {
    "check": "4b-consistency",
-   "level": "ok",
-   "detail": "recomputed aggregates match the live snapshot exactly: tasks_on_time=38210, tasks_missed=756, week_spend_gbp=214413.06, broth_cells=5268, factory_broth_readings=2000, supplier_issues=323, training_outstanding=1651"
-  },
-  {
-   "check": "4c-attribution",
-   "level": "warning",
-   "detail": "only 63.2% of price-report rows could be tied to a named supplier (floor 90.0%), so the per-supplier spike counts stay a drill-down rather than a scored row (OO3 KR2 counts estate-wide and is unaffected). 505 were proved from the pack-price export of 2026-09-07 and 2203 matched by ingredient and pack. A fresher export in Drive is what lifts it - the export is manual and the price report is weekly"
-  },
-  {
-   "check": "4d-okr",
-   "level": "ok",
-   "detail": "scorecard carries 30 KRs in 6 objectives, five each"
-  },
-  {
-   "check": "4d-okr",
-   "level": "ok",
-   "detail": "every objective percentage equals the mean of its scored rows, in every month offered"
-  },
-  {
-   "check": "4d-okr",
-   "level": "ok",
-   "detail": "OO1 is scores only (5 row(s), none carrying a value or a display) and no Finance percentage column name appears anywhere in the snapshot"
-  },
-  {
-   "check": "4d-okr",
-   "level": "ok",
-   "detail": "okr_sheet.json pulled 2026-12-18 (0d); newest entered month per series: oo2_kr3 2026-07, oo3_kr3 2026-07, oo4_kr1 2026-07, oo4_kr4 2026-11"
+   "level": "critical",
+   "class": "4b-consistency",
+   "detail": "recompute failed - the builder exited 1: ize='10GiB'\n\nPossible solutions:\n* Reducing the number of threads (SET threads=X)\n* Disabling insertion-order preservation (SET preserve_insertion_order=false)\n* Increasing the memory limit (SET memory_limit='...GB')\n\nSee also https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads\n"
   },
   {
    "check": "aggregates",
-   "level": "ok",
-   "detail": "5777 per-site daily aggregate rows upserted into ops_daily_aggregates.jsonl (8335 total)"
+   "level": "warning",
+   "detail": "no recomputed snapshot available - aggregates archive not updated this run"
   },
   {
    "check": "4e-oo1-public",
@@ -948,5 +931,5 @@
    "detail": "oo1_ma.json: Finance's management account has not been read since 2026-10-16 - the read due 2026-12-07 has not happened; the latest attempt (2026-12-18 08:27 UK) failed: Drive has no file at that ID that the service account can read (HTTP 404) - its sharing was tightened, or it was moved or deleted; share it with the service account as Viewer, and check MA_FILE_ID"
   }
  ],
- "basis": "verify_ops_data.py v2 checks 0/1/2/3/4a/4b/5/6 against the committed pull archive and raw.githubusercontent.com; manifest v1 calibrated 2026-08-18; morning run (morning defers timing-class failures to the 12:00 UTC recheck)"
+ "basis": "verify_ops_data.py v2 checks 0/1/2/3/4a/4b/5/6 against the committed pull archive and raw.githubusercontent.com; manifest v1 calibrated 2026-08-18; recheck run (morning defers timing-class failures to the 12:00 UTC recheck)"
 }
