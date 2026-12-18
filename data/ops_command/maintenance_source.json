@@ -2,9 +2,9 @@
  "source": "Google Sheet 'Required Maintenance/Repair (Responses)' (owned by lincoln@makiramen.com), worksheet 'Form responses 1' (gid 1754461106) - the Google Form responses themselves, one row per submission",
  "source_url": "https://docs.google.com/spreadsheets/d/1_ssmA8xOdmdb8tKspL4qVvQ5DWYM1lVvI83iwrEyClA/edit#gid=1754461106",
  "source_kind": "form_responses",
- "source_as_of": "2026-12-16",
+ "source_as_of": "2026-12-17",
  "first_submission": "2024-01-13",
- "pulled_at": "2026-12-17T08:32:09Z",
+ "pulled_at": "2026-12-18T08:26:55Z",
  "pulled_by": "builders/refresh_maintenance.py (service account, headless)",
  "unresolved_site_labels": [
   "Factory - Dalkeith Road, Edinburgh",
@@ -16,6 +16,18 @@
   "RHQ"
  ],
  "tasks": [
+  {
+   "site": "Maki Nottingham Ltd",
+   "raw_site": "Maki 16 - Nottingham",
+   "d": "2026-12-17",
+   "issue": "Electrician for pass electrics and heat lamp - plug needs replacing on heat lamp. And there is something wrong with the current on that side of the pass.",
+   "comment": "",
+   "status": "ongoing",
+   "urgency": "High Priority",
+   "completed_on": null,
+   "cost": null,
+   "raised_by": "Emily"
+  },
   {
    "site": "Maki Southampton",
    "raw_site": "Maki 20 - Westquay, Southampton",
@@ -33,7 +45,7 @@
    "raw_site": "Maki 12 - Eldon Square, Newcastle",
    "d": "2026-12-16",
    "issue": "Broken door on station stand",
-   "comment": "Please put hinge back on and press",
+   "comment": "Please put hinge back on and press, informed Lewis",
    "status": "ongoing",
    "urgency": "Medium Priority",
    "completed_on": null,
@@ -69,7 +81,7 @@
    "raw_site": "Maki 12 - Eldon Square, Newcastle",
    "d": "2026-12-14",
    "issue": "Water spraying out pipe in Staff toilets when flushed",
-   "comment": "getting more details from Lewis",
+   "comment": "will get local plumber",
    "status": "ongoing",
    "urgency": "Medium Priority",
    "completed_on": null,
@@ -117,7 +129,7 @@
    "raw_site": "Maki 19 - Shoreditch, London",
    "d": "2026-12-12",
    "issue": "Glass washer door can’t close",
-   "comment": "awaiting ETA, 16.12",
+   "comment": "ETA, 22.12",
    "status": "ongoing",
    "urgency": "High Priority",
    "completed_on": null,
