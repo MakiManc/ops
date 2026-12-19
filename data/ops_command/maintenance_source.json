@@ -2,9 +2,9 @@
  "source": "Google Sheet 'Required Maintenance/Repair (Responses)' (owned by lincoln@makiramen.com), worksheet 'Form responses 1' (gid 1754461106) - the Google Form responses themselves, one row per submission",
  "source_url": "https://docs.google.com/spreadsheets/d/1_ssmA8xOdmdb8tKspL4qVvQ5DWYM1lVvI83iwrEyClA/edit#gid=1754461106",
  "source_kind": "form_responses",
- "source_as_of": "2026-12-17",
+ "source_as_of": "2026-12-18",
  "first_submission": "2024-01-13",
- "pulled_at": "2026-12-18T08:26:55Z",
+ "pulled_at": "2026-12-19T08:32:04Z",
  "pulled_by": "builders/refresh_maintenance.py (service account, headless)",
  "unresolved_site_labels": [
   "Factory - Dalkeith Road, Edinburgh",
@@ -16,6 +16,30 @@
   "RHQ"
  ],
  "tasks": [
+  {
+   "site": "Maki Manchester LTD",
+   "raw_site": "Maki 9 - York St - Manchester",
+   "d": "2026-12-18",
+   "issue": "repair the kitchen frame",
+   "comment": "",
+   "status": "ongoing",
+   "urgency": "Medium Priority",
+   "completed_on": null,
+   "cost": null,
+   "raised_by": "samson"
+  },
+  {
+   "site": "Maki Manchester LTD",
+   "raw_site": "Maki 9 - York St - Manchester",
+   "d": "2026-12-18",
+   "issue": "all bench panel",
+   "comment": "",
+   "status": "ongoing",
+   "urgency": "Medium Priority",
+   "completed_on": null,
+   "cost": null,
+   "raised_by": "samson"
+  },
   {
    "site": "Maki Nottingham Ltd",
    "raw_site": "Maki 16 - Nottingham",
@@ -525,7 +549,7 @@
    "raw_site": "Maki 9 - York St - Manchester",
    "d": "2026-12-01",
    "issue": "Ramen section floor is very slippery. It was patched before however the material was not suitable and it has a high risk that kitchen staff will slip.",
-   "comment": "follow up quotation 04.12",
+   "comment": "duplicate",
    "status": "ongoing",
    "urgency": "High Priority",
    "completed_on": null,
@@ -706,7 +730,7 @@
    "d": "2026-11-27",
    "issue": "Polar double drawers fridge one drawer not working",
    "comment": "NEW CONTROL PANEL ON ORDER",
-   "status": "ongoing",
+   "status": "done",
    "urgency": "Medium Priority",
    "completed_on": null,
    "cost": null,
