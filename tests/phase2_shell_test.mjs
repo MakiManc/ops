@@ -37,6 +37,9 @@ const browser = await chromium.launch(existsSync(pinnedChromium) ? { executableP
 
 const DATE = '2026-10-11';
 const BLOB = 'https://github.com/MakiManc/ops/blob/main/data/ops_command/';
+// 21/12/2026: every statement link opens the graphical report page, also for
+// an older snapshot that still carries GitHub's .md link (as these fixtures do).
+const REPORT = 'https://makimanc.github.io/ops/command/report.html';
 const v = (m, kw) => ({ m, label: m, value: null, display: null, score: null, rag: null, basis: null,
   trend: null, trend_unit: null, trend_note: null, not_measured: null, ...kw });
 
@@ -123,14 +126,14 @@ async function boot(url, snap) {
     && /2026-10-11/.test(txt) && /\b74\b/.test(txt) && /\b8\b/.test(txt),
     'the statement row: month, Final, retrospective-not-scored, generated date, 74 forms, 8 suppliers named');
   const links = await card.locator('a').evaluateAll(as => as.map(a => ({ t: a.innerText, h: a.href, tg: a.target })));
-  const st = links.find(l => /^Statement/.test(l.t));
-  assert(st && st.h === BLOB + 'supplier_statements/2026-09.md' && st.tg === '_blank',
-    `"Statement" opens GitHub's rendering of the .md in a new tab (got ${st && st.h})`);
+  const st = links.find(l => /^Open report/.test(l.t));
+  assert(st && st.h === REPORT + '?m=2026-09' && st.tg === '_blank',
+    `"Open report" opens the graphical report page in a new tab (got ${st && st.h})`);
   const data = links.find(l => l.t === 'data');
   assert(data && data.h === 'http://fixtures.test/supplier_statements/2026-09.json',
     `"data" is the .json beside it, from the same base as the snapshot (got ${data && data.h})`);
   assert(/Lynas, week by week/.test(txt) && /2026-W40/.test(txt) && /89\.9%/.test(txt)
-    && links.some(l => /^Lynas cut/.test(l.t) && l.h.endsWith('2026-W40-Lynas.md')),
+    && links.some(l => /^Open report/.test(l.t) && l.h === REPORT + '?w=2026-W40&s=Lynas'),
     'the weekly Lynas cut is listed with its issue-free rate and its link');
   assert(page._errors.length === 0, 'no page errors (Supplier Issues)' + (page._errors.length ? ': ' + page._errors.join(' | ') : ''));
   await page.close();
@@ -152,8 +155,8 @@ async function boot(url, snap) {
   const rows = await page.locator('#scorecard tbody tr').evaluateAll(trs => trs.map(tr => ({
     text: tr.innerText, links: [...tr.querySelectorAll('a')].map(a => ({ t: a.innerText, h: a.getAttribute('href') })) })));
   const k5 = rows.find(r => /Monthly Supplier Audit Completion/.test(r.text));
-  assert(k5 && k5.links.some(l => /September 2026 statement/.test(l.t) && l.h === BLOB + 'supplier_statements/2026-09.md'),
-    'September: OO3 KR5 links the September statement');
+  assert(k5 && k5.links.some(l => /September 2026 statement/.test(l.t) && l.h === REPORT + '?m=2026-09'),
+    'September: OO3 KR5 links the September statement (as the report page)');
   assert(k5 && /generated retrospectively/.test(k5.text), '...and says why it is not scored');
   const k2 = rows.find(r => /critical SKUs damaged/.test(r.text));
   assert(k2 && !k2.links.length && !/EVIL/.test(k2.text), 'a javascript: href in the snapshot is not rendered as a link');
@@ -180,7 +183,7 @@ async function boot(url, snap) {
     t: d.querySelector('.t')?.innerText || '',
     lk: [...d.querySelectorAll('.lk a')].map(a => ({ t: a.innerText, h: a.getAttribute('href'), tg: a.target })) })));
   const k5 = cards.find(c => /Monthly Supplier Audit Completion/.test(c.t));
-  assert(k5 && k5.lk.length === 1 && k5.lk[0].h === BLOB + 'supplier_statements/2026-09.md'
+  assert(k5 && k5.lk.length === 1 && k5.lk[0].h === REPORT + '?m=2026-09'
     && /September 2026 statement/.test(k5.lk[0].t) && k5.lk[0].tg === '_blank',
     'the wall\'s OO3 KR5 card links the September statement');
   const k2 = cards.find(c => /critical SKUs damaged/.test(c.t));

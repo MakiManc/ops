@@ -877,6 +877,15 @@ function renderOtif(){
    the date range: a statement IS a calendar month (or an ISO week), and which
    ones exist is current state. The readable copy is GitHub's rendering of the
    .md; the .json beside it is the same statement for anything that reads it. */
+/* 21/12/2026: the readable copy is the graphical report page (report.html),
+   not GitHub's rendering of the .md. Any statement link - a new snapshot's
+   url, an older snapshot's blob .md, or the .json path - maps to it. */
+const REPORT_PAGE='https://makimanc.github.io/ops/command/report.html';
+function stmtHref(u){
+  const m=/supplier_statements\/(?:(\d{4}-\d{2})|weekly\/(\d{4}-W\d{2})-([A-Za-z]+))\.(?:md|json)(?:$|[?#])/.exec(u||'');
+  if(!m) return /report\.html\?/.test(u||'')?u:null;
+  return REPORT_PAGE+(m[1]?'?m='+m[1]:'?w='+m[2]+'&s='+m[3]);
+}
 function renderStatements(st){
   const el=$('sq-stmt'); if(!el) return;
   if(!st){ el.innerHTML='<div class="empty">This snapshot predates the supplier statements (Phase 2, October 2026).</div>'; return; }
@@ -885,11 +894,11 @@ function renderStatements(st){
   const mrows=mon.map(x=>[monthLabel(x.month),
     (x.final?chip('g','Final'):chip('a','Provisional'))+(x.retrospective?' '+chip('n','Retrospective · not scored'):''),
     x.generated_on||'—', fmtN(x.forms), fmtN(x.suppliers_named!=null?x.suppliers_named:x.suppliers),
-    ext(x.url,'Statement')+' · <a href="'+esc(BASE+(x.json||''))+'" target="_blank" rel="noopener">data</a>']);
+    ext(stmtHref(x.url||x.json),'Open report')+' · <a href="'+esc(BASE+(x.json||''))+'" target="_blank" rel="noopener">data</a>']);
   const wrows=wk.map(x=>[esc(x.week||'—'), esc((x.from||'')+' – '+(x.to||'')),
     x.final?chip('g','Final'):chip('a','Provisional'), fmtN(x.forms),
     esc(x.rate!=null?Number(x.rate).toFixed(1)+'%':'not measured'), esc(x.generated_on||'—'),
-    ext(x.url,'Lynas cut')]);
+    ext(stmtHref(x.url||x.md),'Open report')]);
   el.innerHTML=
     (mon.length
       ? '<table><thead><tr><th>Month</th><th>Status</th><th>Generated</th><th class="n">Issue forms</th><th class="n">Suppliers named</th><th>Open</th></tr></thead><tbody>'+
@@ -1059,7 +1068,7 @@ function renderGlances(snap){
       [by.length?`<b>By supplier:</b> `+list(by,x=>`${esc(x.supplier)} ${fmtN(x.issues)}`):'',
        back.length?`<b>Biggest open form backlogs:</b> `+list(back,x=>`${esc(x.supplier)} ${fmtN(x.open)}`):'',
        st?`<b>${esc(monthLabel(st.month))} supplier statement:</b> ${st.final?'final':'draft'}, ${fmtN(st.forms)} forms across ${fmtN(st.suppliers)} suppliers`+
-         (st.url?`. <a href="${esc(st.url)}" target="_blank" rel="noopener">Open the statement</a>`:'')+`.`:'']);
+         (stmtHref(st.url||st.json)?`. <a href="${esc(stmtHref(st.url||st.json))}" target="_blank" rel="noopener">Open the report</a>`:'')+`.`:'']);
   }
 
   /* Task Completion: the tab's own per-site figures (TK_SITES), lowest first */
@@ -1996,7 +2005,7 @@ function renderScorecard(snap){
       /* A document the builder says this figure is about (OO3 KR5: the
          month's supplier statement). The builder names it; this only links it. */
       ((r.link&&/^https:\/\//.test(r.link.href||''))
-        ? `<div class="dt"><a href="${esc(r.link.href)}" target="_blank" rel="noopener">${esc(r.link.label||'document')} ↗</a></div>`
+        ? `<div class="dt"><a href="${esc(stmtHref(r.link.href)||r.link.href)}" target="_blank" rel="noopener">${esc(r.link.label||'document')} ↗</a></div>`
         : '');
     /* A PROPOSED band scores exactly like an agreed one. The chip is the only
        thing that separates them, and it stays until Matthew confirms the band.

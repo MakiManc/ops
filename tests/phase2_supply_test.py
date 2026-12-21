@@ -404,7 +404,7 @@ if p.returncode == 0:
 
     k5 = var(("OO3", "KR5"), "2026-10")
     check(k5.get("value") == 2 and k5.get("score") == 100 and k5.get("rag") == "green"
-          and (k5.get("link") or {}).get("href", "").endswith("supplier_statements/2026-10.md"),
+          and (k5.get("link") or {}).get("href", "").endswith("command/report.html?m=2026-10"),
           f"OO3 KR5 October: generated 2 Nov -> day 2 -> 100, linked (got {k5.get('value')}, {k5.get('score')})")
     check(rows[("OO3", "KR5")]["mtd"] and rows[("OO3", "KR5")]["score"] is None,
           "OO3 KR5's default month (November) is not due yet")
