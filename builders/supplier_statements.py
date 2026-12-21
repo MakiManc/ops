@@ -60,6 +60,10 @@ LYNAS = "Lynas"
 #: Where the readable copy lives. GitHub renders the markdown; the Pages copy
 #: of a .md is whatever Jekyll makes of it, which this repo does not control.
 BLOB = "https://github.com/MakiManc/ops/blob/main/data/ops_command/"
+#: The graphical report page that reads a statement's .json (21/12/2026, Ross:
+#: the GitHub-rendered markdown was hard to read). This is what "url" points
+#: to; the .md is still written and listed as "md".
+REPORT = "https://makimanc.github.io/ops/command/report.html"
 #: An issue that mentions money owed or charged. Matched on the verbatim text,
 #: as well as the keyword category 'invoice_credit', because a shortage that
 #: asks for a credit is categorised 'shortage' and is still a credit row.
@@ -481,7 +485,7 @@ def index(out_dir, dated=None):
                         "suppliers_named": d.get("suppliers_named"),
                         "json": f"{STATEMENTS_DIR}/{ym}.json",
                         "md": f"{STATEMENTS_DIR}/{ym}.md",
-                        "url": f"{BLOB}{STATEMENTS_DIR}/{ym}.md"})
+                        "url": f"{REPORT}?m={ym}"})
     wd = os.path.join(sdir, WEEKLY_DIR)
     for name in sorted(os.listdir(wd)) if os.path.isdir(wd) else []:
         if not re.fullmatch(r"\d{4}-W\d{2}-" + LYNAS + r"\.json", name):
@@ -497,7 +501,7 @@ def index(out_dir, dated=None):
                        "final": bool(d.get("final")), "forms": d.get("forms"),
                        "rate": d.get("rate"),
                        "md": f"{STATEMENTS_DIR}/{WEEKLY_DIR}/{stem}.md",
-                       "url": f"{BLOB}{STATEMENTS_DIR}/{WEEKLY_DIR}/{stem}.md"})
+                       "url": f"{REPORT}?w={stem[:8]}&s={LYNAS}"})
     monthly.sort(key=lambda x: x["month"], reverse=True)
     weekly.sort(key=lambda x: x["week"] or "", reverse=True)
     return {"monthly": monthly, "weekly": weekly}

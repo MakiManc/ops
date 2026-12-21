@@ -109,6 +109,13 @@ const BASES = window.OPS_BASE ? [window.OPS_BASE]
   : location.hostname.endsWith('github.io') ? ['../data/ops_command/']
   : ['https://makimanc.github.io/ops/data/ops_command/'];
 let BASE=BASES[0];
+/* 21/12/2026: a supplier statement opens as the graphical report page, also
+   for an older snapshot whose link is still GitHub's rendering of the .md. */
+const REPORT_PAGE='https://makimanc.github.io/ops/command/report.html';
+function stmtHref(u){
+  const m=/supplier_statements\/(?:(\d{4}-\d{2})|weekly\/(\d{4}-W\d{2})-([A-Za-z]+))\.(?:md|json)(?:$|[?#])/.exec(u||'');
+  return m?REPORT_PAGE+(m[1]?'?m='+m[1]:'?w='+m[2]+'&s='+m[3]):u;
+}
 const cb=()=>'?cb='+Date.now();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -208,7 +215,7 @@ function render(){
         : `<div class="v"><b>${esc(x.display??x.value)}</b> <span class="tg">· target ${esc(r.target||'not set')}</span></div>`;
       // the builder names the document; the wall only links it (https only)
       const lk=(x.link&&/^https:\/\//.test(x.link.href||''))
-        ? `<div class="lk"><a href="${esc(x.link.href)}" target="_blank" rel="noopener">${esc(x.link.label||'open')} →</a></div>` : '';
+        ? `<div class="lk"><a href="${esc(stmtHref(x.link.href))}" target="_blank" rel="noopener">${esc(x.link.label||'open')} →</a></div>` : '';
       // never scored, so never the chip and never the value line
       const rf=x.reference
         ? `<div class="ref" title="${esc(x.reference.basis||'')}">${esc(x.reference.label||'reference')}: <b>${esc(x.reference.display??'—')}</b></div>` : '';

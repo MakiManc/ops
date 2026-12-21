@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supplier issues report · Ops Command</title>
+<!--
+  Supplier issue report (21/12/2026). The graphical reading of one supplier
+  statement: ?m=YYYY-MM for a month, ?w=YYYY-Www[&s=Lynas] for a weekly cut.
+  It reads the same .json the builder writes beside each .md
+  (builders/supplier_statements.py) - no numbers live in this file, and the
+  issue text is shown verbatim, escaped. Trends are read from the neighbouring
+  statements that exist; a month or week with no file is simply not drawn.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --nori:#1E2B24; --nori-2:#2C3D33; --rice:#F5F6F3; --slip:#FFFFFF;
+  --steel:#D8DCD8; --steel-2:#ECEEEB;
+  --maki-orange:#E94E1B; --maki-orange-soft:#F47C24; --maki-orange-bg:#FDEEE7;
+  --ink:#1F2522; --muted:#55605A; --faint:#8A938D;
+  --series:#3E5A4B; --series-2:#9DB3A6;
+  --g:#1E7F46; --g-bg:#E6F3EB; --r:#B42318; --r-bg:#FBEAE7;
+  --a:#9A5B00; --a-bg:#FBF1DF; --b:#2F5597; --b-bg:#E9EFF8; --n:#5E6862; --n-bg:#EEF0EE;
+  --cond:72%;
+}
+*{box-sizing:border-box}
+html{background:var(--rice)}
+body{margin:0;background:var(--rice);color:var(--ink);
+  font:14px/1.5 "Archivo",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+b,strong{font-weight:650}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--maki-orange);outline-offset:2px}
+
+/* rail */
+.rail{background:var(--nori);color:#fff;border-bottom:4px solid #0f1813}
+.rail-in{max-width:1180px;margin:0 auto;padding:22px 24px 22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end}
+.mark{display:block;color:var(--maki-orange-soft);font-weight:700;font-size:13px}
+h1{margin:4px 0 0;font-size:40px;line-height:1;font-weight:800;font-stretch:var(--cond);letter-spacing:-.01em}
+.sub{color:rgba(255,255,255,.7);font-size:13px;margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ctl a,.ctl button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:5px;
+  padding:6px 11px;font:inherit;font-size:12.5px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.ctl a:hover,.ctl button:hover{border-color:rgba(255,255,255,.7)}
+.ctl .pri{background:var(--maki-orange);border-color:var(--maki-orange);font-weight:650}
+.ctl [aria-disabled="true"]{opacity:.35;pointer-events:none}
+
+.wrap{max-width:1180px;margin:0 auto;padding:22px 24px 72px}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:650;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t-g{background:var(--g-bg);color:var(--g)} .t-r{background:var(--r-bg);color:var(--r)}
+.t-a{background:var(--a-bg);color:var(--a)} .t-n{background:var(--n-bg);color:var(--n)} .t-b{background:var(--b-bg);color:var(--b)}
+.rail .tag{background:rgba(255,255,255,.12);color:#fff}
+.rail .tag.t-g{background:#2E7D4F} .rail .tag.t-a{background:#9A5B00}
+
+/* tickets */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:0 0 18px}
+.kpi{background:var(--slip);border-radius:0 0 8px 8px;border-top:4px solid var(--nori);padding:14px 16px 14px;box-shadow:0 1px 0 var(--steel),0 6px 12px rgba(30,43,36,.06)}
+.kpi .l{font-size:12px;color:var(--muted);font-weight:600}
+.kpi .v{font-size:34px;font-weight:800;font-stretch:var(--cond);line-height:1.1;margin-top:2px}
+.kpi .d{font-size:12px;color:var(--muted);margin-top:4px}
+.kpi.hero{border-top-color:var(--maki-orange)}
+
+/* cards */
+.card{background:var(--slip);border-radius:8px;box-shadow:0 1px 0 var(--steel),0 6px 12px rgba(30,43,36,.05);margin:0 0 18px;overflow:hidden}
+.card-h{padding:14px 18px 0}
+.card-h .t{font-size:16px;font-weight:700}
+.card-h .s{font-size:12.5px;color:var(--muted);margin-top:2px}
+.card-b{padding:14px 18px 18px;overflow-x:auto}
+details.sup .in{overflow-x:auto}
+@media (max-width:600px){.rate .mini{display:none}.lg .barc{width:22%}.it td.tx{min-width:200px}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cols>.card{margin:0 0 18px}
+@media (max-width:820px){.cols{grid-template-columns:1fr} h1{font-size:32px}}
+
+/* horizontal bars */
+.hb{display:grid;grid-template-columns:minmax(110px,190px) 1fr 44px;gap:6px 10px;align-items:center}
+.hb .nm{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .tr{height:18px;position:relative}
+.hb .br{height:100%;background:var(--series);border-radius:0 4px 4px 0;min-width:2px}
+.hb .vl{font-size:13px;font-weight:650;text-align:right}
+.hb .row{display:contents}
+.hb .row[data-go]{cursor:pointer}
+.hb .row[data-go]:hover .nm{text-decoration:underline}
+.hb .row:hover .br{background:var(--nori)}
+
+/* supplier league table */
+.lg{width:100%;border-collapse:collapse}
+.lg th{font-size:11.5px;color:var(--muted);font-weight:600;text-align:left;padding:0 8px 6px;border-bottom:1px solid var(--steel)}
+.lg td{padding:7px 8px;border-bottom:1px solid var(--steel-2);vertical-align:middle;font-size:13px}
+.lg tr[data-go]{cursor:pointer}
+.lg tr[data-go]:hover td{background:var(--rice)}
+.lg .n{text-align:right;white-space:nowrap}
+.lg .barc{width:38%}
+.lg .tr{height:16px;background:var(--steel-2);border-radius:0 4px 4px 0;position:relative}
+.lg .br{height:100%;background:var(--series);border-radius:0 4px 4px 0}
+.lg .br.z{background:transparent}
+.rate{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.rate .mini{width:70px;height:6px;background:var(--steel-2);border-radius:3px;overflow:hidden}
+.rate .mini i{display:block;height:100%;background:var(--series-2)}
+
+/* column charts */
+.cc{position:relative;height:190px;display:flex;align-items:flex-end;gap:4px;padding:0 0 0 0;border-bottom:1px solid var(--steel)}
+.cc .c{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative;min-width:0}
+.cc .c .bar{width:100%;max-width:46px;background:var(--series);border-radius:4px 4px 0 0;min-height:0}
+.cc .c.we{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(30,43,36,.035) 6px 12px)}
+.cc .c.cur .bar{background:var(--maki-orange)}
+.cc .c .num{font-size:11.5px;font-weight:650;margin-bottom:3px;color:var(--ink)}
+.cc .c:hover .bar{filter:brightness(.8)}
+.cc .c[data-go]{cursor:pointer}
+.cc.dots .c .bar{background:none!important;position:relative;max-width:none;border-radius:0}
+.cc.dots .c .bar::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--series);box-shadow:0 0 0 2px var(--slip)}
+.cc.dots .c.cur .bar::before{background:var(--maki-orange)}
+.cc.dots .c .num{margin-bottom:10px}
+.cx{display:flex;gap:4px;margin-top:5px}
+.cx span{flex:1 1 0;text-align:center;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;min-width:0}
+.cx span.cur{color:var(--maki-orange);font-weight:700}
+.tline{position:absolute;left:0;right:0;border-top:2px dashed var(--r);pointer-events:none}
+.tline span{position:absolute;left:0;top:-19px;font-size:11px;color:var(--r);font-weight:650;background:var(--slip);padding:0 4px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+
+/* supplier blocks */
+details.sup{background:var(--slip);border-radius:8px;box-shadow:0 1px 0 var(--steel);margin:0 0 10px;scroll-margin-top:16px}
+details.sup>summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+details.sup>summary::-webkit-details-marker{display:none}
+details.sup>summary::before{content:"▸";color:var(--faint);transition:transform .15s}
+details.sup[open]>summary::before{transform:rotate(90deg)}
+details.sup>summary .nm{font-size:16px;font-weight:700;min-width:150px}
+details.sup>summary .st{font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+details.sup>summary .st b{color:var(--ink)}
+details.sup .in{padding:0 18px 18px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.pill{font-size:12px;background:var(--rice);border:1px solid var(--steel);border-radius:999px;padding:2px 9px}
+.pill b{margin-left:4px}
+.it{width:100%;border-collapse:collapse}
+.it th{font-size:11.5px;color:var(--muted);font-weight:600;text-align:left;padding:6px 8px;border-bottom:1px solid var(--steel);white-space:nowrap}
+.it td{padding:8px;border-bottom:1px solid var(--steel-2);vertical-align:top;font-size:13px}
+.it td.d{white-space:nowrap;color:var(--muted)}
+.it td.tx{white-space:pre-wrap;max-width:520px}
+.it tr.cr td{background:#FFFBF3}
+.cat{font-size:11.5px;color:var(--n);background:var(--n-bg);padding:1px 7px;border-radius:4px;white-space:nowrap}
+.sh{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:26px 0 10px}
+
+.prov{font-size:12px;color:var(--muted);margin-top:10px}
+.empty{color:var(--muted);padding:18px 0}
+.note{background:var(--a-bg);color:var(--a);border-radius:6px;padding:10px 14px;font-size:13px;margin:0 0 18px}
+.err{background:var(--r-bg);color:var(--r);border-radius:6px;padding:14px;margin:20px 0}
+
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--nori);color:#fff;font-size:12px;padding:6px 9px;border-radius:5px;
+  box-shadow:0 6px 18px rgba(0,0,0,.2);max-width:260px;display:none;line-height:1.35}
+
+@media print{
+  @page{size:A4;margin:12mm}
+  body,html{background:#fff}
+  .rail{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ctl{display:none}
+  .card,.kpi,details.sup{box-shadow:none;border:1px solid var(--steel);break-inside:avoid}
+  details.sup .in{display:block}
+  .cc .c .bar,.hb .br,.lg .br,.tag,.kpi{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #tip{display:none!important}
+}
+</style></head>
+<body>
+<header class="rail"><div class="rail-in">
+  <div>
+    <span class="mark">Maki &amp; Ramen · Ops Command · Supplier issues</span>
+    <h1 id="h1">Supplier issues report</h1>
+    <div class="sub" id="sub">Loading…</div>
+  </div>
+  <div class="ctl" id="ctl"></div>
+</div></header>
+<main class="wrap" id="main"><div class="empty">Loading the statement…</div></main>
+<div id="tip" role="tooltip"></div>
+<script>
+const BASES = window.OPS_BASE ? [window.OPS_BASE]
+  : location.hostname.endsWith('github.io') ? ['../data/ops_command/']
+  : ['https://makimanc.github.io/ops/data/ops_command/'];
+let BASE = BASES[0];
+const DASH = location.hostname.endsWith('github.io') ? 'index.html' : 'https://makimanc.github.io/ops/command/index.html';
+const KR1_TARGET = 10;   // OO3 KR1: delivery issues raised a month, all suppliers (suppliers.kr1.target)
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtN = n => n == null ? '—' : Number(n).toLocaleString('en-GB');
+const MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MS = MON.map(m => m.slice(0, 3));
+const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const mLabel = ym => MON[+ym.slice(5, 7) - 1] + ' ' + ym.slice(0, 4);
+const mShort = ym => MS[+ym.slice(5, 7) - 1] + (ym.slice(5, 7) === '01' ? ' ' + ym.slice(2, 4) : '');
+const D = s => new Date(s + 'T12:00:00Z');
+const iso = d => d.toISOString().slice(0, 10);
+const addDays = (s, n) => { const d = D(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
+const ukDay = s => { if (!s) return '—'; const d = D(s); return d.getUTCDate() + ' ' + MS[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
+const ukShort = s => { const d = D(s); return d.getUTCDate() + ' ' + MS[d.getUTCMonth()]; };
+function isoWeek(s){
+  const d = D(s); const day = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - day + 3);
+  const y = d.getUTCFullYear(); const j4 = new Date(Date.UTC(y, 0, 4));
+  const w = 1 + Math.round(((d - j4) / 864e5 - 3 + ((j4.getUTCDay() + 6) % 7)) / 7);
+  return y + '-W' + String(w).padStart(2, '0');
+}
+function weekMonday(wk){
+  const y = +wk.slice(0, 4), w = +wk.slice(6);
+  const j4 = new Date(Date.UTC(y, 0, 4, 12)); const mon = new Date(j4); mon.setUTCDate(j4.getUTCDate() - ((j4.getUTCDay() + 6) % 7) + (w - 1) * 7);
+  return iso(mon);
+}
+const prevMonth = ym => { let y = +ym.slice(0, 4), m = +ym.slice(5, 7) - 1; if (!m) { m = 12; y--; } return y + '-' + String(m).padStart(2, '0'); };
+const nextMonth = ym => { let y = +ym.slice(0, 4), m = +ym.slice(5, 7) + 1; if (m > 12) { m = 1; y++; } return y + '-' + String(m).padStart(2, '0'); };
+const CAT = { shortage:'Shortage', damage_quality:'Damage / quality', invoice_credit:'Invoice / credit', late:'Late / missed delivery',
+  wrong_item:'Wrong item', temperature:'Temperature', no_issue_recorded:'No issue text', other:'Other' };
+const catLabel = c => CAT[c] || (c ? c.replace(/_/g, ' ').replace(/^./, x => x.toUpperCase()) : 'Other');
+const siteLabel = s => String(s || '—').replace(/\s+(Ltd|Limited)\.?$/i, '');
+
+async function getJson(path){
+  for (const b of (BASE ? [BASE, ...BASES.filter(x => x !== BASE)] : BASES)){
+    try{
+      const r = await fetch(b + path + '?cb=' + Date.now(), { cache: 'no-store' });
+      if (r.ok){ BASE = b; return await r.json(); }
+      if (r.status === 404) return null;
+    }catch(e){ /* try the next base */ }
+  }
+  return null;
+}
+const monthPath = ym => 'supplier_statements/' + ym + '.json';
+const weekPath = (wk, s) => 'supplier_statements/weekly/' + wk + '-' + s + '.json';
+const href = q => 'report.html?' + new URLSearchParams(q).toString();
+
+/* ---------- tooltip ---------- */
+const tip = $('tip');
+document.addEventListener('mouseover', e => {
+  const t = e.target.closest('[data-tip]');
+  if (!t){ tip.style.display = 'none'; return; }
+  tip.innerHTML = t.getAttribute('data-tip'); tip.style.display = 'block';
+});
+document.addEventListener('mousemove', e => {
+  if (tip.style.display !== 'block') return;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(window.innerWidth - w - 8, e.clientX + 14) + 'px';
+  tip.style.top = (e.clientY - h - 12 < 4 ? e.clientY + 18 : e.clientY - h - 12) + 'px';
+});
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (!g) return;
+  const v = g.getAttribute('data-go');
+  if (v.startsWith('#')){ const el = document.querySelector(v); if (el){ el.open = true; el.scrollIntoView({ behavior: 'smooth' }); } }
+  else location.href = v;
+});
+window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
+
+/* ---------- building blocks ---------- */
+function chip(kind, word){ const ic = { g:'✓', a:'▲', r:'●', n:'–', b:'ℹ' }[kind] || ''; return `<span class="tag t-${kind}">${ic} ${esc(word)}</span>`; }
+function kpi(l, v, d, hero){ return `<div class="kpi${hero ? ' hero' : ''}"><div class="l">${esc(l)}</div><div class="v">${v}</div>${d ? `<div class="d">${d}</div>` : ''}</div>`; }
+function card(t, s, body, id){ return `<section class="card"${id ? ` id="${id}"` : ''}><div class="card-h"><div class="t">${t}</div>${s ? `<div class="s">${s}</div>` : ''}</div><div class="card-b">${body}</div></section>`; }
+function hbars(rows, unit){
+  if (!rows.length) return '<div class="empty">Nothing to show.</div>';
+  const max = Math.max(1, ...rows.map(r => r.v));
+  return '<div class="hb">' + rows.map(r =>
+    `<div class="row"${r.go ? ` data-go="${esc(r.go)}"` : ''} data-tip="<b>${esc(r.k)}</b><br>${fmtN(r.v)} ${esc(unit)}${r.v === 1 ? '' : 's'}${r.extra ? '<br>' + r.extra : ''}">`+
+    `<div class="nm" title="${esc(r.k)}">${esc(r.k)}</div><div class="tr"><div class="br" style="width:${(r.v / max * 100).toFixed(1)}%"></div></div>`+
+    `<div class="vl">${fmtN(r.v)}</div></div>`).join('') + '</div>';
+}
+/* cols: [{x, v, tip, cur, we, go}] ; opts: {target, label} */
+function columns(cols, opts = {}){
+  const max = opts.max || Math.max(1, opts.target || 0, ...cols.map(c => c.v || 0)) * 1.12;
+  const tl = opts.target != null ? `<div class="tline" style="bottom:${(opts.target / max * 100).toFixed(1)}%"><span>${esc(opts.tlabel || 'Target')}</span></div>` : '';
+  return `<div class="cc${opts.dots ? ' dots' : ''}">${tl}` + cols.map(c =>
+    `<div class="c${c.cur ? ' cur' : ''}${c.we ? ' we' : ''}"${c.go ? ` data-go="${esc(c.go)}"` : ''} data-tip="${c.tip || ''}">`+
+    (c.v == null ? '<div class="num" style="color:var(--faint)">–</div>' :
+      `${c.v > 0 || opts.zeros ? `<div class="num">${opts.fmt ? opts.fmt(c.v) : fmtN(c.v)}</div>` : ''}<div class="bar" style="height:${(c.v / max * 100).toFixed(1)}%"></div>`)+
+    `</div>`).join('') + `</div><div class="cx">` + cols.map(c => `<span class="${c.cur ? 'cur' : ''}">${esc(c.x)}</span>`).join('') + '</div>';
+}
+function countBy(list, key){
+  const m = new Map(); list.forEach(x => { const k = key(x); m.set(k, (m.get(k) || 0) + 1); });
+  return [...m.entries()].map(([k, v]) => ({ k, v })).sort((a, b) => b.v - a.v || String(a.k).localeCompare(String(b.k)));
+}
+function issueTable(issues, opts = {}){
+  if (!issues.length) return '<div class="empty">No issue forms.</div>';
+  return `<table class="it"><thead><tr><th>Date</th><th>Site</th>${opts.sup ? '<th>Supplier</th>' : ''}<th>Category</th><th>Status</th><th>Issue (as written by the site)</th></tr></thead><tbody>` +
+    issues.slice().sort((a, b) => a.d.localeCompare(b.d)).map(x =>
+      `<tr class="${x.credit_flag ? 'cr' : ''}"><td class="d">${esc(DOW[D(x.d).getUTCDay()])} ${esc(ukShort(x.d))}</td><td>${esc(siteLabel(x.site))}</td>`+
+      (opts.sup ? `<td>${esc(x._sup || '—')}</td>` : '') +
+      `<td><span class="cat">${esc(catLabel(x.category))}</span></td>`+
+      `<td>${x.open ? chip('a', 'Open') : chip('g', 'Closed')}${x.credit_flag ? ' ' + chip('b', 'Credit / invoice') : ''}</td>`+
+      `<td class="tx">${esc(String(x.text || '').trim())}</td></tr>`).join('') + '</tbody></table>';
+}
+function rateCell(f){
+  if (!f || f.rate == null) return `<span class="tag t-n" data-tip="${esc((f && f.not_measured) || 'Not measured')}">not measured</span>`;
+  return `<div class="rate" data-tip="${fmtN(f.deliveries)} deliveries, ${fmtN(f.issues)} with an issue form"><span>${Number(f.rate).toFixed(1)}%</span><span class="mini"><i style="width:${Math.max(0, Math.min(100, f.rate))}%"></i></span></div>`;
+}
+function navCtl(prev, next, prevLabel, nextLabel, extra){
+  const a = (h, t) => h ? `<a href="${esc(h)}">${t}</a>` : `<a aria-disabled="true">${t}</a>`;
+  return a(prev, '‹ ' + esc(prevLabel)) + a(next, esc(nextLabel) + ' ›') + (extra || '') +
+    `<button type="button" id="print">Print / PDF</button><a class="pri" href="${esc(DASH)}">Ops Command</a>`;
+}
+function daySeries(issues, from, to){
+  const by = {}; issues.forEach(x => { by[x.d] = (by[x.d] || 0) + 1; });
+  const out = []; for (let d = from; d <= to; d = addDays(d, 1)){
+    const dw = D(d).getUTCDay();
+    out.push({ d, v: by[d] || 0, we: dw === 0 || dw === 6 });
+  }
+  return out;
+}
+
+/* ---------- monthly ---------- */
+async function renderMonth(ym){
+  const st = await getJson(monthPath(ym));
+  if (!st) return fail(`There is no supplier statement for ${mLabel(ym)} yet. Statements are written by the first bake on or after the 1st of the following month.`);
+  const first = '2026-08';
+  const months = []; for (let m = first; m <= nextMonth(ym); m = nextMonth(m)) months.push(m);
+  const others = await Promise.all(months.map(m => m === ym ? st : getJson(monthPath(m))));
+  const have = new Map(months.map((m, i) => [m, others[i]]).filter(x => x[1]));
+  const pm = have.has(prevMonth(ym)) ? prevMonth(ym) : null, nm = have.has(nextMonth(ym)) ? nextMonth(ym) : null;
+
+  document.title = mLabel(ym) + ' supplier issues · Ops Command';
+  $('h1').textContent = mLabel(ym) + ' supplier issues';
+  $('sub').innerHTML = (st.final ? chip('g', 'Final') : chip('a', 'Provisional')) + (st.retrospective ? ' ' + chip('n', 'Retrospective') : '') +
+    `<span>Generated ${esc(ukDay(st.generated_on))}${st.updated_on && st.updated_on !== st.generated_on ? ' · updated ' + esc(ukDay(st.updated_on)) : ''} · forms through ${esc(ukDay(st.issue_feed_through))}</span>`;
+  const latestWeek = await latestWeekly(ym);
+  $('ctl').innerHTML = navCtl(pm && href({ m: pm }), nm && href({ m: nm }), pm ? mLabel(pm) : 'Earlier', nm ? mLabel(nm) : 'Later',
+    latestWeek ? `<a href="${esc(href({ w: latestWeek, s: 'Lynas' }))}">Lynas weekly</a>` : '');
+  $('print').onclick = () => window.print();
+
+  const blocks = (st.supplier_blocks || []).slice();
+  const all = blocks.flatMap(b => (b.issues || []).map(x => ({ ...x, _sup: b.supplier })))
+    .concat(((st.unattributed || {}).issues || []).map(x => ({ ...x, _sup: 'No supplier named' })));
+  const open = all.filter(x => x.open).length;
+  const over = st.forms > KR1_TARGET;
+  const prevSt = pm ? have.get(pm) : null;
+  const delta = prevSt ? st.forms - prevSt.forms : null;
+  const withIssues = blocks.filter(b => b.forms > 0);
+  const delivTot = blocks.reduce((s, b) => s + (((b.issue_free || {}).measurable && (b.issue_free || {}).deliveries) || 0), 0);
+  const issTot = blocks.reduce((s, b) => s + (((b.issue_free || {}).measurable && (b.issue_free || {}).issues) || 0), 0);
+  const overall = delivTot ? Math.max(0, delivTot - issTot) / delivTot * 100 : null;
+
+  let h = '';
+  const notes = [...(st.coverage_notes || []), ...((st.feed_holes || []).length ? ['The issue feed is missing some days this month, so the count may be low.'] : [])];
+  if (!st.final) notes.unshift('Provisional: the issue feed had not reached the end of the month when this was written. It refreshes until it does.');
+  if (notes.length) h += `<div class="note">${notes.map(esc).join('<br>')}</div>`;
+
+  h += '<div class="kpis">' +
+    kpi('Issue forms raised', fmtN(st.forms),
+      (over ? chip('r', 'Over target') : chip('g', 'Within target')) + ` target ≤${KR1_TARGET} a month` +
+      (delta != null ? ` · ${delta > 0 ? '▲ ' + delta : delta < 0 ? '▼ ' + (-delta) : 'no change'} vs ${esc(mShort(pm))}` : ''), true) +
+    kpi('Suppliers with issues', fmtN(withIssues.length), `of ${fmtN(blocks.length)} suppliers delivering`) +
+    kpi('Issue-free deliveries', overall == null ? '—' : overall.toFixed(1) + '%', `${fmtN(delivTot)} deliveries from measurable suppliers`) +
+    kpi('Credit / invoice rows', fmtN(st.credit_flagged), 'issue text mentions a credit, invoice or charge') +
+    kpi('Still open', fmtN(open), `of ${fmtN(all.length)} forms, at ${esc(ukDay(st.updated_on || st.generated_on))}`) +
+    '</div>';
+
+  // league table
+  const maxF = Math.max(1, ...blocks.map(b => b.forms));
+  const lrows = blocks.filter(b => b.forms > 0).sort((a, b) => b.forms - a.forms).map(b => {
+    const id = 'sup-' + slug(b.supplier);
+    const open = (b.issues || []).filter(x => x.open).length;
+    return `<tr data-go="#${id}"><td><b>${esc(b.supplier)}</b></td>`+
+      `<td class="barc"><div class="tr" data-tip="<b>${esc(b.supplier)}</b><br>${fmtN(b.forms)} forms · ${fmtN(open)} open"><div class="br" style="width:${(b.forms / maxF * 100).toFixed(1)}%"></div></div></td>`+
+      `<td class="n"><b>${fmtN(b.forms)}</b></td><td class="n">${fmtN(open)}</td><td class="n">${fmtN(b.credit_flagged)}</td><td class="n">${rateCell(b.issue_free)}</td></tr>`;
+  }).join('');
+  const clean = blocks.filter(b => b.forms === 0);
+  h += card('Issue forms by supplier', 'Click a supplier for its issues · issue-free rate = deliveries with no issue form, from Kobas order confirmations (not on-time-in-full)',
+    `<table class="lg"><thead><tr><th>Supplier</th><th>Forms</th><th class="n"></th><th class="n">Open</th><th class="n">Credit rows</th><th class="n">Issue-free</th></tr></thead><tbody>${lrows}</tbody></table>` +
+    (clean.length ? `<div class="prov"><b>No issues this month:</b> ${clean.map(b => esc(b.supplier) + ` (${fmtN((b.issue_free || {}).deliveries)} deliveries)`).join(', ')}</div>` : '') +
+    ((st.unattributed || {}).forms ? `<div class="prov">${fmtN(st.unattributed.forms)} form${st.unattributed.forms === 1 ? '' : 's'} named no supplier (listed at the bottom).</div>` : ''));
+
+  // trend + days
+  const trendCols = months.filter(m => m <= ym).map(m => {
+    const s = have.get(m);
+    return { x: mShort(m), v: s ? s.forms : null, cur: m === ym, go: s && m !== ym ? href({ m }) : null,
+      tip: s ? `<b>${esc(mLabel(m))}</b><br>${fmtN(s.forms)} forms${s.final ? '' : ' (provisional)'}` : `<b>${esc(mLabel(m))}</b><br>no statement` };
+  });
+  const ds = daySeries(all, ym + '-01', addDays(nextMonth(ym) + '-01', -1));
+  h += '<div class="cols">' +
+    card('Month by month', `Issue forms raised each month · dashed line is the OKR target (≤${KR1_TARGET})`, columns(trendCols, { target: KR1_TARGET, tlabel: 'Target ' + KR1_TARGET })) +
+    card('Day by day', 'Forms by the date the site answered them · shaded columns are weekends',
+      columns(ds.map(x => ({ x: D(x.d).getUTCDate() % 5 === 1 || ds.length < 10 ? String(D(x.d).getUTCDate()) : '', v: x.v, we: x.we,
+        tip: `<b>${esc(DOW[D(x.d).getUTCDay()])} ${esc(ukDay(x.d))}</b><br>${fmtN(x.v)} form${x.v === 1 ? '' : 's'}` })))) +
+    '</div>';
+
+  h += '<div class="cols">' +
+    card('By site', 'All suppliers', hbars(countBy(all, x => siteLabel(x.site)).map(r => ({ ...r })), 'form')) +
+    card('By type of issue', 'Keyword grouping of the issue text, not an official category', hbars(countBy(all, x => catLabel(x.category)), 'form')) +
+    '</div>';
+
+  // supplier sections
+  h += '<div class="sh">Supplier by supplier</div>';
+  h += withIssues.sort((a, b) => b.forms - a.forms).map((b, i) => {
+    const iss = b.issues || [];
+    const open = iss.filter(x => x.open).length;
+    return `<details class="sup" id="sup-${slug(b.supplier)}"${i < 2 ? ' open' : ''}><summary><span class="nm">${esc(b.supplier)}</span>`+
+      `<span class="st"><span><b>${fmtN(b.forms)}</b> forms</span><span><b>${fmtN(open)}</b> open</span><span><b>${fmtN(b.credit_flagged)}</b> credit/invoice</span>`+
+      `<span>issue-free <b>${b.issue_free && b.issue_free.rate != null ? Number(b.issue_free.rate).toFixed(1) + '%' : 'not measured'}</b>${b.issue_free && b.issue_free.deliveries ? ` of ${fmtN(b.issue_free.deliveries)} deliveries` : ''}</span></span></summary>`+
+      `<div class="in"><div class="pills">${(b.by_site || []).map(s => `<span class="pill">${esc(siteLabel(s.site))}<b>${fmtN(s.forms)}</b></span>`).join('')}</div>`+
+      `<div class="pills">${(b.by_category || []).map(s => `<span class="pill">${esc(catLabel(s.category))}<b>${fmtN(s.forms)}</b></span>`).join('')}</div>`+
+      issueTable(iss) + `</div></details>`;
+  }).join('');
+  if ((st.unattributed || {}).forms){
+    h += `<details class="sup" id="sup-unattributed"><summary><span class="nm">No supplier named</span><span class="st"><span><b>${fmtN(st.unattributed.forms)}</b> forms</span><span>the "Supplier?" answer was left blank</span></span></summary>`+
+      `<div class="in">${issueTable(st.unattributed.issues || [])}</div></details>`;
+  }
+  h += `<div class="prov">${esc(st.basis || '')}</div>`;
+  $('main').innerHTML = h;
+}
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+async function latestWeekly(ym){
+  // the last week that ends in or before the month after this one
+  let d = addDays(nextMonth(nextMonth(ym)) + '-01', -1);
+  for (let i = 0; i < 8; i++){ const wk = isoWeek(addDays(d, -7 * i)); if (await getJson(weekPath(wk, 'Lynas'))) return wk; }
+  return null;
+}
+
+/* ---------- weekly ---------- */
+async function renderWeek(wk, sup){
+  const st = await getJson(weekPath(wk, sup));
+  if (!st) return fail(`There is no ${esc(sup)} weekly report for ${esc(wk)}. Weekly cuts are written each Monday for the week just ended.`);
+  const mon = st.from || weekMonday(wk);
+  const N = 12;
+  const weeks = []; for (let i = N - 1; i >= -1; i--) weeks.push(isoWeek(addDays(mon, -7 * i)));
+  const got = await Promise.all(weeks.map(w => w === wk ? st : getJson(weekPath(w, sup))));
+  const have = new Map(weeks.map((w, i) => [w, got[i]]).filter(x => x[1]));
+  const pw = isoWeek(addDays(mon, -7)), nw = isoWeek(addDays(mon, 7));
+  const wkNo = +wk.slice(6);
+
+  document.title = `${sup} week ${wkNo} issues · Ops Command`;
+  $('h1').textContent = `${sup} · week ${wkNo}`;
+  $('sub').innerHTML = (st.final ? chip('g', 'Final') : chip('a', 'Provisional')) +
+    `<span>${esc(ukDay(st.from))} to ${esc(ukDay(st.to))} · generated ${esc(ukDay(st.generated_on))} · forms through ${esc(ukDay(st.issue_feed_through))}</span>`;
+  const ym = (st.to || mon).slice(0, 7);
+  const monthHas = await getJson(monthPath(ym)) ? ym : (await getJson(monthPath(prevMonth(ym))) ? prevMonth(ym) : null);
+  $('ctl').innerHTML = navCtl(have.has(pw) && href({ w: pw, s: sup }), have.has(nw) && href({ w: nw, s: sup }),
+    'Week ' + (+pw.slice(6)), 'Week ' + (+nw.slice(6)),
+    monthHas ? `<a href="${esc(href({ m: monthHas }))}">${esc(mLabel(monthHas))} report</a>` : '');
+  $('print').onclick = () => window.print();
+
+  const iss = st.issues || [];
+  const open = iss.filter(x => x.open).length;
+  const prev = have.get(pw);
+  const delta = prev ? st.forms - prev.forms : null;
+  const avgW = [...have.entries()].filter(([w]) => w < wk).map(([, s]) => s.forms);
+  const avg = avgW.length ? avgW.reduce((a, b) => a + b, 0) / avgW.length : null;
+
+  let h = '';
+  if (!st.final) h += '<div class="note">Provisional: the issue feed had not reached the end of the week when this was written.</div>';
+  if (st.not_measured) h += `<div class="note">${esc(st.not_measured)}</div>`;
+  h += '<div class="kpis">' +
+    kpi('Issue forms', fmtN(st.forms), (delta != null ? `${delta > 0 ? '▲ ' + delta : delta < 0 ? '▼ ' + (-delta) : 'no change'} vs week ${+pw.slice(6)}` : '') +
+      (avg != null ? ` · ${avg.toFixed(1)} a week on average before this` : ''), true) +
+    kpi('Deliveries', fmtN(st.deliveries), 'Kobas order emails, by delivery date') +
+    kpi('Issue-free deliveries', st.rate == null ? '—' : Number(st.rate).toFixed(1) + '%', st.rate == null ? 'not measured' : 'deliveries with no issue form') +
+    kpi('Credit / invoice rows', fmtN(st.credit_flagged), 'issue text mentions a credit, invoice or charge') +
+    kpi('Still open', fmtN(open), `of ${fmtN(iss.length)} forms`) +
+    '</div>';
+
+  const ds = daySeries(iss, st.from, st.to);
+  h += '<div class="cols">' +
+    card('Day by day', 'Forms by the date the site answered them',
+      columns(ds.map(x => ({ x: DOW[D(x.d).getUTCDay()] + ' ' + D(x.d).getUTCDate(), v: x.v, we: x.we, zeros: true,
+        tip: `<b>${esc(DOW[D(x.d).getUTCDay()])} ${esc(ukDay(x.d))}</b><br>${fmtN(x.v)} form${x.v === 1 ? '' : 's'}` })), { zeros: true })) +
+    card('By site', `Where the ${esc(sup)} issues were raised`, hbars(countBy(iss, x => siteLabel(x.site)), 'form')) +
+    '</div>';
+
+  const tw = weeks.filter(w => w <= wk);
+  h += '<div class="cols">' +
+    card('Issue forms, week by week', `Last ${tw.length} weeks · click a week to open it`,
+      columns(tw.map(w => { const s = have.get(w); return { x: 'W' + (+w.slice(6)), v: s ? s.forms : null, cur: w === wk, go: s && w !== wk ? href({ w, s: sup }) : null,
+        tip: s ? `<b>Week ${+w.slice(6)}</b> (${esc(ukShort(s.from))} to ${esc(ukShort(s.to))})<br>${fmtN(s.forms)} forms · ${fmtN(s.deliveries)} deliveries` : `<b>Week ${+w.slice(6)}</b><br>no weekly cut` }; }), { zeros: true })) +
+    card('Issue-free rate, week by week', 'Share of deliveries with no issue form · scale runs from 75% to 100% so the weekly differences show',
+      columns(tw.map(w => { const s = have.get(w); const r = s && s.rate != null ? s.rate : null; return { x: 'W' + (+w.slice(6)), v: r == null ? null : Math.max(0, r - 75), cur: w === wk,
+        go: s && w !== wk ? href({ w, s: sup }) : null,
+        tip: `<b>Week ${+w.slice(6)}</b><br>${r == null ? (s ? 'not measured' : 'no weekly cut') : Number(r).toFixed(1) + '% issue-free'}` }; }),
+        { fmt: v => (v + 75).toFixed(0) + '%', dots: true, max: 27 })) +
+    '</div>';
+
+  h += card('By type of issue', 'Keyword grouping of the issue text, not an official category', hbars(countBy(iss, x => catLabel(x.category)), 'form'));
+  h += card('Every issue this week', 'Verbatim from the GetCompliant form · rows mentioning a credit or invoice are tinted', issueTable(iss));
+  h += `<div class="prov">${esc(st.basis || '')}</div>`;
+  $('main').innerHTML = h;
+}
+
+function fail(msg){
+  $('sub').textContent = '';
+  $('ctl').innerHTML = `<a class="pri" href="${esc(DASH)}">Ops Command</a>`;
+  $('main').innerHTML = `<div class="err">${msg}</div>`;
+}
+
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const m = q.get('m'), w = q.get('w'), s = (q.get('s') || 'Lynas').replace(/[^A-Za-z]/g, '');
+  try{
+    if (w && /^\d{4}-W\d{2}$/.test(w)) await renderWeek(w, s);
+    else if (m && /^\d{4}-\d{2}$/.test(m)) await renderMonth(m);
+    else {
+      // no period given: the newest monthly statement
+      const now = new Date().toISOString().slice(0, 7);
+      for (let ym = now, i = 0; i < 6; ym = prevMonth(ym), i++){ if (await getJson(monthPath(ym))){ history.replaceState(null, '', href({ m: ym })); await renderMonth(ym); return; } }
+      fail('No supplier statement could be loaded.');
+    }
+  }catch(e){ console.error(e); fail('The report could not be drawn: ' + esc(e.message)); }
+})();
+</script>
+</body></html>
