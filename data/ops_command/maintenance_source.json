@@ -2,9 +2,9 @@
  "source": "Google Sheet 'Required Maintenance/Repair (Responses)' (owned by lincoln@makiramen.com), worksheet 'Form responses 1' (gid 1754461106) - the Google Form responses themselves, one row per submission",
  "source_url": "https://docs.google.com/spreadsheets/d/1_ssmA8xOdmdb8tKspL4qVvQ5DWYM1lVvI83iwrEyClA/edit#gid=1754461106",
  "source_kind": "form_responses",
- "source_as_of": "2026-12-20",
+ "source_as_of": "2026-12-21",
  "first_submission": "2024-01-13",
- "pulled_at": "2026-12-21T08:28:52Z",
+ "pulled_at": "2026-12-22T08:27:22Z",
  "pulled_by": "builders/refresh_maintenance.py (service account, headless)",
  "unresolved_site_labels": [
   "Factory - Dalkeith Road, Edinburgh",
@@ -16,6 +16,30 @@
   "RHQ"
  ],
  "tasks": [
+  {
+   "site": "South Ikigai Ltd",
+   "raw_site": "Ikigai 2 - Southbridge, Edinburgh",
+   "d": "2026-12-21",
+   "issue": "door hinge came off can we get it back on please",
+   "comment": "Job can be postponed until I will be back from holiday.Is downstairs kitchen fridge-Kris",
+   "status": "ongoing",
+   "urgency": "High Priority",
+   "completed_on": null,
+   "cost": null,
+   "raised_by": "Abhi"
+  },
+  {
+   "site": "South Ikigai Ltd",
+   "raw_site": "Ikigai 2 - Southbridge, Edinburgh",
+   "d": "2026-12-21",
+   "issue": "dishwasher hinge came off can we get it fixed please",
+   "comment": "Joe",
+   "status": "ongoing",
+   "urgency": "High Priority",
+   "completed_on": null,
+   "cost": null,
+   "raised_by": "Abhi"
+  },
   {
    "site": "Maki Shoreditch",
    "raw_site": "Maki 19 - Shoreditch, London",
@@ -502,7 +526,7 @@
    "d": "2026-12-03",
    "issue": "Taps in male toilet",
    "comment": "",
-   "status": "ongoing",
+   "status": "done",
    "urgency": "High Priority",
    "completed_on": null,
    "cost": null,
