@@ -1,11 +1,19 @@
 {
- "attempted_at": "2026-12-22T08:27:23Z",
- "cause": "google_down",
- "detail": "Google Sheets did not answer (HTTP 5xx, a timeout or a dropped connection)",
- "failing_since": "2026-12-22T08:27:23Z",
- "http_status": 503,
- "last_ok_at": "2026-12-21T08:28:54Z",
- "ok": false,
- "series_missing": {},
- "series_read": []
+ "attempted_at": "2026-12-23T08:30:08Z",
+ "cause": "ok",
+ "detail": "read every series",
+ "failing_since": null,
+ "http_status": 200,
+ "last_ok_at": "2026-12-23T08:30:08Z",
+ "ok": true,
+ "series_missing": {
+  "oo6_kr1": "not_located",
+  "oo6_kr2_invoiced": "not_located"
+ },
+ "series_read": [
+  "oo2_kr3",
+  "oo3_kr3",
+  "oo4_kr1",
+  "oo4_kr4"
+ ]
 }
