@@ -1,9 +1,9 @@
 {
  "verifier_version": 2,
- "generated_at": "2026-12-23T08:36:17Z",
+ "generated_at": "2026-12-23T18:52:59Z",
  "verified_date": "2026-12-23",
- "mode": "morning",
- "overall": "amber",
+ "mode": "recheck",
+ "overall": "red",
  "postgres_latest": "2026-12-23",
  "snapshot_latest": "2026-12-23",
  "sizes": {
@@ -18,11 +18,18 @@
   "expected_feeds": 32,
   "known_broken": 10,
   "best_effort": 22,
-  "criticals": 0,
+  "criticals": 1,
   "warnings": 12,
-  "deferred": 1
+  "deferred": 0
  },
- "criticals": [],
+ "criticals": [
+  {
+   "check": "4b-consistency",
+   "level": "critical",
+   "class": "4b-consistency",
+   "detail": "recompute failed - the builder exited 1: ize='10GiB'\n\nPossible solutions:\n* Reducing the number of threads (SET threads=X)\n* Disabling insertion-order preservation (SET preserve_insertion_order=false)\n* Increasing the memory limit (SET memory_limit='...GB')\n\nSee also https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads\n"
+  }
+ ],
  "warnings": [
   {
    "check": "1-landed",
@@ -104,14 +111,7 @@
    "detail": "oo1_ma.json: Finance's management account has not been read since 2026-10-16 - the read due 2026-12-07 has not happened; the latest attempt (2026-12-23 08:30 UK) failed: Drive has no file at that ID that the service account can read (HTTP 404) - its sharing was tightened, or it was moved or deleted; share it with the service account as Viewer, and check MA_FILE_ID"
   }
  ],
- "deferred": [
-  {
-   "check": "4b-consistency",
-   "level": "deferred",
-   "class": "4b-consistency",
-   "detail": "recompute failed - the builder exited 1: ize='10GiB'\n\nPossible solutions:\n* Reducing the number of threads (SET threads=X)\n* Disabling insertion-order preservation (SET preserve_insertion_order=false)\n* Increasing the memory limit (SET memory_limit='...GB')\n\nSee also https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads\n  [deferred - rechecked at 12:00 UTC]"
-  }
- ],
+ "deferred": [],
  "known_broken": [
   {
    "name": "Mapal Equipment",
@@ -913,9 +913,9 @@
   },
   {
    "check": "4b-consistency",
-   "level": "deferred",
+   "level": "critical",
    "class": "4b-consistency",
-   "detail": "recompute failed - the builder exited 1: ize='10GiB'\n\nPossible solutions:\n* Reducing the number of threads (SET threads=X)\n* Disabling insertion-order preservation (SET preserve_insertion_order=false)\n* Increasing the memory limit (SET memory_limit='...GB')\n\nSee also https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads\n  [deferred - rechecked at 12:00 UTC]"
+   "detail": "recompute failed - the builder exited 1: ize='10GiB'\n\nPossible solutions:\n* Reducing the number of threads (SET threads=X)\n* Disabling insertion-order preservation (SET preserve_insertion_order=false)\n* Increasing the memory limit (SET memory_limit='...GB')\n\nSee also https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads\n"
   },
   {
    "check": "aggregates",
@@ -933,5 +933,5 @@
    "detail": "oo1_ma.json: Finance's management account has not been read since 2026-10-16 - the read due 2026-12-07 has not happened; the latest attempt (2026-12-23 08:30 UK) failed: Drive has no file at that ID that the service account can read (HTTP 404) - its sharing was tightened, or it was moved or deleted; share it with the service account as Viewer, and check MA_FILE_ID"
   }
  ],
- "basis": "verify_ops_data.py v2 checks 0/1/2/3/4a/4b/5/6 against the committed pull archive and raw.githubusercontent.com; manifest v1 calibrated 2026-08-18; morning run (morning defers timing-class failures to the 12:00 UTC recheck)"
+ "basis": "verify_ops_data.py v2 checks 0/1/2/3/4a/4b/5/6 against the committed pull archive and raw.githubusercontent.com; manifest v1 calibrated 2026-08-18; recheck run (morning defers timing-class failures to the 12:00 UTC recheck)"
 }
