@@ -2,9 +2,9 @@
  "source": "Google Sheet 'Required Maintenance/Repair (Responses)' (owned by lincoln@makiramen.com), worksheet 'Form responses 1' (gid 1754461106) - the Google Form responses themselves, one row per submission",
  "source_url": "https://docs.google.com/spreadsheets/d/1_ssmA8xOdmdb8tKspL4qVvQ5DWYM1lVvI83iwrEyClA/edit#gid=1754461106",
  "source_kind": "form_responses",
- "source_as_of": "2026-12-25",
+ "source_as_of": "2026-12-26",
  "first_submission": "2024-01-13",
- "pulled_at": "2026-12-26T08:27:34Z",
+ "pulled_at": "2026-12-27T08:29:18Z",
  "pulled_by": "builders/refresh_maintenance.py (service account, headless)",
  "unresolved_site_labels": [
   "Factory - Dalkeith Road, Edinburgh",
@@ -16,6 +16,54 @@
   "RHQ"
  ],
  "tasks": [
+  {
+   "site": "Maki Soho",
+   "raw_site": "Maki 18 - Soho, London",
+   "d": "2026-12-26",
+   "issue": "KP installation coming of the wall - water leaking - needs to be sealed",
+   "comment": "",
+   "status": "ongoing",
+   "urgency": "High Priority",
+   "completed_on": null,
+   "cost": null,
+   "raised_by": "Eryk"
+  },
+  {
+   "site": "Maki Newcastle Ltd",
+   "raw_site": "Maki 12 - Eldon Square, Newcastle",
+   "d": "2026-12-26",
+   "issue": "Glasswash leaking when drained.",
+   "comment": "",
+   "status": "ongoing",
+   "urgency": "Medium Priority",
+   "completed_on": null,
+   "cost": null,
+   "raised_by": "Lewis H"
+  },
+  {
+   "site": "Maki Soho",
+   "raw_site": "Maki 18 - Soho, London",
+   "d": "2026-12-26",
+   "issue": "Female toilet upstairs not flushing. Handle faulty",
+   "comment": "",
+   "status": "ongoing",
+   "urgency": "High Priority",
+   "completed_on": null,
+   "cost": null,
+   "raised_by": "Eryk"
+  },
+  {
+   "site": "Renfield Good Food Ltd",
+   "raw_site": "Maki 8 - Renfield St, Glasgow",
+   "d": "2026-12-26",
+   "issue": "Constant flow of water in bathroom sink downstairs - unable to turn it off",
+   "comment": "",
+   "status": "ongoing",
+   "urgency": "High Priority",
+   "completed_on": null,
+   "cost": null,
+   "raised_by": "Amelia Polubinska"
+  },
   {
    "site": "Fountain Good Food Ltd",
    "raw_site": "Maki 3 - Fountainbridge, Edinburgh",
