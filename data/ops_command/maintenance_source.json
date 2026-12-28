@@ -2,9 +2,9 @@
  "source": "Google Sheet 'Required Maintenance/Repair (Responses)' (owned by lincoln@makiramen.com), worksheet 'Form responses 1' (gid 1754461106) - the Google Form responses themselves, one row per submission",
  "source_url": "https://docs.google.com/spreadsheets/d/1_ssmA8xOdmdb8tKspL4qVvQ5DWYM1lVvI83iwrEyClA/edit#gid=1754461106",
  "source_kind": "form_responses",
- "source_as_of": "2026-12-26",
+ "source_as_of": "2026-12-27",
  "first_submission": "2024-01-13",
- "pulled_at": "2026-12-27T08:29:18Z",
+ "pulled_at": "2026-12-28T08:30:25Z",
  "pulled_by": "builders/refresh_maintenance.py (service account, headless)",
  "unresolved_site_labels": [
   "Factory - Dalkeith Road, Edinburgh",
@@ -16,6 +16,42 @@
   "RHQ"
  ],
  "tasks": [
+  {
+   "site": "Maki Soho",
+   "raw_site": "Maki 18 - Soho, London",
+   "d": "2026-12-27",
+   "issue": "Upstairs “bar / counter” frame not stuck",
+   "comment": "",
+   "status": "ongoing",
+   "urgency": "High Priority",
+   "completed_on": null,
+   "cost": null,
+   "raised_by": "Eryk"
+  },
+  {
+   "site": "Maki Shoreditch",
+   "raw_site": "Maki 19 - Shoreditch, London",
+   "d": "2026-12-27",
+   "issue": "There is a small but constance dripping coming out the sink in the KP area.",
+   "comment": "WEDNESDAY-Kris",
+   "status": "ongoing",
+   "urgency": "Medium Priority",
+   "completed_on": null,
+   "cost": null,
+   "raised_by": "Zhihua li"
+  },
+  {
+   "site": "Maki Lakeside",
+   "raw_site": "Maki 17 - Lakeside, London",
+   "d": "2026-12-27",
+   "issue": "Need light rewatched and fixed as fallen and broken and needs repairing/replacing",
+   "comment": "",
+   "status": "ongoing",
+   "urgency": "High Priority",
+   "completed_on": null,
+   "cost": null,
+   "raised_by": "Elvis Nsimbe"
+  },
   {
    "site": "Maki Soho",
    "raw_site": "Maki 18 - Soho, London",

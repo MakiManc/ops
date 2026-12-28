@@ -1,0 +1,94 @@
+{
+ "kind": "lynas_weekly_cut",
+ "week": "2026-W52",
+ "from": "2026-12-21",
+ "to": "2026-12-27",
+ "generated_on": "2026-12-28",
+ "updated_on": "2026-12-28",
+ "final": true,
+ "issue_feed_through": "2026-12-27",
+ "forms": 5,
+ "deliveries": 41,
+ "deliveries_counted": 41,
+ "rate": 87.8,
+ "not_measured": null,
+ "credit_flagged": 1,
+ "by_site": [
+  {
+   "site": "Maki Aberdeen Ltd",
+   "forms": 3
+  },
+  {
+   "site": "Maki METRO",
+   "forms": 1
+  },
+  {
+   "site": "Maki SJQ Ltd",
+   "forms": 1
+  }
+ ],
+ "by_category": [
+  {
+   "category": "shortage",
+   "forms": 3
+  },
+  {
+   "category": "other",
+   "forms": 2
+  }
+ ],
+ "issues": [
+  {
+   "d": "2026-12-21",
+   "site": "Maki SJQ Ltd",
+   "category": "shortage",
+   "open": true,
+   "attribution": "answered",
+   "form": "Lynas Delivery/Supplier Issue Form",
+   "text": "missing of 1 case GREASEPROOF PAPER Maki Ramen Logo by Lynas but it hasn't charged on invoice.",
+   "credit_flag": true
+  },
+  {
+   "d": "2026-12-23",
+   "site": "Maki Aberdeen Ltd",
+   "category": "other",
+   "open": false,
+   "attribution": "answered",
+   "form": "Lynas Delivery/Supplier Issue Form",
+   "text": "not ",
+   "credit_flag": false
+  },
+  {
+   "d": "2026-12-23",
+   "site": "Maki METRO",
+   "category": "shortage",
+   "open": true,
+   "attribution": "answered",
+   "form": "Lynas Delivery/Supplier Issue Form",
+   "text": "missing 1x soba and 1x spicy teriyaki from delivery.\nshort and damaged",
+   "credit_flag": false
+  },
+  {
+   "d": "2026-12-26",
+   "site": "Maki Aberdeen Ltd",
+   "category": "other",
+   "open": false,
+   "attribution": "answered",
+   "form": "Lynas Delivery/Supplier Issue Form",
+   "text": "not issue ",
+   "credit_flag": false
+  },
+  {
+   "d": "2026-12-27",
+   "site": "Maki Aberdeen Ltd",
+   "category": "shortage",
+   "open": true,
+   "attribution": "answered",
+   "form": "Lynas Delivery/Supplier Issue Form",
+   "text": "missing 3* case karaage chicken \n#009501865",
+   "credit_flag": false
+  }
+ ],
+ "basis": "Lynas issue forms whose own answer date falls in the ISO week (Monday to Sunday), the same rows as the monthly statement; deliveries are Lynas orders in the Kobas order-confirmation emails with a delivery date in the week, counted for the rate only up to the newest day the issue feed covers. Rate = max(0, deliveries - issue forms) / deliveries - an issue-free rate, NOT on-time-in-full.",
+ "final_on": "2026-12-28"
+}
