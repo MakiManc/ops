@@ -2,9 +2,9 @@
  "source": "Google Sheet 'Required Maintenance/Repair (Responses)' (owned by lincoln@makiramen.com), worksheet 'Form responses 1' (gid 1754461106) - the Google Form responses themselves, one row per submission",
  "source_url": "https://docs.google.com/spreadsheets/d/1_ssmA8xOdmdb8tKspL4qVvQ5DWYM1lVvI83iwrEyClA/edit#gid=1754461106",
  "source_kind": "form_responses",
- "source_as_of": "2026-12-28",
+ "source_as_of": "2026-12-29",
  "first_submission": "2024-01-13",
- "pulled_at": "2026-12-29T08:29:00Z",
+ "pulled_at": "2026-12-30T08:31:34Z",
  "pulled_by": "builders/refresh_maintenance.py (service account, headless)",
  "unresolved_site_labels": [
   "Factory - Dalkeith Road, Edinburgh",
@@ -16,6 +16,66 @@
   "RHQ"
  ],
  "tasks": [
+  {
+   "site": "Maki Shoreditch",
+   "raw_site": "Maki 19 - Shoreditch, London",
+   "d": "2026-12-29",
+   "issue": "Table section E1-4 and M6,7 still under pink light, customer complaints",
+   "comment": "",
+   "status": "ongoing",
+   "urgency": "High Priority",
+   "completed_on": null,
+   "cost": null,
+   "raised_by": "Lesley"
+  },
+  {
+   "site": "Maki SJQ Ltd",
+   "raw_site": "Maki 7 - SJQ, Edinburgh",
+   "d": "2026-12-29",
+   "issue": "Still awaiting a visit for the grease trap for loose seal and potential blockage",
+   "comment": "",
+   "status": "ongoing",
+   "urgency": "Medium Priority",
+   "completed_on": null,
+   "cost": null,
+   "raised_by": "Rory"
+  },
+  {
+   "site": "Maki Soho",
+   "raw_site": "Maki 18 - Soho, London",
+   "d": "2026-12-29",
+   "issue": "Repair tasks ( Upstairs bar glass washer not heating up so only wash with cold water )",
+   "comment": "",
+   "status": "ongoing",
+   "urgency": "High Priority",
+   "completed_on": null,
+   "cost": null,
+   "raised_by": "Tamm"
+  },
+  {
+   "site": "Renfield Good Food Ltd",
+   "raw_site": "Maki 8 - Renfield St, Glasgow",
+   "d": "2026-12-29",
+   "issue": "Hand dryer in bathroom not working, burning smell",
+   "comment": "New one will be ordered asap.Eta Thursday",
+   "status": "ongoing",
+   "urgency": "Medium Priority",
+   "completed_on": null,
+   "cost": null,
+   "raised_by": "Rachel Elder"
+  },
+  {
+   "site": "Fountain Good Food Ltd",
+   "raw_site": "Maki 3 - Fountainbridge, Edinburgh",
+   "d": "2026-12-29",
+   "issue": "Flickering light",
+   "comment": "Kris",
+   "status": "done",
+   "urgency": "Medium Priority",
+   "completed_on": null,
+   "cost": null,
+   "raised_by": "Harry Evans"
+  },
   {
    "site": "Maki Shoreditch",
    "raw_site": "Maki 19 - Shoreditch, London",
@@ -69,7 +129,7 @@
    "raw_site": "Maki 17 - Lakeside, London",
    "d": "2026-12-27",
    "issue": "Need light rewatched and fixed as fallen and broken and needs repairing/replacing",
-   "comment": "will contact electrician",
+   "comment": "eta 30.12",
    "status": "ongoing",
    "urgency": "High Priority",
    "completed_on": null,
