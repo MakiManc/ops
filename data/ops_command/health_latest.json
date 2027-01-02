@@ -1,11 +1,11 @@
 {
  "verifier_version": 2,
- "generated_at": "2027-01-02T08:40:30Z",
+ "generated_at": "2027-01-02T18:03:44Z",
  "verified_date": "2027-01-02",
- "mode": "morning",
- "overall": "amber",
+ "mode": "recheck",
+ "overall": "red",
  "postgres_latest": "2027-01-02",
- "snapshot_latest": "2027-01-01",
+ "snapshot_latest": "2027-01-02",
  "sizes": {
   "maintenance_pulled_at": "2027-01-02T08:31:32Z",
   "maintenance_source_as_of": "2026-12-31",
@@ -18,11 +18,18 @@
   "expected_feeds": 32,
   "known_broken": 10,
   "best_effort": 22,
-  "criticals": 0,
+  "criticals": 1,
   "warnings": 11,
-  "deferred": 1
+  "deferred": 0
  },
- "criticals": [],
+ "criticals": [
+  {
+   "check": "4b-consistency",
+   "level": "critical",
+   "class": "4b-consistency",
+   "detail": "recompute failed - the builder exited 1: ize='10GiB'\n\nPossible solutions:\n* Reducing the number of threads (SET threads=X)\n* Disabling insertion-order preservation (SET preserve_insertion_order=false)\n* Increasing the memory limit (SET memory_limit='...GB')\n\nSee also https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads\n"
+  }
+ ],
  "warnings": [
   {
    "check": "1-landed",
@@ -97,14 +104,7 @@
    "detail": "oo1_ma.json: Finance's management account has not been read since 2026-10-16 - the read due 2026-12-07 has not happened; the latest attempt (2027-01-02 08:31 UK) failed: Drive has no file at that ID that the service account can read (HTTP 404) - its sharing was tightened, or it was moved or deleted; share it with the service account as Viewer, and check MA_FILE_ID"
   }
  ],
- "deferred": [
-  {
-   "check": "4a-snapshot",
-   "level": "deferred",
-   "class": "4a-snapshot",
-   "detail": "dashboard says latest data is 2027-01-01 but the pull archive says 2027-01-02 - the bake failed, baked stale, or the commit never landed  [deferred - rechecked at 12:00 UTC]"
-  }
- ],
+ "deferred": [],
  "known_broken": [
   {
    "name": "Mapal Equipment",
@@ -890,14 +890,8 @@
   },
   {
    "check": "4a-snapshot",
-   "level": "deferred",
-   "class": "4a-snapshot",
-   "detail": "dashboard says latest data is 2027-01-01 but the pull archive says 2027-01-02 - the bake failed, baked stale, or the commit never landed  [deferred - rechecked at 12:00 UTC]"
-  },
-  {
-   "check": "4a-snapshot",
-   "level": "info",
-   "detail": "Pages CDN still serving 2027-01-02 (propagation lag - normal for up to ~an hour)"
+   "level": "ok",
+   "detail": "dashboard snapshot 2027-01-02 matches the pull archive 2027-01-02"
   },
   {
    "check": "6-side",
@@ -917,8 +911,9 @@
   },
   {
    "check": "4b-consistency",
-   "level": "info",
-   "detail": "skipped - check 4a already failing, nothing meaningful to compare until the snapshot is fresh"
+   "level": "critical",
+   "class": "4b-consistency",
+   "detail": "recompute failed - the builder exited 1: ize='10GiB'\n\nPossible solutions:\n* Reducing the number of threads (SET threads=X)\n* Disabling insertion-order preservation (SET preserve_insertion_order=false)\n* Increasing the memory limit (SET memory_limit='...GB')\n\nSee also https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads\n"
   },
   {
    "check": "aggregates",
@@ -936,5 +931,5 @@
    "detail": "oo1_ma.json: Finance's management account has not been read since 2026-10-16 - the read due 2026-12-07 has not happened; the latest attempt (2027-01-02 08:31 UK) failed: Drive has no file at that ID that the service account can read (HTTP 404) - its sharing was tightened, or it was moved or deleted; share it with the service account as Viewer, and check MA_FILE_ID"
   }
  ],
- "basis": "verify_ops_data.py v2 checks 0/1/2/3/4a/4b/5/6 against the committed pull archive and raw.githubusercontent.com; manifest v1 calibrated 2026-08-18; morning run (morning defers timing-class failures to the 12:00 UTC recheck)"
+ "basis": "verify_ops_data.py v2 checks 0/1/2/3/4a/4b/5/6 against the committed pull archive and raw.githubusercontent.com; manifest v1 calibrated 2026-08-18; recheck run (morning defers timing-class failures to the 12:00 UTC recheck)"
 }
